@@ -6,51 +6,31 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/data/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        midnight: {
-          950: "#050714",
-          900: "#080C20",
-          850: "#0C122D",
-          800: "#11193C",
-          700: "#1A2454",
-        },
-        brand: {
-          purple: "#8B5CF6",
-          indigo: "#6366F1",
-          blue: "#3B82F6",
-          cyan: "#22D3EE",
+        portfolio: {
+          bg: "#0B1020",
+          secondary: "#11182A",
+          card: "#182238",
+          border: "#29354B",
+          primary: "#7468E8",
+          lavender: "#8B91E8",
+          sky: "#61B9E8",
+          text: "#F3F5FC",
+          muted: "#A1AABE",
         },
       },
       fontFamily: {
-        sans: ["var(--font-plus-jakarta)", "Inter", "system-ui", "sans-serif"],
+        heading: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 35px -5px rgba(124, 92, 255, 0.45)",
-        "glow-cyan": "0 0 35px -5px rgba(34, 211, 238, 0.35)",
-        glass: "0 8px 32px 0 rgba(3, 6, 23, 0.65)",
-      },
-      animation: {
-        "float-slow": "floatSlow 7s ease-in-out infinite",
-        "orbit-spin": "orbitSpin 26s linear infinite",
-        "pulse-soft": "pulseSoft 4s ease-in-out infinite",
-      },
-      keyframes: {
-        floatSlow: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        orbitSpin: {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        pulseSoft: {
-          "0%, 100%": { opacity: "0.55" },
-          "50%": { opacity: "0.95" },
-        },
+        card: "0 14px 36px -12px rgba(5, 9, 22, 0.65)",
+        accent: "0 10px 30px -6px rgba(116, 104, 232, 0.42)",
       },
     },
   },
