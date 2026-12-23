@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { VERIFIED_GITHUB_SNAPSHOT } from "@/data/githubSnapshot";
 import type { GitHubLivePayload, GitHubLiveRepoStats } from "@/types/portfolio";
 
+export const dynamic = "force-static";
+export const revalidate = 900;
+
 const GITHUB_USERNAME = "AtiaAbk";
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes server-side memory cache
 
