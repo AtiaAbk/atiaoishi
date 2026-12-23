@@ -116,14 +116,14 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
               {PROFILE_DATA.subtitle}
             </p>
 
-            {/* Professional Identities */}
+            {/* Professional Identities aligned with CV & GitHub bio */}
             <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-0">
               <div className="flex items-start gap-2.5 sm:border-r sm:border-portfolio-border sm:pr-5">
                 <Code2 className="mt-0.5 h-5 w-5 shrink-0 text-portfolio-lavender" />
                 <span className="text-xs leading-snug font-medium text-portfolio-text sm:text-sm">
-                  AI &amp; Software
+                  Python &amp; AI/ML
                   <br />
-                  Developer
+                  Researcher
                 </span>
               </div>
 

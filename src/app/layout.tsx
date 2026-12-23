@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Atia Sanjida | AI, Software Engineering & Cybersecurity Portfolio",
+  title: "Atia Sanjida | Python, AI/ML, Computer Vision & Cybersecurity Portfolio",
   description:
-    "Personal engineering portfolio of Atia Sanjida (Oishi) — B.Sc. Information & Communication Engineering student at BAUET building AI, computer vision, full-stack web, and cybersecurity solutions.",
+    "Personal engineering portfolio of Atia Sanjida (Oishi) — B.Sc. Information & Communication Engineering student at BAUET exploring Python, AI/ML, Computer Vision, and Cybersecurity.",
   keywords: [
     "Atia Sanjida",
     "Atia Sanjida Oishi",
     "AtiaAbk",
     "BAUET",
-    "AI & Software Developer",
+    "Python & AI/ML Researcher",
     "Computer Vision",
     "Cybersecurity Explorer",
     "Foxbat Intelligence",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Atia Sanjida — Engineering Ideas Into Intelligent Solutions",
     description:
-      "AI & Software Developer, Cybersecurity Explorer, and B.Sc. ICE Student at BAUET. Explore verified GitHub projects, research, and technical capabilities.",
+      "Python & AI/ML Researcher, Cybersecurity Explorer, and B.Sc. ICE Student at BAUET. Explore verified GitHub projects, research, and technical capabilities.",
     url: "https://atiaoishi.pages.dev",
     siteName: "Atia Sanjida Portfolio",
     type: "website",

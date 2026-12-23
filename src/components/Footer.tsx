@@ -1,5 +1,5 @@
 import React from "react";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { AtSign, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 const FOOTER_LINKS = [
@@ -25,7 +25,7 @@ export function Footer() {
               {PROFILE_DATA.fullName}
             </p>
             <p className="mt-1 text-xs text-portfolio-muted sm:text-sm">
-              AI &amp; Software Developer • Cybersecurity Explorer • B.Sc. ICE Student at BAUET
+              Python &amp; AI/ML Researcher • Cybersecurity Explorer • B.Sc. ICE Student at BAUET
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export function Footer() {
               href={PROFILE_DATA.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="GitHub (@AtiaAbk)"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
             >
               <Github className="h-4 w-4" />
@@ -55,10 +55,28 @@ export function Footer() {
               href={PROFILE_DATA.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn (Atia Sanjida)"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
             >
               <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE_DATA.socials.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter / X (@AtiaOishe)"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+            >
+              <AtSign className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE_DATA.socials.discord}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discord (atia_abk)"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+            >
+              <MessageSquare className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${PROFILE_DATA.email}`}
@@ -73,7 +91,7 @@ export function Footer() {
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-portfolio-border/60 pt-6 text-xs text-portfolio-muted sm:flex-row sm:items-center">
           <p>© {year} Atia Sanjida. All rights reserved.</p>
           <p>
-            Verified project metadata &amp; assets sourced from{" "}
+            Verified project metadata &amp; contact channels sourced from{" "}
             <a
               href={PROFILE_DATA.socials.github}
               target="_blank"
