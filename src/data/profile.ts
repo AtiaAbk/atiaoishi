@@ -9,14 +9,12 @@ export const PROFILE_DATA = {
   name: "Atia Sanjida",
   fullName: "Atia Sanjida (Oishi)",
   handle: "AtiaAbk",
-  githubBio: "Student | Exploring Python, AI/ML & Cybersecurity",
-  badgeText: "B.Sc. ICE Student • BAUET",
-  headlineTop: "Engineering Ideas Into",
-  headlineGradient: "Intelligent Solutions.",
+  badgeText: "B.Sc. ICE • Systems & Security",
+  headlineTop: "Atia Sanjida (Oishi)",
+  headlineGradient: "Systems, Defensive Security & Applied AI.",
   subtitle:
-    "Exploring Python, AI/ML, computer vision, and defensive cybersecurity as an Information & Communication Engineering student building practical, research-backed solutions.",
-  careerObjective:
-    "Information & Communication Engineering student at Bangladesh Army University of Engineering & Technology (BAUET) with hands-on research and project experience in Python, computer vision, machine learning, and cybersecurity. Passionate about solving real-world problems, collaborating in engineering teams, and continuously advancing in applied AI and systems security.",
+    "Independent Systems Engineering Learner & B.Sc. in Information & Communication Engineering Undergrad.",
+  methodologyQuote: 'First Principles — "Dissecting systems from memory layout to logic"',
   location: "Rajshahi, Bangladesh",
   institution: "Bangladesh Army University of Engineering & Technology (BAUET)",
   degree: "B.Sc. in Information & Communication Engineering",
@@ -76,32 +74,22 @@ export const PROFILE_DATA = {
       href: "https://www.reddit.com/user/Funny_Trust8933/",
     },
   ] as ContactChannel[],
-  identities: [
-    "Python & AI/ML Researcher",
-    "Cybersecurity Explorer",
-    "Information & Communication Engineering Student",
-    "Computer Vision & Dataset Researcher",
-  ],
-  aboutPillars: [
+  aboutSpecs: [
     {
-      title: "ICE Engineering Education",
-      description:
-        "Pursuing B.Sc. in Information & Communication Engineering at BAUET (3rd Year, 2nd Semester, CGPA 3.72) following consecutive 5.00 GPAs in HSC and SSC Science.",
+      label: "Core Track",
+      value: "Systems Engineering & Defensive Security Research",
     },
     {
-      title: "Python, AI/ML & Computer Vision",
-      description:
-        "Building real-time YOLOv8 object detection pipelines, OpenCV analytics, agentic RAG/MCP workflows, and local cognitive assistants in Python.",
+      label: "Security Lab",
+      value: "Vulnerability Analysis, Ethical Hacking & OS Internals",
     },
     {
-      title: "Applied Systems & Web Projects",
-      description:
-        "Creating practical applications spanning Streamlit ML dashboards, SQLite task tools, Cloudflare Workers & Next.js team web apps, and Java/libGDX 3D environments.",
+      label: "Applied AI",
+      value: "Python & AI / ML • Agentic AI Workflows & Real-Time Computer Vision (YOLOv8)",
     },
     {
-      title: "Defensive Cybersecurity & Research",
-      description:
-        "Co-Founder of Foxbat Intelligence offering free security consultation and vulnerability assessment, alongside medical endoscopy and public-safety AI research.",
+      label: "Workstation & Engineering",
+      value: "Linux (Kali Linux, Ubuntu LTS, Fedora) • CST Studio, MATLAB, AutoCAD, Unreal 5",
     },
   ],
   education: [
@@ -109,29 +97,25 @@ export const PROFILE_DATA = {
       degree: "B.Sc. in Information & Communication Engineering",
       institution: "Bangladesh Army University of Engineering & Technology (BAUET)",
       period: "Pursuing • 3rd Year, 2nd Semester",
-      result: "CGPA 3.72 (up to last semester)",
-      summary:
-        "Focused on Python, applied machine learning, computer vision dataset research, communication systems, and defensive cybersecurity.",
+      result: "CGPA 3.72",
     },
     {
       degree: "Higher Secondary Certificate (HSC) — Science",
       institution: "Rajshahi Government Women's College",
       period: "2023",
-      result: "GPA 5.00 / 5.00",
-      summary: "Graduated with top academic distinction in the Science stream.",
+      result: "GPA 5.00",
     },
     {
       degree: "Secondary School Certificate (SSC) — Science",
       institution: "Fotepur Bausha High School",
       period: "2021",
-      result: "GPA 5.00 / 5.00",
-      summary: "Completed secondary education in Science with a 5.00 GPA.",
+      result: "GPA 5.00",
     },
   ],
   languages: [
-    { language: "Bangla", speaking: "Native", writing: "Native" },
-    { language: "English", speaking: "Fluent", writing: "Fluent" },
-    { language: "Hindi", speaking: "Conversational", writing: "—" },
-    { language: "Urdu", speaking: "Conversational", writing: "—" },
+    { language: "Bangla", speaking: "Native" },
+    { language: "English", speaking: "Fluent" },
+    { language: "Hindi", speaking: "Conversational" },
+    { language: "Urdu", speaking: "Conversational" },
   ],
 } as const;
