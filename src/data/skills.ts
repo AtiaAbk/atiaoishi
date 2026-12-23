@@ -1,107 +1,108 @@
-export interface SkillGroup {
-  id: string;
-  title: string;
-  subtitle: string;
-  accent: "purple" | "cyan" | "indigo" | "emerald" | "amber";
-  skills: {
-    name: string;
-    detail?: string;
-  }[];
+export interface SkillEntry {
+  name: string;
+  iconKey: string;
+  context?: string;
 }
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export interface SkillCategory {
+  id: string;
+  title: string;
+  description: string;
+  items: SkillEntry[];
+}
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "languages",
-    title: "Programming Languages",
-    subtitle: "Systems, application, query, and shader languages verified in GitHub repositories",
-    accent: "purple",
-    skills: [
-      { name: "Python", detail: "AI/CV, CLI engines, Streamlit, Async bots" },
-      { name: "Java", detail: "libGDX 3D games, LWJGL3 desktop apps" },
-      { name: "TypeScript", detail: "Next.js App Router, Cloudflare Workers" },
-      { name: "C++", detail: "Unreal Engine 5.8 & optical communication" },
-      { name: "C", detail: "Systems fundamentals & console applications" },
-      { name: "SQL", detail: "SQLite, MySQL & Cloudflare D1 queries" },
-      { name: "GLSL", detail: "Custom bloom, water & post-process shaders" },
-      { name: "Bash / Shell", detail: "Linux automation & macOS diagnostics" },
+    id: "programming",
+    title: "Programming",
+    description: "Core compiled, interpreted, and query languages used across systems and applications.",
+    items: [
+      { name: "Python", iconKey: "python", context: "AI, CV, CLI & Data" },
+      { name: "C", iconKey: "c", context: "Systems & Fundamentals" },
+      { name: "C++", iconKey: "cpp", context: "Simulation & UE5" },
+      { name: "Java", iconKey: "java", context: "libGDX 3D & Desktop" },
+      { name: "SQL", iconKey: "sql", context: "Relational Queries" },
+      { name: "TypeScript", iconKey: "typescript", context: "Next.js & Workers" },
     ],
   },
   {
     id: "ai-ml",
-    title: "AI, Computer Vision & Agentic Systems",
-    subtitle: "Object detection, dataset curation, predictive modeling, and local-first AI workflows",
-    accent: "cyan",
-    skills: [
-      { name: "YOLOv8 (Ultralytics)", detail: "Real-time multi-class detection & tracking" },
-      { name: "OpenCV & cvzone", detail: "Video pipelines, HUD overlays & filtering" },
-      { name: "Roboflow", detail: "18,900+ research items curated & annotated" },
-      { name: "Scikit-learn", detail: "Regression modeling & customer analytics" },
-      { name: "Pandas & NumPy", detail: "EDA, data cleaning & feature pipelines" },
-      { name: "Matplotlib & Seaborn", detail: "Statistical & residual visualizations" },
-      { name: "RAG & Agentic AI", detail: "n8n Workflow Automation & MCP tools" },
-      { name: "PocketSphinx & pyttsx3", detail: "Offline speech recognition & synthesis" },
+    title: "AI & Machine Learning",
+    description: "Real-time vision pipelines, dataset engineering, training, and quantitative evaluation.",
+    items: [
+      { name: "Computer Vision", iconKey: "vision" },
+      { name: "YOLOv8", iconKey: "yolo" },
+      { name: "OpenCV", iconKey: "opencv" },
+      { name: "Roboflow", iconKey: "roboflow" },
+      { name: "Model Training & Fine-Tuning", iconKey: "training" },
+      { name: "Model Evaluation", iconKey: "evaluation" },
+    ],
+  },
+  {
+    id: "agentic-ai",
+    title: "Agentic AI",
+    description: "Context-aware retrieval architectures, tool protocols, and automated agent workflows.",
+    items: [
+      { name: "Retrieval-Augmented Generation (RAG)", iconKey: "rag" },
+      { name: "n8n", iconKey: "n8n" },
+      { name: "Model Context Protocol (MCP)", iconKey: "mcp" },
+      { name: "Workflow Automation", iconKey: "automation" },
     ],
   },
   {
     id: "cybersecurity",
-    title: "Cybersecurity & Linux Systems",
-    subtitle: "Vulnerability assessment, defensive hardening, and multi-distro Linux administration",
-    accent: "emerald",
-    skills: [
-      { name: "Vulnerability Assessment", detail: "OWASP Top 10, input validation & auditing" },
-      { name: "Burp Suite & Acunetix", detail: "Web application security testing" },
-      { name: "Nmap & Wireshark", detail: "Network reconnaissance & packet analysis" },
-      { name: "Metasploit", detail: "Authorized lab security assessment" },
-      { name: "Linux Administration", detail: "Ubuntu Server, Kali Linux & Fedora" },
-      { name: "Server Management", detail: "RBAC controls, audit logging & hardening" },
+    title: "Cybersecurity",
+    description: "Vulnerability assessment, network inspection, Linux hardening, and defensive security.",
+    items: [
+      { name: "Vulnerability Assessment", iconKey: "shield" },
+      { name: "Linux Administration", iconKey: "linux" },
+      { name: "Networking Fundamentals", iconKey: "network" },
+      { name: "Wireshark", iconKey: "wireshark" },
+      { name: "Nmap", iconKey: "nmap" },
+      { name: "Burp Suite", iconKey: "burp" },
+      { name: "Metasploit", iconKey: "metasploit" },
+      { name: "Acunetix", iconKey: "acunetix" },
     ],
   },
   {
-    id: "web-cloud",
-    title: "Full-Stack Web, Edge & Databases",
-    subtitle: "Modern full-stack interfaces, serverless edge runtimes, and relational persistence",
-    accent: "indigo",
-    skills: [
-      { name: "Next.js & React", detail: "App Router, vinext & responsive UI design" },
-      { name: "Tailwind CSS", detail: "Design systems, glassmorphism & motion" },
-      { name: "Cloudflare Workers & D1", detail: "Edge deployment, Prisma ORM & Workers KV" },
-      { name: "Streamlit", detail: "Interactive analytics & productivity apps" },
-      { name: "Django", detail: "Python web backend architecture" },
-      { name: "Firebase & Supabase", detail: "Realtime cloud sync & authentication" },
-      { name: "Docker, Git & GitHub", detail: "Containerized builds & collaborative PRs" },
+    id: "development",
+    title: "Development",
+    description: "Full-stack web frameworks, version control workflows, and containerized delivery.",
+    items: [
+      { name: "React", iconKey: "react" },
+      { name: "Next.js", iconKey: "nextjs" },
+      { name: "Django", iconKey: "django" },
+      { name: "Tailwind CSS", iconKey: "tailwind" },
+      { name: "Git", iconKey: "git" },
+      { name: "GitHub", iconKey: "github" },
+      { name: "Docker", iconKey: "docker" },
     ],
   },
   {
-    id: "engineering-3d",
-    title: "3D Graphics, Simulation & Engineering Tools",
-    subtitle: "Real-time 3D engines, scientific computing, and electromagnetic/CAD design",
-    accent: "amber",
-    skills: [
-      { name: "libGDX & LWJGL3", detail: "Procedural 3D geometry & shader pipelines" },
-      { name: "Unreal Engine 5", detail: "1:1 metric digital twins & Software Lumen" },
-      { name: "MATLAB", detail: "Signal analysis & engineering simulation" },
-      { name: "CST Studio Suite", detail: "Electromagnetic & antenna simulation" },
-      { name: "AutoCAD", detail: "2D/3D technical engineering drafting" },
-      { name: "Canva & CapCut", detail: "Visual communication & media production" },
+    id: "databases",
+    title: "Databases",
+    description: "Embedded, relational, serverless edge, and real-time cloud data stores.",
+    items: [
+      { name: "MySQL", iconKey: "mysql" },
+      { name: "SQLite", iconKey: "sqlite" },
+      { name: "Firebase", iconKey: "firebase" },
+      { name: "Supabase", iconKey: "supabase" },
+      { name: "Cloudflare D1", iconKey: "cloudflare" },
     ],
   },
-];
-
-export const SOFT_SKILLS = [
   {
-    category: "Communication & Presentation",
-    items: ["Clear Technical Communication", "Presentation Delivery", "Active Listening"],
-  },
-  {
-    category: "Leadership & Teamwork",
-    items: ["Team Leadership", "Cross-Functional Git Collaboration", "Time Management"],
-  },
-  {
-    category: "Business & Security Mindset",
-    items: ["Client Consultation", "Relationship Building", "Social Engineering Awareness"],
-  },
-  {
-    category: "Personal Engineering Strengths",
-    items: ["First-Principles Problem Solving", "Rapid Learning", "Attention to Detail"],
+    id: "data-engineering",
+    title: "Data & Engineering",
+    description: "Scientific computing, statistical modeling, CAD/electromagnetic simulation, and 3D engines.",
+    items: [
+      { name: "NumPy", iconKey: "numpy" },
+      { name: "Pandas", iconKey: "pandas" },
+      { name: "Scikit-learn", iconKey: "sklearn" },
+      { name: "Streamlit", iconKey: "streamlit" },
+      { name: "MATLAB", iconKey: "matlab" },
+      { name: "AutoCAD", iconKey: "autocad" },
+      { name: "CST Studio", iconKey: "cst" },
+      { name: "Unreal Engine", iconKey: "unreal" },
+    ],
   },
 ];

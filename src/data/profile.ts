@@ -1,5 +1,6 @@
 export const PROFILE_DATA = {
   name: "Atia Sanjida",
+  fullName: "Atia Sanjida (Oishi)",
   handle: "AtiaAbk",
   badgeText: "B.Sc. ICE Student • BAUET",
   headlineTop: "Engineering Ideas Into",
@@ -7,89 +8,73 @@ export const PROFILE_DATA = {
   subtitle:
     "Exploring the intersection of software engineering, artificial intelligence, and cybersecurity to build meaningful technology.",
   careerObjective:
-    "Information & Communication Engineering undergraduate with hands-on project and research experience across real-time computer vision, local-first AI agents, full-stack edge web engineering, 3D graphics, and defensive cybersecurity. Driven by first-principles problem solving and collaborative engineering.",
+    "Information & Communication Engineering student at Bangladesh Army University of Engineering & Technology (BAUET) with hands-on software engineering, computer vision, and dataset research experience. I build practical, reliable systems across AI, web platforms, 3D applications, and defensive cybersecurity while collaborating effectively in engineering teams.",
   location: "Rajshahi, Bangladesh",
+  institution: "Bangladesh Army University of Engineering & Technology (BAUET)",
+  degree: "B.Sc. in Information & Communication Engineering",
+  academicStatus: "3rd Year, 2nd Semester",
+  cgpa: "3.72",
   email: "atiasanjida1209@gmail.com",
-  secondaryEmail: "atia.abk@gmail.com",
-  phone: "+880 1708-341409",
   cvUrl: "/cv/Atia_Sanjida_CV.pdf",
-  portraitCutoutWebp: "/images/profile/atia-cutout.webp",
+  portraitWebp: "/images/atia-profile.webp",
   portraitCutoutPng: "/images/profile/atia-cutout.png",
   portraitOriginal: "/images/profile/atia-portrait.jpg",
   socials: {
     github: "https://github.com/AtiaAbk",
-    linkedin: "https://www.linkedin.com/in/atia-sanjida-085947233/",
-    twitter: "https://twitter.com/AtiaOishe",
-    discord: "https://discord.com/users/atia_abk",
+    linkedin: "https://linkedin.com/in/atia-sanjida-085947233",
+    existingPortfolio: "https://atiaoishi.pages.dev",
     foxbat: "https://foxbatintelligence.pages.dev/",
-    previousPortfolio: "https://atiaoishi.pages.dev",
   },
-  rolePills: [
-    {
-      icon: "code",
-      label: "AI & Software Developer",
-    },
-    {
-      icon: "shield",
-      label: "Cybersecurity Explorer",
-    },
-    {
-      icon: "graduation",
-      label: "Information & Communication Engineering Student",
-    },
+  identities: [
+    "AI & Software Developer",
+    "Cybersecurity Explorer",
+    "Information & Communication Engineering Student",
+    "Technical Researcher",
   ],
-  heroStats: [
+  aboutPillars: [
     {
-      id: "education",
-      icon: "graduation",
-      title: "3rd Year, 2nd Semester",
-      subtitle: "B.Sc. in ICE, BAUET",
-      metricLabel: "CGPA",
-      metricValue: "3.72",
+      title: "Engineering Education",
+      description:
+        "Pursuing B.Sc. in Information & Communication Engineering at BAUET (3rd Year, 2nd Semester, CGPA 3.72) following consecutive 5.00 GPAs in HSC and SSC Science.",
     },
     {
-      id: "projects",
-      icon: "laptop",
-      title: "6+ Core Projects",
-      subtitle: "Real-World Solutions",
+      title: "AI & Computer Vision",
+      description:
+        "Developing real-time YOLOv8 object detection pipelines, OpenCV visual analytics, local cognitive desktop assistants, and large-scale annotated research datasets.",
     },
     {
-      id: "cybersecurity",
-      icon: "shield",
-      title: "Cybersecurity",
-      subtitle: "Security Research & Learning",
+      title: "Full-Stack & Systems Software",
+      description:
+        "Building responsive Next.js & Cloudflare D1 web platforms, Streamlit analytics dashboards, async Python microservices, and Java/libGDX 3D applications.",
     },
     {
-      id: "research",
-      icon: "flask",
-      title: "Research",
-      subtitle: "BAUET & LezyLabs",
+      title: "Defensive Cybersecurity & Research",
+      description:
+        "Co-Founder of Foxbat Intelligence offering free security consultation and vulnerability assessment, alongside ongoing clinical and public-safety AI research.",
     },
   ],
   education: [
     {
-      degree: "B.Sc. in Information & Communication Engineering (ICE)",
+      degree: "B.Sc. in Information & Communication Engineering",
       institution: "Bangladesh Army University of Engineering & Technology (BAUET)",
       period: "Pursuing • 3rd Year, 2nd Semester",
       result: "CGPA 3.72 (up to last semester)",
-      highlights: [
-        "Active undergraduate researcher in Medical Endoscopy & PPE Computer Vision datasets",
-        "Hands-on systems programming across Python, C, C++, Java, SQL, and Linux workstations",
-      ],
+      summary:
+        "Focused on software systems, applied machine learning, communication engineering, and undergraduate computer vision research.",
     },
     {
       degree: "Higher Secondary Certificate (HSC) — Science",
       institution: "Rajshahi Government Women's College",
       period: "2023",
       result: "GPA 5.00 / 5.00",
-      highlights: ["Achieved maximum 5.00 GPA in Science division"],
+      summary: "Graduated with top academic distinction in the Science stream.",
     },
     {
       degree: "Secondary School Certificate (SSC) — Science",
       institution: "Fotepur Bausha High School",
       period: "2021",
       result: "GPA 5.00 / 5.00",
-      highlights: ["Achieved maximum 5.00 GPA in Science division"],
+      summary: "Completed secondary education in Science with a 5.00 GPA.",
     },
   ],
   languages: [
@@ -97,19 +82,5 @@ export const PROFILE_DATA = {
     { language: "English", speaking: "Fluent", writing: "Fluent" },
     { language: "Hindi", speaking: "Conversational", writing: "—" },
     { language: "Urdu", speaking: "Conversational", writing: "—" },
-  ],
-  references: [
-    {
-      name: "Partha Pratim Debnath",
-      role: "Associate Professor & Head",
-      department: "Department of ICE, BAUET",
-      email: "parthapratim.ice10@gmail.com",
-    },
-    {
-      name: "Mursheda Nusrat Della",
-      role: "Lecturer",
-      department: "Department of ICE, BAUET",
-      email: "nusratdella.026@bauet.ac.bd",
-    },
   ],
 } as const;
