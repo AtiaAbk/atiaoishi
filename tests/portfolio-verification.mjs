@@ -65,6 +65,20 @@ test("CV research numbers, academic CGPA, and ongoing training separation are ac
 
   assert.ok(profileSrc.includes("3.72"), "Missing verified CGPA 3.72");
   assert.ok(profileSrc.includes("3rd Year, 2nd Semester"), "Missing academic semester");
+  assert.ok(profileSrc.includes("Python & AI/ML Researcher"), "Missing CV/GitHub-aligned Python & AI/ML Researcher identity");
+  assert.ok(!profileSrc.includes("AI & Software Developer"), "Must not retain old AI & Software Developer label");
+  for (const contactItem of [
+    "atia.abk@gmail.com",
+    "atiasanjida1209@gmail.com",
+    "https://github.com/AtiaAbk",
+    "https://www.linkedin.com/in/atia-sanjida-085947233/",
+    "https://twitter.com/AtiaOishe",
+    "https://discord.com/users/atia_abk",
+    "https://www.facebook.com/AtiaAbk",
+    "https://www.reddit.com/user/Funny_Trust8933/",
+  ]) {
+    assert.ok(profileSrc.includes(contactItem), `Missing AtiaAbk profile contact item: ${contactItem}`);
+  }
 
   for (const metric of [
     "3,407",
