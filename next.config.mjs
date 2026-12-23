@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+
 const securityHeaders = [
   {
     key: "X-Content-Type-Options",
@@ -23,6 +25,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  ...(isStaticExport ? { output: "export" } : {}),
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -32,14 +35,18 @@ const nextConfig = {
       },
     ],
   },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
-  },
+  ...(!isStaticExport
+    ? {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;

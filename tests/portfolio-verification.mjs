@@ -1,0 +1,127 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+
+function readText(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), "utf8");
+}
+
+test("All referenced project thumbnails, gallery screenshots, profile images, and CV PDF exist and are valid", () => {
+  const projectsSrc = readText("src/data/projects.ts");
+  const profileSrc = readText("src/data/profile.ts");
+  const githubSectionSrc = readText("src/components/GitHubSection.tsx");
+
+  const assetMatches = [
+    ...projectsSrc.matchAll(/src:\s*"(\/[^"]+)"/g),
+    ...profileSrc.matchAll(/:\s*"(\/(?:images|cv)\/[^"]+)"/g),
+    ...githubSectionSrc.matchAll(/src="(\/images\/[^"]+)"/g),
+  ].map((m) => m[1]);
+
+  assert.ok(assetMatches.length >= 25, "Expected at least 25 local asset references");
+
+  for (const rel of new Set(assetMatches)) {
+    const diskPath = path.join(ROOT, "public", rel);
+    assert.ok(fs.existsSync(diskPath), `Missing public asset on disk: ${rel}`);
+    const stat = fs.statSync(diskPath);
+    assert.ok(stat.size > 400, `Asset ${rel} is unexpectedly tiny (${stat.size} bytes)`);
+
+    const head = fs.readFileSync(diskPath).subarray(0, 64).toString("utf8");
+    assert.ok(
+      !head.startsWith("version https://git-lfs.github.com"),
+      `Asset ${rel} is an unresolved Git LFS pointer`
+    );
+  }
+});
+
+test("All 6 prioritized GitHub repositories and ALAM-CAFE team attribution are verified", () => {
+  const projectsSrc = readText("src/data/projects.ts");
+  const requiredUrls = [
+    "https://github.com/AtiaAbk/ACCESS",
+    "https://github.com/AtiaAbk/Vehicle-Tracking-System",
+    "https://github.com/AtiaAbk/ALAM-CAFE",
+    "https://github.com/AtiaAbk/Queflow-app",
+    "https://github.com/AtiaAbk/2x12-Spark--Birth-of-36-july",
+    "https://github.com/AtiaAbk/Ecommerce-customer-analysis",
+    "https://alamcafe.golden-bengal.workers.dev/",
+  ];
+
+  for (const url of requiredUrls) {
+    assert.ok(projectsSrc.includes(url), `Missing required project URL: ${url}`);
+  }
+
+  assert.ok(
+    projectsSrc.includes("Team Project • Homepage UI Designer"),
+    "ALAM-CAFE must explicitly credit team project status and homepage design contribution"
+  );
+});
+
+test("CV research numbers, academic CGPA, and ongoing training separation are accurate", () => {
+  const profileSrc = readText("src/data/profile.ts");
+  const expSrc = readText("src/data/experience.ts");
+  const certSrc = readText("src/data/certificates.ts");
+
+  assert.ok(profileSrc.includes("3.72"), "Missing verified CGPA 3.72");
+  assert.ok(profileSrc.includes("3rd Year, 2nd Semester"), "Missing academic semester");
+
+  for (const metric of [
+    "3,407",
+    "11,915",
+    "8,295",
+    "14,152",
+    "7,695",
+    "4,824",
+    "3,279",
+    "7,471",
+    "3,932",
+    "4,577",
+  ]) {
+    assert.ok(expSrc.includes(metric), `Missing verified research figure ${metric}`);
+  }
+
+  assert.ok(
+    certSrc.includes("COMPLETED_CERTIFICATES: CertificateRecord[] = []"),
+    "Ongoing courses must not be listed under COMPLETED_CERTIFICATES"
+  );
+  assert.ok(certSrc.includes("Arena Web Security"));
+  assert.ok(certSrc.includes("Harvard University"));
+  assert.ok(certSrc.includes("Unique IT"));
+});
+
+test("Security & Privacy: no tokens, secrets, or private phone numbers exposed in source", () => {
+  const dirsToScan = ["src"];
+  const forbiddenPatterns = [
+    /gho_[A-Za-z0-9_]+/,
+    /ghp_[A-Za-z0-9_]+/,
+    /github_pat_[A-Za-z0-9_]+/,
+    /NEXT_PUBLIC_GITHUB_TOKEN/,
+    /1708-341409/,
+    /1707-533471/,
+    /1746-377565/,
+  ];
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx|js|mjs)$/.test(entry.name)) {
+        const content = fs.readFileSync(full, "utf8");
+        for (const pat of forbiddenPatterns) {
+          assert.ok(!pat.test(content), `Forbidden sensitive pattern ${pat} found in ${full}`);
+        }
+        // Check target="_blank" safety
+        const blankCount = (content.match(/target="_blank"/g) || []).length;
+        const relCount = (content.match(/rel="noopener noreferrer"/g) || []).length;
+        assert.equal(
+          blankCount,
+          relCount,
+          `Every target="_blank" in ${full} must include rel="noopener noreferrer"`
+        );
+      }
+    }
+  }
+
+  for (const d of dirsToScan) walk(path.join(ROOT, d));
+});
