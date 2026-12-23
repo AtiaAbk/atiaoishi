@@ -3,14 +3,18 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  AtSign,
   Check,
   Copy,
   ExternalLink,
   Github,
+  Globe,
   Linkedin,
   Mail,
   MapPin,
+  MessageSquare,
   Send,
+  Share2,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -28,6 +32,26 @@ function sanitizeInput(value: string, maxLen: number): string {
   return value.replace(/[<>]/g, "").trim().slice(0, maxLen);
 }
 
+function ChannelIcon({ id }: { id: string }) {
+  const cls = "h-4 w-4 shrink-0 text-portfolio-lavender";
+  switch (id) {
+    case "github":
+      return <Github className={cls} />;
+    case "linkedin":
+      return <Linkedin className="h-4 w-4 shrink-0 text-portfolio-sky" />;
+    case "twitter":
+      return <AtSign className={cls} />;
+    case "discord":
+      return <MessageSquare className="h-4 w-4 shrink-0 text-portfolio-sky" />;
+    case "facebook":
+      return <Share2 className={cls} />;
+    case "reddit":
+      return <Globe className="h-4 w-4 shrink-0 text-portfolio-sky" />;
+    default:
+      return <Globe className={cls} />;
+  }
+}
+
 export function ContactSection() {
   const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
@@ -37,7 +61,7 @@ export function ContactSection() {
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
 
   function validate(): FormErrors {
     const next: FormErrors = {};
@@ -89,11 +113,11 @@ export function ContactSection() {
     setSubmitted(true);
   }
 
-  async function handleCopyEmail() {
+  async function handleCopyEmail(addr: string) {
     try {
-      await navigator.clipboard.writeText(PROFILE_DATA.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(addr);
+      setCopiedEmail(addr);
+      setTimeout(() => setCopiedEmail(null), 2200);
     } catch {
       // Clipboard unavailable
     }
@@ -106,13 +130,13 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Get In Touch"
-          title="Let's Collaborate on Meaningful Engineering"
-          subtitle="Open to software engineering internships, AI and computer vision research collaborations, and defensive security discussions."
+          eyebrow="Let's Connect"
+          title="Get In Touch & Connect Across Platforms"
+          subtitle="All public contact and community channels verified directly from github.com/AtiaAbk/AtiaAbk — open to AI/ML research collaborations, internships, and cybersecurity discussions."
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Direct Channels Card */}
+          {/* Complete Contact & Social Directory from AtiaAbk/AtiaAbk */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -122,94 +146,98 @@ export function ContactSection() {
           >
             <div>
               <h3 className="font-heading text-xl font-bold text-portfolio-text">
-                Direct Contact Channels
+                Verified Contact Directory
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-portfolio-muted">
-                Reach out directly via email or connect through GitHub and LinkedIn.
+              <p className="mt-1.5 text-sm leading-relaxed text-portfolio-muted">
+                Reach out directly by email or connect on any of my active platforms from{" "}
+                <span className="font-mono text-xs text-portfolio-lavender">@AtiaAbk</span>.
               </p>
 
-              <div className="mt-6 space-y-4">
-                {/* Email */}
-                <div className="rounded-xl border border-portfolio-border bg-portfolio-bg/65 p-4">
-                  <p className="text-xs font-semibold tracking-wider text-portfolio-muted uppercase">
-                    Email
-                  </p>
-                  <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <a
-                      href={`mailto:${PROFILE_DATA.email}`}
-                      className="inline-flex items-center gap-2 truncate text-sm font-semibold text-portfolio-text hover:text-portfolio-lavender"
-                    >
-                      <Mail className="h-4 w-4 shrink-0 text-portfolio-lavender" />
-                      <span className="truncate">{PROFILE_DATA.email}</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-portfolio-border bg-portfolio-card px-2.5 py-1 text-xs text-portfolio-muted transition hover:text-portfolio-text"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                {/* GitHub */}
-                <a
-                  href={PROFILE_DATA.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-portfolio-border bg-portfolio-bg/65 p-4 transition hover:border-portfolio-primary/55"
-                >
-                  <div className="flex items-center gap-3">
-                    <Github className="h-5 w-5 text-portfolio-lavender" />
-                    <div>
-                      <p className="text-xs font-semibold text-portfolio-muted uppercase">
-                        GitHub
-                      </p>
-                      <p className="text-sm font-semibold text-portfolio-text">
-                        github.com/AtiaAbk
-                      </p>
+              {/* Primary GitHub Email + CV Email */}
+              <div className="mt-5 space-y-2.5">
+                {[
+                  { label: "GitHub Email", addr: PROFILE_DATA.email },
+                  { label: "Academic / CV Email", addr: PROFILE_DATA.cvEmail },
+                ].map((item) => (
+                  <div
+                    key={item.addr}
+                    className="rounded-xl border border-portfolio-border bg-portfolio-bg/65 p-3.5"
+                  >
+                    <p className="text-[11px] font-semibold tracking-wider text-portfolio-muted uppercase">
+                      {item.label}
+                    </p>
+                    <div className="mt-1 flex items-center justify-between gap-2">
+                      <a
+                        href={`mailto:${item.addr}`}
+                        className="inline-flex items-center gap-2 truncate text-sm font-semibold text-portfolio-text hover:text-portfolio-lavender"
+                      >
+                        <Mail className="h-4 w-4 shrink-0 text-portfolio-lavender" />
+                        <span className="truncate">{item.addr}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmail(item.addr)}
+                        aria-label={`Copy ${item.addr}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-portfolio-border bg-portfolio-card px-2.5 py-1 text-xs text-portfolio-muted transition hover:text-portfolio-text"
+                      >
+                        {copiedEmail === item.addr ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
-                  <ExternalLink className="h-4 w-4 text-portfolio-muted" />
-                </a>
+                ))}
+              </div>
 
-                {/* LinkedIn */}
-                <a
-                  href={PROFILE_DATA.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-portfolio-border bg-portfolio-bg/65 p-4 transition hover:border-portfolio-primary/55"
-                >
-                  <div className="flex items-center gap-3">
-                    <Linkedin className="h-5 w-5 text-portfolio-sky" />
-                    <div>
-                      <p className="text-xs font-semibold text-portfolio-muted uppercase">
-                        LinkedIn
-                      </p>
-                      <p className="text-sm font-semibold text-portfolio-text">
-                        in/atia-sanjida-085947233
-                      </p>
+              {/* All 6 Social Channels from AtiaAbk/AtiaAbk */}
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {PROFILE_DATA.contactChannels.map((ch) => (
+                  <a
+                    key={ch.id}
+                    href={ch.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-xl border border-portfolio-border bg-portfolio-bg/60 px-3.5 py-3 transition hover:border-portfolio-primary/55 hover:bg-portfolio-bg"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <ChannelIcon id={ch.id} />
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold text-portfolio-muted uppercase">
+                          {ch.label}
+                        </p>
+                        <p className="truncate text-xs font-semibold text-portfolio-text">
+                          {ch.handle}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <ExternalLink className="h-4 w-4 text-portfolio-muted" />
-                </a>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-portfolio-muted" />
+                  </a>
+                ))}
               </div>
             </div>
 
-            <div className="mt-6 flex items-center gap-2 border-t border-portfolio-border pt-5 text-xs text-portfolio-muted">
-              <MapPin className="h-4 w-4 text-portfolio-sky" />
-              <span>{PROFILE_DATA.location} • BAUET</span>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-portfolio-border pt-4 text-xs text-portfolio-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-portfolio-sky" />
+                {PROFILE_DATA.location} • BAUET
+              </span>
+              <a
+                href={PROFILE_DATA.socials.foxbat}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-portfolio-lavender hover:text-portfolio-text"
+              >
+                Foxbat Intelligence
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </motion.div>
 
@@ -222,7 +250,7 @@ export function ContactSection() {
             className="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
             <h3 className="font-heading text-xl font-bold text-portfolio-text">
-              Send a Message
+              Send a Direct Message
             </h3>
             <p className="mt-1 text-xs text-portfolio-muted sm:text-sm">
               Validated client-side and composed directly in your mail client to{" "}
@@ -230,7 +258,6 @@ export function ContactSection() {
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-              {/* Honeypot anti-bot field */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="company-website">Website</label>
                 <input
@@ -311,7 +338,7 @@ export function ContactSection() {
                   required
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Research Collaboration / Software Opportunity"
+                  placeholder="Research Collaboration / Internship / Security Consultation"
                   className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
                 />
                 {errors.subject && (
@@ -331,12 +358,12 @@ export function ContactSection() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={4}
+                  rows={5}
                   maxLength={2000}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share details about your project, team, or question..."
+                  placeholder="Share details about your project, research team, or question..."
                   className="mt-1.5 w-full resize-y rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
                 />
                 {errors.message && (
