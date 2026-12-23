@@ -13,28 +13,27 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/35 py-20 sm:py-24"
+      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/35 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Background & Milestones"
-          title="Experience & Academic Timeline"
-          subtitle="Verified startup leadership, university and applied AI research roles, and academic credentials."
+          eyebrow="Timeline"
+          title="Experience & Education"
         />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          {/* Professional & Research Experience Column */}
+        <div className="mt-10 grid gap-10 lg:grid-cols-2">
+          {/* Experience Column */}
           <div>
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
                 <Briefcase className="h-4 w-4" />
               </div>
               <h3 className="font-heading text-xl font-bold text-portfolio-text">
-                Research &amp; Startup Experience
+                Experience
               </h3>
             </div>
 
-            <div className="relative mt-6 space-y-6 border-l border-portfolio-border pl-6">
+            <div className="relative mt-6 space-y-5 border-l border-portfolio-border pl-6">
               {EXPERIENCE_TIMELINE.map((item, idx) => (
                 <motion.div
                   key={item.id}
@@ -42,14 +41,14 @@ export function ExperienceSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{
-                    duration: 0.4,
-                    delay: prefersReducedMotion ? 0 : idx * 0.07,
+                    duration: 0.38,
+                    delay: prefersReducedMotion ? 0 : idx * 0.06,
                   }}
-                  className="surface-card relative rounded-2xl p-6"
+                  className="surface-card relative rounded-2xl p-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-7 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-primary bg-portfolio-bg"
+                    className="absolute top-6 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-primary bg-portfolio-bg"
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -61,7 +60,7 @@ export function ExperienceSection() {
                     </span>
                   </div>
 
-                  <h4 className="mt-3 font-heading text-lg font-bold text-portfolio-text">
+                  <h4 className="mt-2.5 font-heading text-lg font-bold text-portfolio-text">
                     {item.role}
                   </h4>
                   <div className="mt-0.5 flex flex-wrap items-center gap-2">
@@ -81,11 +80,7 @@ export function ExperienceSection() {
                     )}
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-portfolio-muted">
-                    {item.summary}
-                  </p>
-
-                  <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-portfolio-text/90 sm:text-sm">
+                  <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
                     {item.bullets.map((b) => (
                       <li key={b}>• {b}</li>
                     ))}
@@ -95,7 +90,7 @@ export function ExperienceSection() {
             </div>
           </div>
 
-          {/* Education Timeline Column */}
+          {/* Education Column */}
           <div>
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-portfolio-sky/15 text-portfolio-sky">
@@ -106,7 +101,7 @@ export function ExperienceSection() {
               </h3>
             </div>
 
-            <div className="relative mt-6 space-y-6 border-l border-portfolio-border pl-6">
+            <div className="relative mt-6 space-y-5 border-l border-portfolio-border pl-6">
               {PROFILE_DATA.education.map((edu, idx) => (
                 <motion.div
                   key={edu.degree}
@@ -114,14 +109,14 @@ export function ExperienceSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{
-                    duration: 0.4,
-                    delay: prefersReducedMotion ? 0 : idx * 0.07,
+                    duration: 0.38,
+                    delay: prefersReducedMotion ? 0 : idx * 0.06,
                   }}
-                  className="surface-card relative rounded-2xl p-6"
+                  className="surface-card relative rounded-2xl p-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-7 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-sky bg-portfolio-bg"
+                    className="absolute top-6 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-sky bg-portfolio-bg"
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -133,14 +128,11 @@ export function ExperienceSection() {
                     </span>
                   </div>
 
-                  <h4 className="mt-3 font-heading text-lg font-bold text-portfolio-text">
+                  <h4 className="mt-2.5 font-heading text-lg font-bold text-portfolio-text">
                     {edu.degree}
                   </h4>
                   <p className="mt-0.5 text-sm font-medium text-portfolio-lavender">
                     {edu.institution}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-portfolio-muted">
-                    {edu.summary}
                   </p>
                 </motion.div>
               ))}

@@ -38,9 +38,8 @@ export function CertificatesSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Credentials & Professional Training"
-          title="Certifications & Ongoing Coursework"
-          subtitle="Clearly separated between verified completed credentials and active professional training programs — powered by a centralized registry ready for future certificate uploads."
+          eyebrow="Training"
+          title="Certificates & Ongoing Learning"
         />
 
         {/* 1. Currently Learning (Active Ongoing Training from CV) */}
@@ -190,7 +189,7 @@ export function CertificatesSection() {
                       Verified Certificate Gallery Ready
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
-                      Ongoing training programs at Harvard University (CS50 Cybersecurity), Arena Web Security, and Unique IT are actively in progress and intentionally listed above until official completion credentials are issued.
+                      Ongoing courses are listed under Currently Learning until official completion certificates are issued.
                     </p>
                   </div>
                 </div>

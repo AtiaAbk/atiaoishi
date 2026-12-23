@@ -39,9 +39,8 @@ export function ResearchSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Technical Research"
-          title="Computer Vision Dataset Engineering & Model Evaluation"
-          subtitle="Hands-on academic and applied AI research spanning medical endoscopy annotation, clinical record auditing at BAUET, and real-time hazard detection at LezyLabs."
+          eyebrow="Research"
+          title="Research Contributions"
         />
 
         {/* Minimal Contextualized Research Metrics */}

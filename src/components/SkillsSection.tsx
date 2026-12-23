@@ -124,9 +124,8 @@ export function SkillsSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Technical Capabilities"
-          title="Engineering & Research Stack"
-          subtitle="Organized across core programming languages, computer vision, agentic AI workflows, defensive cybersecurity, full-stack development, databases, and scientific tools."
+          eyebrow="Skills"
+          title="Technical Skills"
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -158,11 +157,7 @@ export function SkillsSection() {
                   </div>
                 </div>
 
-                <p className="mt-2.5 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
-                  {category.description}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {category.items.map((skill) => (
                     <div
                       key={skill.name}

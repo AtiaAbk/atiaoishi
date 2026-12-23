@@ -64,9 +64,8 @@ export function ProjectsSection({ liveRepos }: ProjectsSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Verified GitHub Showcase"
-            title="Selected Engineering Projects"
-            subtitle="Directly sourced and verified from github.com/AtiaAbk — featuring authentic application screenshots, notebook plots, 3D runtime renders, and repository-verified architectures."
+            eyebrow="Projects"
+            title="Featured Projects"
           />
 
           <a
