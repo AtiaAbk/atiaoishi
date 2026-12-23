@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { PROJECTS_DATA } from "@/data/projects";
 import { useGitHubStats } from "@/lib/github/useGitHubStats";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
@@ -22,7 +21,7 @@ export default function PortfolioHomePage() {
     <div className="min-h-screen bg-portfolio-bg text-portfolio-text">
       <Navbar />
       <main>
-        <HeroSection curatedProjectCount={PROJECTS_DATA.length} />
+        <HeroSection />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection liveRepos={github.repos} />

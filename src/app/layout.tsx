@@ -2,27 +2,26 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Atia Sanjida | Python, AI/ML, Computer Vision & Cybersecurity Portfolio",
+  title: "Atia Sanjida (Oishi) | Systems, Defensive Security & Applied AI",
   description:
-    "Personal engineering portfolio of Atia Sanjida (Oishi) — B.Sc. Information & Communication Engineering student at BAUET exploring Python, AI/ML, Computer Vision, and Cybersecurity.",
+    "Atia Sanjida (Oishi) — Independent Systems Engineering Learner & B.Sc. in Information & Communication Engineering Undergrad exploring Cybersecurity, Systems Engineering, and Python & AI/ML.",
   keywords: [
     "Atia Sanjida",
     "Atia Sanjida Oishi",
     "AtiaAbk",
-    "BAUET",
-    "Python & AI/ML Researcher",
-    "Computer Vision",
-    "Cybersecurity Explorer",
-    "Foxbat Intelligence",
+    "Information & Communication Engineering",
+    "Systems Engineering",
+    "Defensive Security",
+    "Python & AI/ML",
   ],
-  authors: [{ name: "Atia Sanjida", url: "https://github.com/AtiaAbk" }],
+  authors: [{ name: "Atia Sanjida (Oishi)", url: "https://github.com/AtiaAbk" }],
   metadataBase: new URL("https://atiaoishi.pages.dev"),
   openGraph: {
-    title: "Atia Sanjida — Engineering Ideas Into Intelligent Solutions",
+    title: "Atia Sanjida (Oishi) — Systems, Defensive Security & Applied AI",
     description:
-      "Python & AI/ML Researcher, Cybersecurity Explorer, and B.Sc. ICE Student at BAUET. Explore verified GitHub projects, research, and technical capabilities.",
+      "Independent Systems Engineering Learner & B.Sc. in Information & Communication Engineering Undergrad.",
     url: "https://atiaoishi.pages.dev",
-    siteName: "Atia Sanjida Portfolio",
+    siteName: "Atia Sanjida",
     type: "website",
   },
 };

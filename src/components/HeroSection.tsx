@@ -6,22 +6,17 @@ import {
   ArrowRight,
   ChevronDown,
   Code2,
+  Cpu,
   Download,
-  FlaskConical,
   Github,
   GraduationCap,
-  Laptop,
   Linkedin,
-  Rocket,
   ShieldCheck,
+  Terminal,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
-interface HeroSectionProps {
-  curatedProjectCount: number;
-}
-
-export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
+export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -29,7 +24,7 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
       id="home"
       className="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20"
     >
-      {/* Premium Single Abstract Hero Background: Deep Navy + CSS Radial Gradients + Smooth Organic SVG Curves */}
+      {/* Abstract Navy & Indigo Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -49,7 +44,7 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
           animate={
             prefersReducedMotion
               ? undefined
-              : { y: [0, -8, 0], scale: [1, 1.012, 1] }
+              : { y: [0, -8, 0], scale: [1, 1.01, 1] }
           }
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         >
@@ -75,55 +70,51 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
             stroke="url(#heroCurveStroke)"
             strokeWidth="2"
           />
-          <path
-            d="M-40 765C260 675 560 810 920 725C1160 668 1310 560 1490 605"
-            stroke="url(#heroCurveStroke)"
-            strokeWidth="1.5"
-            opacity="0.7"
-          />
         </motion.svg>
 
-        {/* Subtle Edge Dot Grids matching reference proportions */}
         <div className="bg-dot-pattern absolute top-1/2 left-3 hidden h-36 w-12 -translate-y-1/2 opacity-45 xl:block" />
         <div className="bg-dot-pattern absolute top-28 right-4 hidden h-36 w-14 opacity-45 xl:block" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column */}
+          {/* Left Column — Strictly AtiaAbk/AtiaAbk terms */}
           <motion.div
             className="lg:col-span-7"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
           >
-            {/* Status Badge */}
+            {/* Status Pill from AtiaAbk/AtiaAbk banner-v7.svg */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-portfolio-border bg-portfolio-secondary/90 px-4 py-1.5 text-xs font-medium text-portfolio-text sm:text-sm">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]" />
               <span>{PROFILE_DATA.badgeText}</span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="mt-6 font-heading text-4xl font-extrabold tracking-tight text-portfolio-text sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]">
+            {/* Greeting & Main Heading from AtiaAbk/AtiaAbk */}
+            <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-portfolio-lavender uppercase sm:text-sm">
+              Hi there, I&apos;m
+            </p>
+            <h1 className="mt-1.5 font-heading text-4xl font-extrabold tracking-tight text-portfolio-text sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
               <span className="block">{PROFILE_DATA.headlineTop}</span>
-              <span className="mt-1 block bg-gradient-to-r from-[#9D8DF8] via-portfolio-primary to-portfolio-sky bg-clip-text text-transparent">
+              <span className="mt-1.5 block bg-gradient-to-r from-[#9D8DF8] via-portfolio-primary to-portfolio-sky bg-clip-text text-2xl sm:text-3xl lg:text-[2.35rem] lg:leading-[1.2] text-transparent">
                 {PROFILE_DATA.headlineGradient}
               </span>
             </h1>
 
-            {/* Supporting Text */}
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-portfolio-muted sm:text-lg">
+            {/* Concise 1-line learner bio from AtiaAbk/AtiaAbk system-spec-v5.svg */}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-portfolio-muted sm:text-lg">
               {PROFILE_DATA.subtitle}
             </p>
 
-            {/* Professional Identities aligned with CV & GitHub bio */}
+            {/* 3 Exact Focus Tracks from AtiaAbk/AtiaAbk banner-v7.svg */}
             <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-0">
               <div className="flex items-start gap-2.5 sm:border-r sm:border-portfolio-border sm:pr-5">
-                <Code2 className="mt-0.5 h-5 w-5 shrink-0 text-portfolio-lavender" />
+                <Terminal className="mt-0.5 h-5 w-5 shrink-0 text-portfolio-lavender" />
                 <span className="text-xs leading-snug font-medium text-portfolio-text sm:text-sm">
-                  Python &amp; AI/ML
+                  Systems Engineering
                   <br />
-                  Researcher
+                  <span className="text-portfolio-muted">&amp; Computer Networks</span>
                 </span>
               </div>
 
@@ -132,14 +123,16 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
                 <span className="text-xs leading-snug font-medium text-portfolio-text sm:text-sm">
                   Cybersecurity
                   <br />
-                  Explorer
+                  <span className="text-portfolio-muted">&amp; Ethical Hacking</span>
                 </span>
               </div>
 
               <div className="flex items-start gap-2.5 sm:pl-5">
-                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-portfolio-sky" />
+                <Code2 className="mt-0.5 h-5 w-5 shrink-0 text-portfolio-sky" />
                 <span className="text-xs leading-snug font-medium text-portfolio-text sm:text-sm">
-                  Information &amp; Communication Engineering Student
+                  Exploring Python
+                  <br />
+                  <span className="text-portfolio-muted">&amp; AI / ML</span>
                 </span>
               </div>
             </div>
@@ -148,10 +141,9 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-portfolio-primary via-[#6C77EA] to-portfolio-sky px-6 py-3.5 text-sm font-semibold text-white shadow-accent transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-portfolio-primary via-[#6C77EA] to-portfolio-sky px-6 py-3.5 text-sm font-semibold text-white shadow-accent transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
               >
-                <Rocket className="h-4 w-4" />
-                <span>Explore My Work</span>
+                <span>View Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
 
@@ -161,7 +153,7 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
                 className="inline-flex items-center gap-2 rounded-full border border-portfolio-border bg-portfolio-secondary/90 px-6 py-3.5 text-sm font-semibold text-portfolio-text transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/60 hover:bg-portfolio-card"
               >
                 <Download className="h-4 w-4 text-portfolio-lavender" />
-                <span>Download Resume</span>
+                <span>Download CV</span>
               </a>
 
               <div className="flex items-center gap-2.5">
@@ -187,7 +179,7 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Authentic Portrait with Subtle Orbital Framing */}
+          {/* Right Column: Authentic Portrait */}
           <motion.div
             className="relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:col-span-5 lg:max-w-none"
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
@@ -195,18 +187,15 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
             transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
           >
             <div className="relative flex h-[410px] w-full items-end justify-center sm:h-[475px]">
-              {/* Soft Indigo Aura */}
               <div
                 aria-hidden="true"
                 className="absolute top-10 h-[330px] w-[310px] rounded-[48%_52%_50%_50%/44%_46%_54%_56%] bg-gradient-to-br from-portfolio-primary/25 via-portfolio-lavender/15 to-portfolio-sky/20 blur-2xl sm:h-[375px] sm:w-[355px]"
               />
-              {/* Organic Portrait Stage */}
               <div
                 aria-hidden="true"
                 className="absolute top-14 h-[315px] w-[295px] rounded-[46%_54%_48%_52%/45%_43%_57%_55%] border border-portfolio-border/90 bg-gradient-to-b from-[#1C2847]/90 via-[#141D35]/95 to-[#0B1020] shadow-card sm:h-[360px] sm:w-[340px]"
               />
 
-              {/* Subtle Orbital Ellipse & Spheres matching reference */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 520 460"
@@ -238,19 +227,17 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
                 <circle cx="76" cy="366" r="10" fill="url(#sphereFill)" opacity="0.85" />
               </svg>
 
-              {/* Atia Sanjida's Real Portrait */}
               <picture className="relative z-10 flex items-end justify-center">
                 <source srcSet={PROFILE_DATA.portraitWebp} type="image/webp" />
                 <img
                   src={PROFILE_DATA.portraitCutoutPng}
-                  alt="Atia Sanjida — B.Sc. ICE Student at BAUET"
+                  alt="Atia Sanjida (Oishi) — B.Sc. in ICE Undergrad"
                   width={430}
                   height={538}
                   className="h-[380px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(6,10,24,0.85)] sm:h-[445px]"
                 />
               </picture>
 
-              {/* Bottom Organic Curve grounding portrait */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 520 120"
@@ -286,47 +273,27 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* 4 Highlight Cards below Hero matching reference */}
+        {/* 4 Compact Cards below Hero — Verbatim AtiaAbk/AtiaAbk pillars */}
         <motion.div
           className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="surface-card flex items-center justify-between rounded-2xl px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/50">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="font-heading text-sm font-bold text-portfolio-text">
-                  3rd Year, 2nd Semester
-                </p>
-                <p className="mt-0.5 text-xs text-portfolio-muted">B.Sc. in ICE, BAUET</p>
-              </div>
-            </div>
-            <div className="border-l border-portfolio-border pl-4 text-right">
-              <p className="text-[11px] font-medium tracking-wider text-portfolio-muted uppercase">
-                CGPA
-              </p>
-              <p className="font-heading text-xl font-extrabold text-portfolio-text">
-                3.72
-              </p>
-            </div>
-          </div>
-
           <a
-            href="#projects"
+            href="#experience"
             className="surface-card flex items-center gap-3.5 rounded-2xl px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/50"
           >
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
-              <Laptop className="h-6 w-6" />
+              <GraduationCap className="h-6 w-6" />
             </div>
             <div>
               <p className="font-heading text-sm font-bold text-portfolio-text">
-                {curatedProjectCount}+ Projects
+                B.Sc. in ICE
               </p>
-              <p className="mt-0.5 text-xs text-portfolio-muted">Real-World Solutions</p>
+              <p className="mt-0.5 text-xs text-portfolio-muted">
+                Undergrad • Active on GitHub
+              </p>
             </div>
           </a>
 
@@ -334,31 +301,50 @@ export function HeroSection({ curatedProjectCount }: HeroSectionProps) {
             href="#skills"
             className="surface-card flex items-center gap-3.5 rounded-2xl px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/50"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-sky/15 text-portfolio-sky">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
+              <Terminal className="h-6 w-6" />
             </div>
             <div>
               <p className="font-heading text-sm font-bold text-portfolio-text">
-                Cybersecurity
+                Systems Eng.
               </p>
               <p className="mt-0.5 text-xs text-portfolio-muted">
-                Security Research &amp; Learning
+                Linux &amp; OS Internals
               </p>
             </div>
           </a>
 
           <a
-            href="#research"
+            href="#certificates"
             className="surface-card flex items-center gap-3.5 rounded-2xl px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/50"
           >
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-sky/15 text-portfolio-sky">
-              <FlaskConical className="h-6 w-6" />
+              <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
               <p className="font-heading text-sm font-bold text-portfolio-text">
-                Research
+                Defensive Security
               </p>
-              <p className="mt-0.5 text-xs text-portfolio-muted">BAUET &amp; LezyLabs</p>
+              <p className="mt-0.5 text-xs text-portfolio-muted">
+                Vulnerability Analysis
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="#projects"
+            className="surface-card flex items-center gap-3.5 rounded-2xl px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/50"
+          >
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-sky/15 text-portfolio-sky">
+              <Cpu className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="font-heading text-sm font-bold text-portfolio-text">
+                Applied AI
+              </p>
+              <p className="mt-0.5 text-xs text-portfolio-muted">
+                Python, AI/ML &amp; YOLOv8
+              </p>
             </div>
           </a>
         </motion.div>
