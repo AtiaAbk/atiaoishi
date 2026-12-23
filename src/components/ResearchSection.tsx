@@ -1,0 +1,152 @@
+"use client";
+
+import React from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Calendar, CheckCircle2, Database, FlaskConical, Microscope } from "lucide-react";
+import { RESEARCH_PROJECTS } from "@/data/experience";
+import { SectionHeader } from "@/components/SectionHeader";
+
+const SUMMARY_STATS = [
+  {
+    value: "18,913",
+    label: "Total Research Images Curated & Annotated",
+    context: "Medical Endoscopy, PPE, Child & Public Safety",
+  },
+  {
+    value: "38,115",
+    label: "Precision Bounding-Box & Anatomical Labels",
+    context: "Across BAUET & LezyLabs Computer Vision Datasets",
+  },
+  {
+    value: "7,695",
+    label: "Clinical Patient Records Audited",
+    context: "Across 135 Patient Batches at BAUET",
+  },
+  {
+    value: "4,824",
+    label: "Clinical Data Issues Resolved",
+    context: "Systematic Medical Dataset QA & Verification",
+  },
+];
+
+export function ResearchSection() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <section
+      id="research"
+      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/35 py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Technical Research"
+          title="Computer Vision Dataset Engineering & Model Evaluation"
+          subtitle="Hands-on academic and applied AI research spanning medical endoscopy annotation, clinical record auditing at BAUET, and real-time hazard detection at LezyLabs."
+        />
+
+        {/* Minimal Contextualized Research Metrics */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SUMMARY_STATS.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.38,
+                delay: prefersReducedMotion ? 0 : idx * 0.06,
+              }}
+              className="surface-card rounded-2xl p-5"
+            >
+              <p className="font-heading text-3xl font-extrabold text-portfolio-text">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 text-xs font-semibold text-portfolio-lavender sm:text-sm">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-xs text-portfolio-muted">{stat.context}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Detailed Research Cards */}
+        <div className="mt-8 grid gap-7 lg:grid-cols-2">
+          {RESEARCH_PROJECTS.map((item, idx) => {
+            const Icon = idx === 0 ? Microscope : FlaskConical;
+            return (
+              <motion.article
+                key={item.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.42,
+                  delay: prefersReducedMotion ? 0 : idx * 0.08,
+                }}
+                className="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+              >
+                <div>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-xl font-bold text-portfolio-text">
+                          {item.role}
+                        </h3>
+                        <p className="text-sm font-medium text-portfolio-sky">
+                          {item.organization}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-border bg-portfolio-bg/70 px-3 py-1 font-mono text-xs text-portfolio-muted">
+                      <Calendar className="h-3.5 w-3.5 text-portfolio-lavender" />
+                      {item.period}
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-xs font-semibold tracking-wider text-portfolio-muted uppercase">
+                    {item.domain}
+                  </p>
+
+                  {/* Sub-Metrics Pills */}
+                  <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+                    {item.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-xl border border-portfolio-border/80 bg-portfolio-bg/60 p-3"
+                      >
+                        <p className="flex items-center gap-1 text-[11px] font-medium text-portfolio-muted">
+                          <Database className="h-3 w-3 text-portfolio-sky" />
+                          {m.label}
+                        </p>
+                        <p className="mt-1 font-mono text-xs font-semibold text-portfolio-text">
+                          {m.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Verified Contributions */}
+                  <ul className="mt-5 space-y-2.5">
+                    {item.highlights.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-portfolio-muted"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-lavender" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
