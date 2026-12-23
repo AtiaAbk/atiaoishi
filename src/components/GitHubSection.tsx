@@ -42,9 +42,9 @@ export function GitHubSection({ github }: GitHubSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <SectionHeader
-            eyebrow="GitHub Engineering Telemetry"
-            title="Open-Source Repositories & Contribution Activity"
-            subtitle="Live public repository metadata, primary language breakdown, and recent activity synchronized from github.com/AtiaAbk with server-side caching."
+            eyebrow="GitHub"
+            title="Live GitHub Activity"
+            subtitle="Live activity and metrics automatically updated from GitHub contributions."
           />
 
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-portfolio-border bg-portfolio-secondary px-3.5 py-1.5 text-xs text-portfolio-muted sm:self-auto">

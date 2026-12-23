@@ -25,7 +25,7 @@ export function Footer() {
               {PROFILE_DATA.fullName}
             </p>
             <p className="mt-1 text-xs text-portfolio-muted sm:text-sm">
-              Python &amp; AI/ML Researcher • Cybersecurity Explorer • B.Sc. ICE Student at BAUET
+              B.Sc. in Information &amp; Communication Engineering • Systems, Defensive Security &amp; Applied AI
             </p>
           </div>
 
@@ -90,17 +90,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-portfolio-border/60 pt-6 text-xs text-portfolio-muted sm:flex-row sm:items-center">
           <p>© {year} Atia Sanjida. All rights reserved.</p>
-          <p>
-            Verified project metadata &amp; contact channels sourced from{" "}
-            <a
-              href={PROFILE_DATA.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-portfolio-lavender hover:underline"
-            >
-              github.com/AtiaAbk
-            </a>
-          </p>
+          <p>Always Learning · Constantly Building · Pushing Code Daily</p>
         </div>
       </div>
     </footer>

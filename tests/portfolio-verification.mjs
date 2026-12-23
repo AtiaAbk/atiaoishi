@@ -65,7 +65,8 @@ test("CV research numbers, academic CGPA, and ongoing training separation are ac
 
   assert.ok(profileSrc.includes("3.72"), "Missing verified CGPA 3.72");
   assert.ok(profileSrc.includes("3rd Year, 2nd Semester"), "Missing academic semester");
-  assert.ok(profileSrc.includes("Python & AI/ML Researcher"), "Missing CV/GitHub-aligned Python & AI/ML Researcher identity");
+  assert.ok(profileSrc.includes("Independent Systems Engineering Learner"), "Missing AtiaAbk profile learner bio");
+  assert.ok(profileSrc.includes("B.Sc. ICE • Systems & Security"), "Missing AtiaAbk banner badge");
   assert.ok(!profileSrc.includes("AI & Software Developer"), "Must not retain old AI & Software Developer label");
   for (const contactItem of [
     "atia.abk@gmail.com",

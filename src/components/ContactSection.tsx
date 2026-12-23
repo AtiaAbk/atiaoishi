@@ -130,9 +130,9 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Let's Connect"
-          title="Get In Touch & Connect Across Platforms"
-          subtitle="All public contact and community channels verified directly from github.com/AtiaAbk/AtiaAbk — open to AI/ML research collaborations, internships, and cybersecurity discussions."
+          eyebrow="Contact"
+          title="Let's Connect"
+          subtitle="Feel free to connect or collaborate on systems, Linux, and development projects!"
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
