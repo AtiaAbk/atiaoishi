@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="55%" stop-color="#0F1734"/>
+      <stop offset="100%" stop-color="#17113A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#6366F1" stroke-width="1">
+    <path d="M0 135H1200M0 270H1200M0 405H1200M0 540H1200"/>
+    <path d="M200 0V675M400 0V675M600 0V675M800 0V675M1000 0V675"/>
+  </g>
+  <rect x="48" y="42" width="286" height="32" rx="16" fill="#1E1B4B" stroke="#6366F1" stroke-opacity="0.5"/>
+  <circle cx="68" cy="58" r="5" fill="#22D3EE"/>
+  <text x="84" y="63" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="1">SYSTEM ARCHITECTURE PREVIEW</text>
+
+  <text x="48" y="122" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">Real-Time Vehicle Tracking System</text>
+  <text x="48" y="156" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="17">YOLOv8s Detection • Custom Euclidean Centroid Tracker • Dual-Line Counting • Firebase RTDB</text>
+
+  <!-- Pipeline Boxes -->
+  <g transform="translate(48, 210)">
+    <rect width="245" height="230" rx="18" fill="#0B132B" fill-opacity="0.88" stroke="#334155" stroke-width="1.5"/>
+    <rect x="20" y="22" width="52" height="26" rx="8" fill="#1E293B"/>
+    <text x="32" y="39" fill="#38BDF8" font-family="monospace" font-size="13" font-weight="700">INPUT</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Video &amp; Camera Feed</text>
+    <text x="20" y="108" fill="#94A3B8" font-family="monospace" font-size="14">cv2.VideoCapture()</text>
+    <text x="20" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Recorded Traffic MP4</text>
+    <text x="20" y="164" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Live Webcam / CCTV</text>
+    <text x="20" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• 1020×500 Frame Normalization</text>
+  </g>
+
+  <path d="M298 325H330" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+
+  <g transform="translate(335, 210)">
+    <rect width="265" height="230" rx="18" fill="#0B132B" fill-opacity="0.88" stroke="#6366F1" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="20" y="22" width="76" height="26" rx="8" fill="#312E81"/>
+    <text x="31" y="39" fill="#A5B4FC" font-family="monospace" font-size="13" font-weight="700">YOLOv8s</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Multi-Class Detection</text>
+    <text x="20" y="108" fill="#94A3B8" font-family="monospace" font-size="14">YOLO('yolov8s.pt') + coco.txt</text>
+    <text x="20" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Car / Bus Classification</text>
+    <text x="20" y="164" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Truck / Motorcycle Classes</text>
+    <text x="20" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Bounding Box Extraction</text>
+  </g>
+
+  <path d="M605 325H637" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+
+  <g transform="translate(642, 210)">
+    <rect width="255" height="230" rx="18" fill="#0B132B" fill-opacity="0.88" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="20" y="22" width="84" height="26" rx="8" fill="#083344"/>
+    <text x="31" y="39" fill="#67E8F9" font-family="monospace" font-size="13" font-weight="700">TRACKER</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Centroid ID &amp; Lines</text>
+    <text x="20" y="108" fill="#94A3B8" font-family="monospace" font-size="14">tracker.py (dist &lt; 35px)</text>
+    <text x="20" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Line cy1=184 / cy2=209</text>
+    <text x="20" y="164" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Bidirectional Entry &amp; Exit</text>
+    <text x="20" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• cvzone Live HUD Overlay</text>
+  </g>
+
+  <path d="M902 325H934" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+
+  <g transform="translate(939, 210)">
+    <rect width="213" height="230" rx="18" fill="#0B132B" fill-opacity="0.88" stroke="#334155" stroke-width="1.5"/>
+    <rect x="20" y="22" width="88" height="26" rx="8" fill="#1E293B"/>
+    <text x="31" y="39" fill="#FBBF24" font-family="monospace" font-size="13" font-weight="700">FIREBASE</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Cloud Sync</text>
+    <text x="20" y="108" fill="#94A3B8" font-family="monospace" font-size="14">firebase_admin.db</text>
+    <text x="20" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Per-Class Counts</text>
+    <text x="20" y="164" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Entry / Leave Totals</text>
+    <text x="20" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">• Realtime Analytics</text>
+  </g>
+
+  <!-- Footer Verification Bar -->
+  <rect x="48" y="495" width="1104" height="122" rx="16" fill="#090E22" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="76" y="535" fill="#E2E8F0" font-family="monospace" font-size="15" font-weight="600">Verified Repository Modules: main.py • tracker.py • yolov8s.pt • coco.txt • requirement.txt</text>
+  <text x="76" y="568" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Dedicated class trackers: trackerc (Car), trackerb (Bus), trackert (Truck), trackerm (Motorcycle) with offset=8px crossing tolerance</text>
+  <text x="76" y="596" fill="#64748B" font-family="monospace" font-size="13">github.com/AtiaAbk/Vehicle-Tracking-System</text>
+</svg>

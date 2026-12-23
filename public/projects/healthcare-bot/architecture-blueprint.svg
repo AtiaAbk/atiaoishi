@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060B19"/>
+      <stop offset="55%" stop-color="#0D1B35"/>
+      <stop offset="100%" stop-color="#13163B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg4)"/>
+  <rect x="48" y="42" width="352" height="32" rx="16" fill="#1E1B4B" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <circle cx="68" cy="58" r="5" fill="#38BDF8"/>
+  <text x="84" y="63" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">ASYNC RBAC MICROSERVICE PIPELINE</text>
+
+  <text x="48" y="122" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Health-Care-Bot — RBAC Operations &amp; Data Vault</text>
+  <text x="48" y="156" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="17">python-telegram-bot v22+ Async • @require_admin Gatekeeper • asyncio.Lock Pipeline • SHA-256 Receipts</text>
+
+  <g transform="translate(48, 206)">
+    <rect width="340" height="250" rx="18" fill="#0A1228" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="26" y="44" fill="#38BDF8" font-family="monospace" font-size="14" font-weight="700">bot/auth.py</text>
+    <text x="26" y="80" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="21" font-weight="700">RBAC Gatekeeper</text>
+    <text x="26" y="118" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• @require_admin decorator</text>
+    <text x="26" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• WHITELISTED_ADMINS check</text>
+    <text x="26" y="178" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• 403 Forbidden rejection</text>
+    <text x="26" y="208" fill="#94A3B8" font-family="monospace" font-size="13">logs/security_audit.log (UTC)</text>
+  </g>
+
+  <g transform="translate(430, 206)">
+    <rect width="340" height="250" rx="18" fill="#0A1228" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="26" y="44" fill="#A5B4FC" font-family="monospace" font-size="14" font-weight="700">bot/pipeline.py</text>
+    <text x="26" y="80" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="21" font-weight="700">3-Stage Vault Pipeline</text>
+    <text x="26" y="118" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• asyncio.Lock (409 Conflict guard)</text>
+    <text x="26" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• Stage 1: Scraping → 2: Sorting</text>
+    <text x="26" y="178" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• Live edit_message_text progress</text>
+    <text x="26" y="208" fill="#94A3B8" font-family="monospace" font-size="13">Non-blocking /sysinfo telemetry</text>
+  </g>
+
+  <g transform="translate(812, 206)">
+    <rect width="340" height="250" rx="18" fill="#0A1228" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="26" y="44" fill="#6EE7B7" font-family="monospace" font-size="14" font-weight="700">bot/bot_controller.py</text>
+    <text x="26" y="80" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Integrity &amp; Delivery</text>
+    <text x="26" y="118" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• Automated CSV send_document</text>
+    <text x="26" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• SHA-256 checksum verification</text>
+    <text x="26" y="178" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">• Record &amp; quarantine counts</text>
+    <text x="26" y="208" fill="#94A3B8" font-family="monospace" font-size="13">Pytest unit test suite included</text>
+  </g>
+
+  <rect x="48" y="492" width="1104" height="118" rx="16" fill="#090E22" stroke="#1E293B"/>
+  <text x="76" y="535" fill="#E2E8F0" font-family="monospace" font-size="15" font-weight="600">Verified Modules: bot/auth.py • bot/bot_controller.py • bot/config.py • bot/pipeline.py • bot/sysinfo.py</text>
+  <text x="76" y="572" fill="#64748B" font-family="monospace" font-size="13">github.com/AtiaAbk/Health-Care-Bot</text>
+</svg>
