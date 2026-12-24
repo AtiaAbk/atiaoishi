@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Calendar, CheckCircle2, Database, FlaskConical, Microscope } from "lucide-react";
+import { Calendar, CheckCircle2, Database, ExternalLink, FlaskConical, Microscope } from "lucide-react";
 import { RESEARCH_PROJECTS } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 
@@ -140,6 +140,23 @@ export function ResearchSection() {
                       </li>
                     ))}
                   </ul>
+
+                  {item.workSamples && item.workSamples.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-2.5 border-t border-portfolio-border/60 pt-4">
+                      {item.workSamples.map((sample) => (
+                        <a
+                          key={sample.url}
+                          href={sample.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-primary/35 bg-portfolio-primary/10 px-3 py-1.5 text-xs font-medium text-portfolio-lavender transition hover:border-portfolio-primary hover:bg-portfolio-primary/20 hover:text-white"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>{sample.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </motion.article>
             );

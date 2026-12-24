@@ -6,6 +6,7 @@ export interface ResearchProject {
   domain: string;
   metrics: { label: string; value: string }[];
   highlights: string[];
+  workSamples?: { label: string; url: string }[];
 }
 
 export interface TrainingCertificate {
@@ -63,6 +64,16 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       "Child Safety System: Led data collection, image generation, filtering, pre-processing, and annotation for 3,279 items (7,471 labels across 8 hazard classes).",
       "Executed object detection model training and evaluation for real-time hazard recognition including fire, stairs, knives, and open doors.",
       "Public Safety System: Collected and annotated 3,932 items (4,577 labels across 4 classes) in Roboflow for urban safety monitoring.",
+    ],
+    workSamples: [
+      {
+        label: "Work Sample 1 (Drive)",
+        url: "https://drive.google.com/drive/folders/1VI1ODV0kfKfXsOllgWbDkygx0CIbm2i1",
+      },
+      {
+        label: "Work Sample 2 (Drive)",
+        url: "https://drive.google.com/drive/folders/1HgII376qOidYMGh4GtFojKxKDsQ4I6Uq?usp=sharing",
+      },
     ],
   },
 ];

@@ -114,9 +114,7 @@ export const PROFILE_DATA = {
     },
   ],
   languages: [
-    { language: "Bangla", speaking: "Native" },
-    { language: "English", speaking: "Fluent" },
-    { language: "Hindi", speaking: "Conversational" },
-    { language: "Urdu", speaking: "Conversational" },
+    { language: "Bangla", speaking: "Native", writing: "Native" },
+    { language: "English", speaking: "Fluent", writing: "Fluent" },
   ],
 } as const;
