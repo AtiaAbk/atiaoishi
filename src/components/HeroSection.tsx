@@ -222,41 +222,47 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* 3 Bottom Highlight Cards aligned with navbar width */}
+        {/* 3 Compact Focus Pills — clean, balanced proportions without empty box space */}
         <motion.div
-          className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-14"
+          className="mt-12 flex flex-wrap items-center justify-center gap-4 lg:mt-14"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.42, delay: 0.14, ease: "easeOut" }}
         >
           <a
             href="#research"
-            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <BrainCircuit className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <p className="font-mono text-sm font-semibold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+              <BrainCircuit className="h-5 w-5" />
+            </span>
+            <span className="font-mono text-sm font-semibold tracking-wide text-white">
               AI / ML
-            </p>
+            </span>
           </a>
 
           <a
             href="#certificates"
-            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <ShieldCheck className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <p className="font-mono text-sm font-semibold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <span className="font-mono text-sm font-semibold tracking-wide text-white">
               Cyber Security
-            </p>
+            </span>
           </a>
 
           <a
             href="#about"
-            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <Cpu className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <p className="font-mono text-sm font-semibold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+              <Cpu className="h-5 w-5" />
+            </span>
+            <span className="font-mono text-sm font-semibold tracking-wide text-white">
               System Engineering
-            </p>
+            </span>
           </a>
         </motion.div>
       </div>
