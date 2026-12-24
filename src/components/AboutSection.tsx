@@ -14,7 +14,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/35 py-16 sm:py-20"
+      className="relative border-t border-purple-500/20 bg-[#05030F] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
