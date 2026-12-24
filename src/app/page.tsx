@@ -18,7 +18,7 @@ export default function PortfolioHomePage() {
   const { data: github } = useGitHubStats();
 
   return (
-    <div className="min-h-screen bg-portfolio-bg text-portfolio-text">
+    <div className="min-h-screen bg-[#05030F] text-portfolio-text">
       <Navbar />
       <main>
         <HeroSection />

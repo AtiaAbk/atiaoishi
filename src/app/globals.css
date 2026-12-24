@@ -11,7 +11,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #070414;
+  background-color: #05030F;
   color: #F3F5FC;
 }
 
@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  background-color: #070414;
+  background-color: #05030F;
   color: #F3F5FC;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
