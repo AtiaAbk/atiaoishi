@@ -286,127 +286,56 @@ export function HeroSection() {
                   }}
                 />
 
-                {/* Interactive Augmented-Glass Identity Detection HUD around portrait */}
+                {/* Interactive Cyber Orbital Rings & Corner Code Glyphs behind portrait */}
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 420 350"
-                  className="pointer-events-none absolute inset-0 z-[15] h-full w-full transition-transform duration-300 ease-out"
+                  viewBox="0 0 400 350"
+                  className="pointer-events-none absolute inset-0 z-[2] h-full w-full transition-transform duration-300 ease-out"
                   fill="none"
                   style={{
                     transform: prefersReducedMotion
                       ? undefined
-                      : `translate3d(${(spot.x - 52) * 0.08}px, ${(spot.y - 62) * 0.08}px, 0)`,
+                      : `translate3d(${(spot.x - 52) * 0.12}px, ${(spot.y - 62) * 0.12}px, 0)`,
                   }}
                 >
-                  {/* Subtle concentric orbital ring behind portrait */}
-                  <g transform="translate(216, 198)">
+                  <g transform="translate(208, 212)">
                     <circle
-                      r="128"
-                      stroke={spot.hovered ? "rgba(192, 132, 252, 0.3)" : "rgba(168, 85, 247, 0.18)"}
-                      strokeWidth="1"
-                      strokeDasharray="5 9"
+                      r="134"
+                      stroke={spot.hovered ? "rgba(192, 132, 252, 0.34)" : "rgba(168, 85, 247, 0.22)"}
+                      strokeWidth="1.2"
+                      strokeDasharray="6 9"
                       className="animate-slow-spin origin-center transition-colors duration-300"
                     />
+                    <circle
+                      r="108"
+                      stroke={spot.hovered ? "rgba(56, 189, 248, 0.3)" : "rgba(236, 72, 153, 0.18)"}
+                      strokeWidth="1"
+                      strokeDasharray="24 14 4 14"
+                      className="animate-slow-spin-reverse origin-center transition-colors duration-300"
+                    />
                   </g>
-
-                  {/* Face / Subject Detection Corner Reticle Brackets (cleanly framing head without touching face) */}
-                  <g
-                    stroke={spot.hovered ? "#38BDF8" : "rgba(56, 189, 248, 0.62)"}
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    className="transition-all duration-300"
-                    style={{
-                      transformOrigin: "216px 142px",
-                      transform: spot.hovered && !prefersReducedMotion ? "scale(0.97)" : "scale(1)",
-                    }}
+                  {/* Subtle corner terminal glyphs */}
+                  <text
+                    x="22"
+                    y="72"
+                    fill={spot.hovered ? "rgba(192, 132, 252, 0.48)" : "rgba(168, 85, 247, 0.24)"}
+                    fontFamily="monospace"
+                    fontSize="11"
+                    className="transition-colors duration-300"
                   >
-                    {/* Top-Left Bracket */}
-                    <path d="M 148 82 V 68 H 164" />
-                    {/* Top-Right Bracket */}
-                    <path d="M 268 68 H 284 V 82" />
-                    {/* Bottom-Left Bracket */}
-                    <path d="M 148 192 V 206 H 164" />
-                    {/* Bottom-Right Bracket */}
-                    <path d="M 268 206 H 284 V 192" />
-                  </g>
-
-                  {/* Thin HUD Leader Lines connecting reticle to Identity Tags */}
-                  <path
-                    d="M 148 76 L 122 76 L 110 88"
-                    stroke={spot.hovered ? "rgba(232, 121, 249, 0.8)" : "rgba(168, 85, 247, 0.48)"}
-                    strokeWidth="1"
-                  />
-                  <circle cx="148" cy="76" r="2" fill="#38BDF8" />
-
-                  <path
-                    d="M 284 76 L 306 76 L 316 88"
-                    stroke={spot.hovered ? "rgba(56, 189, 248, 0.85)" : "rgba(56, 189, 248, 0.48)"}
-                    strokeWidth="1"
-                  />
-                  <circle cx="284" cy="76" r="2" fill="#38BDF8" />
-
-                  <path
-                    d="M 148 198 L 118 198 L 106 210"
-                    stroke={spot.hovered ? "rgba(232, 121, 249, 0.78)" : "rgba(168, 85, 247, 0.45)"}
-                    strokeWidth="1"
-                  />
-                  <circle cx="148" cy="198" r="2" fill="#E879F9" />
+                    0x01 // ICE
+                  </text>
+                  <text
+                    x="324"
+                    y="72"
+                    fill={spot.hovered ? "rgba(56, 189, 248, 0.5)" : "rgba(168, 85, 247, 0.24)"}
+                    fontFamily="monospace"
+                    fontSize="11"
+                    className="transition-colors duration-300"
+                  >
+                    &lt;sec/&gt;
+                  </text>
                 </svg>
-
-                {/* Augmented-Glass Highlighted Identity Readout Tags inside Terminal Screen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-3 top-14 bottom-4 z-20 hidden sm:block"
-                >
-                  {/* Top-Left Detected Identity Tag */}
-                  <div
-                    className={`absolute top-2 left-1 rounded-lg border px-2.5 py-1.5 font-mono backdrop-blur-md transition duration-300 ${
-                      spot.hovered
-                        ? "border-purple-400/75 bg-[#160B35]/90 shadow-[0_0_16px_-2px_rgba(168,85,247,0.75)]"
-                        : "border-purple-500/45 bg-[#100826]/80 shadow-[0_0_12px_-4px_rgba(168,85,247,0.45)]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-wider text-sky-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.95)]" />
-                      <span>ID_MATCH</span>
-                    </div>
-                    <p className="mt-0.5 text-[10px] font-bold text-white">
-                      Atia Sanjida
-                    </p>
-                    <p className="text-[9px] text-[#E879F9]">
-                      ICE • BAUET
-                    </p>
-                  </div>
-
-                  {/* Top-Right System Detection Status Tag */}
-                  <div
-                    className={`absolute top-2 right-1 rounded-lg border px-2.5 py-1.5 text-right font-mono backdrop-blur-md transition duration-300 ${
-                      spot.hovered
-                        ? "border-sky-400/75 bg-[#160B35]/90 shadow-[0_0_16px_-2px_rgba(56,189,248,0.65)]"
-                        : "border-sky-400/40 bg-[#100826]/80 shadow-[0_0_12px_-4px_rgba(56,189,248,0.35)]"
-                    }`}
-                  >
-                    <p className="text-[9px] font-semibold tracking-wider text-sky-300">
-                      SYS // DETECT
-                    </p>
-                    <p className="mt-0.5 text-[10px] font-bold text-white">
-                      Sec &amp; AI/ML
-                    </p>
-                  </div>
-
-                  {/* Mid-Left Role Highlight Tag */}
-                  <div
-                    className={`absolute top-[132px] left-1 rounded-lg border px-2.5 py-1 font-mono backdrop-blur-md transition duration-300 ${
-                      spot.hovered
-                        ? "border-pink-400/75 bg-[#160B35]/90 shadow-[0_0_16px_-2px_rgba(236,72,153,0.65)]"
-                        : "border-purple-500/40 bg-[#100826]/80"
-                    }`}
-                  >
-                    <p className="text-[9px] font-semibold text-purple-200">
-                      &gt; <span className="text-[#F0ABFC]">Systems Learner</span>
-                    </p>
-                  </div>
-                </div>
 
                 {/* Top Window Title Bar */}
                 <div className="relative z-10 flex items-center justify-between border-b border-purple-500/50 bg-[#12092E]/88 px-4 py-3">
