@@ -4,10 +4,10 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
+  BrainCircuit,
+  Cpu,
   FileText,
-  FlaskConical,
   Github,
-  GraduationCap,
   Linkedin,
   Mail,
   Mouse,
@@ -353,18 +353,13 @@ export function HeroSection() {
           transition={{ duration: 0.42, delay: 0.14, ease: "easeOut" }}
         >
           <a
-            href="#experience"
+            href="#research"
             className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <GraduationCap className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <div>
-              <p className="font-mono text-sm font-semibold text-white">
-                {PROFILE_DATA.academicStatus}
-              </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
-                B.Sc. in ICE, BAUET
-              </p>
-            </div>
+            <BrainCircuit className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
+            <p className="font-mono text-sm font-semibold text-white">
+              AI / ML
+            </p>
           </a>
 
           <a
@@ -372,29 +367,19 @@ export function HeroSection() {
             className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
             <ShieldCheck className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <div>
-              <p className="font-mono text-sm font-semibold text-white">
-                Cybersecurity
-              </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
-                Security Research &amp; Learning
-              </p>
-            </div>
+            <p className="font-mono text-sm font-semibold text-white">
+              Cyber Security
+            </p>
           </a>
 
           <a
-            href="#research"
+            href="#about"
             className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <FlaskConical className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
-            <div>
-              <p className="font-mono text-sm font-semibold text-white">
-                Research
-              </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
-                BAUET &amp; LezyLabs
-              </p>
-            </div>
+            <Cpu className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
+            <p className="font-mono text-sm font-semibold text-white">
+              System Engineering
+            </p>
           </a>
         </motion.div>
       </div>
