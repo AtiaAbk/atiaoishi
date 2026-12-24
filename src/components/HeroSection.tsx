@@ -21,78 +21,56 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10"
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-4 sm:pt-28 sm:pb-5"
     >
-      {/* Full-viewport Atmospheric Deep Violet-Black Grid & Glowing Traces (starts at top:0 behind fixed Navbar) */}
+      {/* Full-viewport Calm, Eye-Soothing Slate-Navy Grid & Subtle Traces */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Multi-layer rich violet/magenta ambient lighting */}
+        {/* Soft, low-contrast indigo & slate ambient lighting */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(52% 62% at 76% 45%, rgba(168, 85, 247, 0.48) 0%, rgba(107, 33, 168, 0.24) 40%, rgba(5, 3, 15, 0) 75%), radial-gradient(42% 54% at 2% 24%, rgba(139, 92, 246, 0.4) 0%, rgba(5, 3, 15, 0) 70%), radial-gradient(46% 52% at 4% 92%, rgba(168, 85, 247, 0.36) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(46% 52% at 96% 92%, rgba(192, 38, 211, 0.36) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(60% 30% at 50% 100%, rgba(217, 70, 239, 0.28) 0%, rgba(5, 3, 15, 0) 72%)",
+              "radial-gradient(50% 58% at 75% 42%, rgba(116, 104, 232, 0.14) 0%, rgba(17, 24, 42, 0.08) 45%, rgba(11, 16, 32, 0) 75%), radial-gradient(40% 50% at 6% 24%, rgba(97, 185, 232, 0.09) 0%, rgba(11, 16, 32, 0) 70%), radial-gradient(46% 50% at 50% 100%, rgba(116, 104, 232, 0.1) 0%, rgba(11, 16, 32, 0) 72%)",
           }}
         />
-        {/* Full-canvas subtle grid */}
+        {/* Gentle subtle grid */}
         <div
-          className="absolute inset-0 opacity-65"
+          className="absolute inset-0 opacity-40"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(139, 92, 246, 0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(139, 92, 246, 0.13) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(139, 145, 232, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(139, 145, 232, 0.08) 1px, transparent 1px)",
             backgroundSize: "52px 52px",
           }}
         />
 
-        {/* Corner Circuit Traces with Minimal, Calm Violet Light Pulses */}
+        {/* Minimal, muted corner circuit traces */}
         <svg
           viewBox="0 0 1440 820"
           fill="none"
           className="absolute inset-0 h-full w-full"
           preserveAspectRatio="none"
         >
-          <defs>
-            <filter id="neonLineGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
+          <path d="M0 112H62L92 82" stroke="rgba(139,145,232,0.16)" strokeWidth="1.1" />
+          <path d="M0 148H82L108 122H165" stroke="rgba(139,145,232,0.1)" strokeWidth="1" />
+          <path d="M1440 120H1360L1330 90" stroke="rgba(139,145,232,0.14)" strokeWidth="1" />
+          <path d="M0 676L98 762H180L215 732H300" stroke="rgba(139,145,232,0.16)" strokeWidth="1.1" />
+          <path d="M0 726L72 790H176" stroke="rgba(97,185,232,0.1)" strokeWidth="1" />
+          <path d="M1440 658L1338 752H1212L1168 720" stroke="rgba(139,145,232,0.16)" strokeWidth="1.1" />
+          <path d="M1440 714L1354 794H1208" stroke="rgba(97,185,232,0.1)" strokeWidth="1" />
 
-          {/* Base static traces */}
-          <path d="M0 112H62L92 82" stroke="rgba(168,85,247,0.38)" strokeWidth="1.2" />
-          <path d="M0 148H82L108 122H165" stroke="rgba(168,85,247,0.24)" strokeWidth="1" />
-          <path d="M1440 120H1360L1330 90" stroke="rgba(168,85,247,0.3)" strokeWidth="1.1" />
-          <path d="M0 676L98 762H180L215 732H300" stroke="rgba(168,85,247,0.38)" strokeWidth="1.4" />
-          <path d="M0 726L72 790H176" stroke="rgba(217,70,239,0.28)" strokeWidth="1.2" />
-          <path d="M1440 658L1338 752H1212L1168 720" stroke="rgba(168,85,247,0.4)" strokeWidth="1.4" />
-          <path d="M1440 714L1354 794H1208" stroke="rgba(217,70,239,0.3)" strokeWidth="1.2" />
-
-          {/* Minimal, soft outer-to-inner light pulses (only 2 subtle corner paths) */}
-          <g filter="url(#neonLineGlow)">
-            <path d="M0 676L98 762H180L215 732H300" stroke="#C084FC" strokeWidth="1.4" strokeLinecap="round" className="animate-trace-pulse" />
-            <path d="M1440 658L1338 752H1212L1168 720" stroke="#C084FC" strokeWidth="1.4" strokeLinecap="round" className="animate-trace-pulse-delay" />
-          </g>
-
-          {/* Floating glowing square nodes */}
-          <g filter="url(#neonLineGlow)">
-            <rect x="448" y="156" width="8" height="8" stroke="rgba(192,132,252,0.7)" strokeWidth="1.2" fill="rgba(168,85,247,0.22)" />
-            <rect x="822" y="198" width="9" height="9" stroke="rgba(232,121,249,0.85)" strokeWidth="1.4" fill="rgba(168,85,247,0.32)" />
-            <rect x="18" y="420" width="6" height="6" stroke="rgba(168,85,247,0.5)" />
-            <rect x="1392" y="610" width="6" height="6" fill="rgba(232,121,249,0.7)" />
-            <rect x="92" y="716" width="9" height="9" fill="rgba(232,121,249,0.85)" />
-          </g>
+          {/* Subtle square accents */}
+          <rect x="448" y="156" width="7" height="7" stroke="rgba(139,145,232,0.28)" strokeWidth="1" fill="rgba(116,104,232,0.08)" />
+          <rect x="822" y="198" width="7" height="7" stroke="rgba(139,145,232,0.28)" strokeWidth="1" fill="rgba(116,104,232,0.08)" />
         </svg>
       </div>
 
-      {/* Main Content Container spanning comfortably like the Navbar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col justify-center px-4 sm:px-6 lg:px-8">
+      {/* Main Content Container vertically centered between navbar and bottom scroll button */}
+      <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1320px] flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Hero Nameplate Column — Compact, Clean & Minimal */}
+          {/* Left Hero Nameplate Column — Compact, Clean & Eye-Soothing */}
           <motion.div
             className="lg:col-span-7"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
@@ -100,40 +78,40 @@ export function HeroSection() {
             transition={{ duration: 0.4, ease: "easeOut" }}
           >
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/35 bg-[#0C0820]/90 px-4 py-1.5 font-mono text-xs font-medium text-slate-100 shadow-[0_0_16px_-6px_rgba(34,211,238,0.4)]">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-portfolio-border bg-portfolio-secondary/90 px-4 py-1.5 font-mono text-xs font-medium text-portfolio-text">
+              <span className="h-2 w-2 rounded-full bg-emerald-400/90" />
               <span>{PROFILE_DATA.badgeText}</span>
-              <span className="animate-cursor-blink text-slate-300">_</span>
+              <span className="animate-cursor-blink text-portfolio-muted">_</span>
             </div>
 
-            {/* Slightly smaller, refined Nameplate Headline */}
-            <h1 className="mt-6 font-mono text-3xl font-bold tracking-tight text-white sm:text-[2.8rem] lg:text-[3.2rem] lg:leading-[1.16]">
+            {/* Refined Nameplate Headline with calm indigo-to-sky gradient */}
+            <h1 className="mt-6 font-mono text-3xl font-bold tracking-tight text-portfolio-text sm:text-[2.8rem] lg:text-[3.2rem] lg:leading-[1.16]">
               <span className="block">{PROFILE_DATA.headlineTop}</span>
               <span className="mt-1.5 inline-flex items-center">
-                <span className="bg-gradient-to-r from-[#8B5CF6] via-[#C084FC] to-[#EC4899] bg-clip-text pr-1 text-transparent">
+                <span className="bg-gradient-to-r from-[#A5B4FC] via-[#8B91E8] to-[#61B9E8] bg-clip-text pr-1 text-transparent">
                   {PROFILE_DATA.headlineGradient}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="animate-cursor-blink ml-2 inline-block h-[0.88em] w-[3px] rounded-full bg-[#EC4899] shadow-[0_0_14px_rgba(236,72,153,1)]"
+                  className="animate-cursor-blink ml-2 inline-block h-[0.88em] w-[3px] rounded-full bg-portfolio-lavender"
                 />
               </span>
             </h1>
 
             {/* Terminal Subtitle */}
-            <p className="mt-4 font-mono text-sm text-slate-200/95 sm:text-base lg:text-[1.12rem]">
-              <span className="mr-2 text-[#A855F7]">&gt;</span>
+            <p className="mt-4 font-mono text-sm text-portfolio-muted sm:text-base lg:text-[1.12rem]">
+              <span className="mr-2 text-portfolio-lavender">&gt;</span>
               {PROFILE_DATA.subtitle}
-              <span className="animate-cursor-blink ml-1.5 text-slate-200">_</span>
+              <span className="animate-cursor-blink ml-1.5 text-portfolio-muted">_</span>
             </p>
 
             {/* Primary CTA, View CV, Divider, Social Icons */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] px-5 py-2.5 font-mono text-xs font-semibold text-white shadow-[0_0_24px_-2px_rgba(217,70,239,0.75)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_0_32px_0px_rgba(236,72,153,0.92)] sm:text-[13px]"
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-portfolio-primary px-5 py-2.5 font-mono text-xs font-semibold text-white shadow-[0_6px_20px_-6px_rgba(116,104,232,0.5)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#665BE0] sm:text-[13px]"
               >
-                <span className="text-purple-100">&gt;_</span>
+                <span className="text-indigo-100">&gt;_</span>
                 <span>Explore My Work</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
@@ -142,15 +120,15 @@ export function HeroSection() {
                 href={PROFILE_DATA.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-purple-500/45 bg-[#0D0721]/90 px-4 py-2.5 font-mono text-xs font-semibold text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:bg-[#190F3A] hover:shadow-[0_0_18px_-4px_rgba(168,85,247,0.65)] sm:text-[13px]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-portfolio-border bg-portfolio-secondary/85 px-4 py-2.5 font-mono text-xs font-semibold text-portfolio-text transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:bg-portfolio-card sm:text-[13px]"
               >
-                <FileText className="h-3.5 w-3.5 text-sky-400" />
+                <FileText className="h-3.5 w-3.5 text-portfolio-sky" />
                 <span>View CV</span>
               </a>
 
               <span
                 aria-hidden="true"
-                className="mx-1 hidden h-7 w-[1px] bg-purple-500/45 sm:inline-block"
+                className="mx-1 hidden h-7 w-[1px] bg-portfolio-border sm:inline-block"
               />
 
               <div className="flex items-center gap-2.5">
@@ -159,7 +137,7 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-sky-400 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(168,85,247,0.65)]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary/85 text-portfolio-sky transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:text-white"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -168,14 +146,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(168,85,247,0.65)]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary/85 text-portfolio-text transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:text-white"
                 >
                   <Github className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
                   aria-label="Email"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-[#E879F9] transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(236,72,153,0.65)]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary/85 text-portfolio-lavender transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -191,30 +169,30 @@ export function HeroSection() {
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           >
             <div className="group relative w-full max-w-[520px]">
-              {/* Soft ambient violet glow behind frame */}
+              {/* Subtle ambient indigo glow behind frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-3xl opacity-80"
+                className="pointer-events-none absolute -inset-4 rounded-3xl opacity-65"
                 style={{
                   background:
-                    "radial-gradient(circle at 50% 55%, rgba(147, 51, 234, 0.34) 0%, rgba(192, 38, 211, 0.12) 50%, rgba(5, 3, 15, 0) 76%)",
+                    "radial-gradient(circle at 50% 55%, rgba(116, 104, 232, 0.2) 0%, rgba(97, 185, 232, 0.08) 50%, rgba(11, 16, 32, 0) 76%)",
                   filter: "blur(22px)",
                 }}
               />
 
-              {/* Simple, clean rounded border frame */}
-              <div className="relative rounded-2xl border border-purple-400/25 bg-[#0C071E]/80 p-1.5 shadow-[0_20px_48px_-14px_rgba(147,51,234,0.45)] backdrop-blur-sm transition duration-300 group-hover:border-purple-400/45">
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl ring-1 ring-white/10">
+              {/* Simple, clean neutral border frame */}
+              <div className="relative rounded-2xl border border-portfolio-border bg-portfolio-secondary/80 p-1.5 shadow-card backdrop-blur-sm transition duration-300 group-hover:border-portfolio-lavender/45">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl ring-1 ring-white/5">
                   <img
                     src={PROFILE_DATA.heroPhoto}
                     alt="Atia Sanjida (Oishi) working at her desk"
                     width={2000}
                     height={1331}
-                    className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.015]"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05030F]/30 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/25 via-transparent to-transparent"
                   />
                 </div>
               </div>
@@ -222,54 +200,54 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* 3 Compact Focus Pills — clean, balanced proportions without empty box space */}
+        {/* 3 Compact Focus Pills — clean, neutral, eye-soothing */}
         <motion.div
-          className="mt-12 flex flex-wrap items-center justify-center gap-4 lg:mt-14"
+          className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:mt-12"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.42, delay: 0.14, ease: "easeOut" }}
         >
           <a
             href="#research"
-            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-portfolio-border bg-portfolio-secondary/80 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:bg-portfolio-card"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:bg-portfolio-primary/25">
               <BrainCircuit className="h-5 w-5" />
             </span>
-            <span className="font-mono text-sm font-semibold tracking-wide text-white">
+            <span className="font-mono text-sm font-semibold tracking-wide text-portfolio-text">
               AI / ML
             </span>
           </a>
 
           <a
             href="#certificates"
-            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-portfolio-border bg-portfolio-secondary/80 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:bg-portfolio-card"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:bg-portfolio-primary/25">
               <ShieldCheck className="h-5 w-5" />
             </span>
-            <span className="font-mono text-sm font-semibold tracking-wide text-white">
+            <span className="font-mono text-sm font-semibold tracking-wide text-portfolio-text">
               Cyber Security
             </span>
           </a>
 
           <a
             href="#about"
-            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-purple-500/35 bg-[#0C071E]/85 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
+            className="group inline-flex cursor-pointer items-center gap-3.5 rounded-full border border-portfolio-border bg-portfolio-secondary/80 py-2.5 pr-5 pl-3 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:bg-portfolio-card"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[#A855F7] transition duration-200 group-hover:scale-105 group-hover:bg-purple-500/25 group-hover:text-[#C084FC]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:bg-portfolio-primary/25">
               <Cpu className="h-5 w-5" />
             </span>
-            <span className="font-mono text-sm font-semibold tracking-wide text-white">
+            <span className="font-mono text-sm font-semibold tracking-wide text-portfolio-text">
               System Engineering
             </span>
           </a>
         </motion.div>
       </div>
 
-      {/* Bottom Scroll to Explore matching uploaded bottom reference cleanly */}
-      <div className="relative z-10 mx-auto mt-10 flex w-full max-w-[1320px] items-center justify-center gap-5 px-4 sm:mt-12 sm:px-6 lg:px-8">
-        <div className="hidden h-[1.5px] w-full max-w-[260px] rounded-full bg-gradient-to-r from-transparent via-purple-500/40 to-purple-400/75 sm:block" />
+      {/* Bottom Scroll to Explore — positioned lower near bottom edge */}
+      <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[1320px] items-center justify-center gap-5 px-4 pb-1 sm:px-6 lg:px-8">
+        <div className="hidden h-[1px] w-full max-w-[260px] rounded-full bg-gradient-to-r from-transparent via-portfolio-border to-portfolio-lavender/45 sm:block" />
         <button
           type="button"
           onClick={() => {
@@ -281,12 +259,12 @@ export function HeroSection() {
             }
           }}
           aria-label="Scroll to About section"
-          className="group inline-flex shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-medium text-slate-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
+          className="group inline-flex shrink-0 cursor-pointer flex-col items-center gap-1 rounded-xl px-2 py-1 text-xs font-medium text-portfolio-muted transition hover:text-portfolio-text focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
         >
-          <Mouse className="animate-chevron-float h-6 w-6 text-[#C084FC] transition-colors duration-200 group-hover:text-[#E879F9]" />
+          <Mouse className="animate-chevron-float h-5 w-5 text-portfolio-lavender transition-colors duration-200 group-hover:text-portfolio-sky" />
           <span>Scroll to explore</span>
         </button>
-        <div className="hidden h-[1.5px] w-full max-w-[260px] rounded-full bg-gradient-to-l from-transparent via-purple-500/40 to-purple-400/75 sm:block" />
+        <div className="hidden h-[1px] w-full max-w-[260px] rounded-full bg-gradient-to-l from-transparent via-portfolio-border to-portfolio-lavender/45 sm:block" />
       </div>
     </section>
   );
