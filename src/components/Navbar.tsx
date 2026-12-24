@@ -41,44 +41,19 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md sm:px-6"
       >
-        {/* Monogram + A.S. Oishi | */}
+        {/* Transparent Header Logo & Nameplate */}
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-portfolio-text focus:outline-none"
+          className="flex items-center focus:outline-none"
+          aria-label="Atia Sanjida Oishi — Home"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center">
-            <svg viewBox="0 0 40 40" className="h-8 w-8" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient
-                  id="atiaMonogram"
-                  x1="4"
-                  y1="36"
-                  x2="36"
-                  y2="4"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#6366F1" />
-                  <stop offset="55%" stopColor="#8B91E8" />
-                  <stop offset="100%" stopColor="#61B9E8" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M20 5L6 34H13.2L20 19.2L26.8 34H34L20 5Z"
-                fill="url(#atiaMonogram)"
-              />
-              <path
-                d="M14.5 26.5H25.5"
-                stroke="#A5B4FC"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-          <span className="font-mono text-sm font-semibold tracking-tight text-portfolio-text sm:text-[15px]">
-            {PROFILE_DATA.brandPrefix}{" "}
-            <span className="text-portfolio-lavender">{PROFILE_DATA.brandAccent}</span>
-            <span className="ml-2 font-normal text-portfolio-muted/50">|</span>
-          </span>
+          <img
+            src="/images/atia-logo-header.png"
+            alt="Atia Sanjida Oishi"
+            width={1500}
+            height={403}
+            className="h-8 w-auto object-contain sm:h-9"
+          />
         </a>
 
         {/* Desktop Links matching reference */}
