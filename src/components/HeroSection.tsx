@@ -207,40 +207,40 @@ export function HeroSection() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 180 260"
-                className="pointer-events-none absolute top-[6%] -left-[150px] hidden h-[250px] w-[172px] lg:block"
+                className="pointer-events-none absolute top-[6%] -left-[164px] z-20 hidden h-[250px] w-[172px] lg:block"
                 fill="none"
               >
                 <defs>
-                  <linearGradient id="leftHudLine" x1="26" y1="186" x2="152" y2="186" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="leftHudLine" x1="16" y1="186" x2="146" y2="186" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#E879F9" />
                     <stop offset="55%" stopColor="#A855F7" />
-                    <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.35" />
                   </linearGradient>
                 </defs>
                 {/* Floating hollow square upper-left */}
-                <rect x="64" y="12" width="9" height="9" rx="1" stroke="#A855F7" strokeWidth="1.5" fill="rgba(168,85,247,0.16)" />
-                {/* Tall angled vertical outer rail aligned to upper-mid left of terminal */}
+                <rect x="52" y="12" width="9" height="9" rx="1" stroke="#A855F7" strokeWidth="1.5" fill="rgba(168,85,247,0.16)" />
+                {/* Tall angled vertical outer rail cleanly left of terminal border */}
                 <path
-                  d="M 138 72 L 154 56 V 176"
-                  stroke="rgba(168,85,247,0.8)"
+                  d="M 122 72 L 136 58 V 176"
+                  stroke="rgba(168,85,247,0.85)"
                   strokeWidth="1.6"
                   strokeLinecap="round"
                 />
                 {/* Dashed inner vertical line beside rail */}
                 <path
-                  d="M 161 78 V 168"
-                  stroke="rgba(192,132,252,0.55)"
+                  d="M 143 74 V 168"
+                  stroke="rgba(192,132,252,0.6)"
                   strokeWidth="1.3"
                   strokeDasharray="6 4"
                 />
                 {/* 3 Crisp horizontal parallel lines extending left with •• dots */}
+                <circle cx="8" cy="186" r="1.4" fill="#E879F9" />
                 <circle cx="14" cy="186" r="1.4" fill="#E879F9" />
-                <circle cx="20" cy="186" r="1.4" fill="#E879F9" />
-                <line x1="28" y1="186" x2="156" y2="186" stroke="url(#leftHudLine)" strokeWidth="1.6" />
-                <line x1="66" y1="196" x2="158" y2="196" stroke="rgba(168,85,247,0.48)" strokeWidth="1.2" />
-                <line x1="52" y1="204" x2="136" y2="204" stroke="rgba(168,85,247,0.28)" strokeWidth="1" />
+                <line x1="22" y1="186" x2="146" y2="186" stroke="url(#leftHudLine)" strokeWidth="1.6" />
+                <line x1="56" y1="196" x2="146" y2="196" stroke="rgba(168,85,247,0.52)" strokeWidth="1.2" />
+                <line x1="42" y1="204" x2="124" y2="204" stroke="rgba(168,85,247,0.32)" strokeWidth="1" />
                 {/* Tiny hollow rectangle near bottom-right of connector */}
-                <rect x="148" y="206" width="10" height="6" rx="1" stroke="rgba(168,85,247,0.48)" strokeWidth="1" />
+                <rect x="134" y="205" width="10" height="6" rx="1" stroke="rgba(168,85,247,0.52)" strokeWidth="1" />
               </svg>
 
               {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners) */}
