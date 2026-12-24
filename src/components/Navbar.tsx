@@ -39,7 +39,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-portfolio-bg/80 backdrop-blur-md">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         {/* Minimal Monogram + Name */}
         <a
