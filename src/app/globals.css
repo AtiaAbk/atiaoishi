@@ -124,12 +124,31 @@ h6 {
   animation: terminalAuraPulse 6s ease-in-out infinite;
 }
 
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slowSpin 52s linear reverse infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cursor-blink,
   .animate-chevron-float,
   .animate-trace-pulse,
   .animate-trace-pulse-delay,
-  .animate-terminal-aura {
+  .animate-terminal-aura,
+  .animate-slow-spin,
+  .animate-slow-spin-reverse {
     animation: none;
     opacity: 1;
     transform: none;
