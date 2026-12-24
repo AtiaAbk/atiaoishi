@@ -167,75 +167,99 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Terminal Portrait Window matching reference size & position */}
+          {/* Right Column: Exact Terminal Portrait Window matching zoomed reference */}
           <motion.div
             className="relative mx-auto flex w-full max-w-[445px] items-center justify-center lg:col-span-5 lg:justify-end"
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           >
-            {/* Left geometric connector lines */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 110 100"
-              className="pointer-events-none absolute top-[54%] -left-16 hidden h-24 w-24 -translate-y-1/2 lg:block"
-              fill="none"
-            >
-              <path d="M18 36H88L102 22V2" stroke="rgba(168,85,247,0.5)" strokeWidth="1.2" />
-              <path d="M0 48H92" stroke="rgba(168,85,247,0.36)" strokeWidth="1" />
-              <path d="M26 60H82L104 82" stroke="rgba(217,70,239,0.45)" strokeWidth="1.2" />
-            </svg>
+            {/* Outer wrapper giving room for the HUD brackets & outer offset rails */}
+            <div className="relative aspect-[448/392] w-full max-w-[448px]">
+              {/* Left-side Detailed HUD Connector Graphic (vertical bracket + dashed bar + 3 horizontal lines + hollow squares) */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 130 220"
+                className="pointer-events-none absolute top-[18%] -left-[98px] hidden h-[210px] w-[124px] lg:block"
+                fill="none"
+              >
+                {/* Floating hollow square upper-left */}
+                <rect x="34" y="6" width="8" height="8" rx="1" stroke="#A855F7" strokeWidth="1.5" fill="rgba(168,85,247,0.12)" />
+                {/* Angled vertical outer rail */}
+                <path
+                  d="M96 52L108 40V146"
+                  stroke="rgba(168,85,247,0.75)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+                {/* Inner dashed vertical line beside rail */}
+                <path
+                  d="M115 62V138"
+                  stroke="rgba(192,132,252,0.55)"
+                  strokeWidth="1.3"
+                  strokeDasharray="6 4"
+                />
+                {/* 3 Crisp horizontal parallel lines extending left */}
+                <circle cx="8" cy="152" r="1.2" fill="#E879F9" />
+                <circle cx="14" cy="152" r="1.2" fill="#E879F9" />
+                <line x1="22" y1="152" x2="106" y2="152" stroke="url(#leftHudLine)" strokeWidth="1.5" />
+                <line x1="46" y1="162" x2="112" y2="162" stroke="rgba(168,85,247,0.45)" strokeWidth="1.2" />
+                <line x1="36" y1="170" x2="98" y2="170" stroke="rgba(168,85,247,0.28)" strokeWidth="1" />
+                {/* Tiny hollow square near bottom of connector */}
+                <rect x="106" y="171" width="9" height="6" rx="1" stroke="rgba(168,85,247,0.45)" strokeWidth="1" />
+                <defs>
+                  <linearGradient id="leftHudLine" x1="22" y1="152" x2="106" y2="152" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#E879F9" />
+                    <stop offset="65%" stopColor="#A855F7" />
+                    <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.2" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-            {/* Right vertical micro dots */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-[-14px] bottom-14 hidden flex-col gap-1.5 lg:flex"
-            >
-              <span className="h-1 w-1 rounded-full bg-purple-400/80" />
-              <span className="h-1 w-1 rounded-full bg-purple-400/55" />
-              <span className="h-1 w-1 rounded-full bg-pink-400/70" />
-            </div>
-
-            <div className="relative aspect-[436/379] w-full max-w-[436px] drop-shadow-[0_0_38px_rgba(168,85,247,0.42)]">
+              {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners) */}
               <div
-                className="relative h-full w-full overflow-hidden bg-[#0E0724]/95"
+                className="relative h-full w-full overflow-hidden bg-[#0A051D]/95 shadow-[0_0_40px_-8px_rgba(147,51,234,0.48)]"
                 style={{
+                  borderTopLeftRadius: "18px",
+                  borderTopRightRadius: "18px",
                   clipPath:
-                    "polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 16px)",
+                    "polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px))",
                 }}
               >
+                {/* Internal crisp purple cyber grid */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-85"
                   style={{
                     backgroundImage:
-                      "linear-gradient(to right, rgba(168, 85, 247, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(168, 85, 247, 0.14) 1px, transparent 1px)",
-                    backgroundSize: "30px 30px",
+                      "linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px)",
+                    backgroundSize: "38px 38px",
                   }}
                 />
+                {/* Vertical-ellipse violet/magenta core glow behind portrait */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(circle at 52% 66%, rgba(168, 85, 247, 0.48) 0%, rgba(124, 58, 237, 0.15) 48%, rgba(14, 7, 36, 0.12) 75%)",
+                      "radial-gradient(ellipse 62% 68% at 54% 64%, rgba(168, 85, 247, 0.46) 0%, rgba(126, 34, 206, 0.2) 45%, rgba(10, 5, 29, 0.08) 76%)",
                   }}
                 />
 
-                {/* Window Title Bar */}
-                <div className="relative z-10 flex items-center justify-between border-b border-purple-500/45 bg-[#140B31]/85 px-4 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-full bg-[#A855F7]" />
-                    <span className="h-3 w-3 rounded-full bg-[#EC4899]" />
-                    <span className="h-3 w-3 rounded-full bg-[#38BDF8]" />
+                {/* Top Window Title Bar */}
+                <div className="relative z-10 flex items-center justify-between border-b border-purple-500/50 bg-[#12092E]/88 px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-3.5 w-3.5 rounded-full bg-[#9333EA] shadow-[0_0_8px_rgba(147,51,234,0.8)]" />
+                    <span className="h-3.5 w-3.5 rounded-full bg-[#EC4899] shadow-[0_0_8px_rgba(236,72,153,0.8)]" />
+                    <span className="h-3.5 w-3.5 rounded-full bg-[#60A5FA] shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
                   </div>
-                  <span className="font-mono text-xs font-bold text-purple-200/85">
+                  <span className="font-mono text-xs font-bold tracking-wider text-purple-200/85">
                     &gt;_
                   </span>
                 </div>
 
-                {/* Actual Portrait tightly framed */}
-                <div className="relative z-10 flex h-[315px] items-end justify-center overflow-hidden sm:h-[335px]">
+                {/* Actual Portrait cleanly framed from below title bar down to bottom border */}
+                <div className="relative z-10 flex h-[calc(100%-44px)] items-end justify-center overflow-hidden">
                   <picture className="flex h-full items-end justify-center">
                     <source srcSet={PROFILE_DATA.portraitWebp} type="image/webp" />
                     <img
@@ -243,39 +267,61 @@ export function HeroSection() {
                       alt="Atia Sanjida (Oishi) — B.Sc. in ICE Student at BAUET"
                       width={390}
                       height={488}
-                      className="h-[364px] w-auto translate-y-4 object-contain drop-shadow-[0_12px_26px_rgba(6,3,18,0.85)] sm:h-[388px] sm:translate-y-5"
+                      className="h-[104%] w-auto translate-y-2 object-contain drop-shadow-[0_10px_24px_rgba(6,3,18,0.85)]"
                     />
                   </picture>
                 </div>
               </div>
 
-              {/* Crisp Outer Neon Border SVG */}
+              {/* Exact Asymmetric Rounded-Top + Chamfered-Bottom Neon Border + Double Outer Rail Bracket */}
               <svg
                 aria-hidden="true"
-                viewBox="0 0 436 379"
+                viewBox="-14 -6 476 416"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                className="pointer-events-none absolute -top-[6px] -right-[14px] -bottom-[18px] -left-[14px] z-20 h-[calc(100%+24px)] w-[calc(100%+28px)]"
                 fill="none"
               >
                 <defs>
-                  <linearGradient id="frameNeonGrad" x1="0" y1="0" x2="436" y2="379" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="exactTermBorder" x1="0" y1="0" x2="448" y2="392" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#A855F7" stopOpacity="0.95" />
-                    <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.7" />
-                    <stop offset="100%" stopColor="#EC4899" stopOpacity="0.95" />
+                    <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.72" />
+                    <stop offset="100%" stopColor="#C026D3" stopOpacity="0.95" />
+                  </linearGradient>
+                  <linearGradient id="outerRailGrad" x1="0" y1="360" x2="462" y2="250" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#A855F7" stopOpacity="0.85" />
+                    <stop offset="55%" stopColor="#D946EF" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#9333EA" stopOpacity="0.75" />
                   </linearGradient>
                 </defs>
-                <polygon
-                  points="16,1 420,1 435,16 435,351 408,378 28,378 1,351 1,16"
-                  stroke="url(#frameNeonGrad)"
-                  strokeWidth="1.6"
-                />
+
+                {/* Primary Frame: Smooth rounded top corners (r=18) + 45° chamfered bottom corners */}
                 <path
-                  d="M114 378H322"
-                  stroke="#E879F9"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  opacity="0.75"
+                  d="M 18 1 H 430 A 17 17 0 0 1 447 18 V 358 L 414 391 H 34 L 1 358 V 18 A 17 17 0 0 1 18 1 Z"
+                  stroke="url(#exactTermBorder)"
+                  strokeWidth="1.8"
                 />
+
+                {/* Bottom-Left Offset Outer Rail */}
+                <path
+                  d="M -9 316 V 364 L 28 401 H 152"
+                  stroke="#9333EA"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  opacity="0.72"
+                />
+
+                {/* Bottom-Right Offset Outer Glowing Rail */}
+                <path
+                  d="M 272 401 H 420 L 457 364 V 230"
+                  stroke="url(#outerRailGrad)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+
+                {/* 3 Vertical Glowing Micro Dots on Right Outer Edge */}
+                <circle cx="457" cy="300" r="2" fill="#E879F9" />
+                <circle cx="457" cy="310" r="2" fill="#A855F7" />
+                <circle cx="457" cy="320" r="2" fill="#C084FC" />
               </svg>
             </div>
           </motion.div>
