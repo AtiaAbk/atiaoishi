@@ -4,13 +4,13 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
+  ChevronsDown,
   FileText,
   FlaskConical,
   Github,
   GraduationCap,
   Linkedin,
   Mail,
-  Mouse,
   ShieldCheck,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
@@ -335,17 +335,65 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Bottom Scroll to Explore pinned cleanly at bottom of 100svh hero */}
-      <div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1320px] items-center justify-center gap-5 px-4 sm:px-6 lg:px-8">
-        <div className="hidden h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-purple-500/55 to-purple-400/85 sm:block" />
-        <a
-          href="#about"
-          className="group inline-flex shrink-0 flex-col items-center gap-1.5 text-xs font-medium text-slate-300 transition hover:text-white"
+      {/* Bottom Centered Hexagonal Scroll Down Button */}
+      <div className="relative z-10 mx-auto mt-10 flex w-full justify-center px-4">
+        <button
+          type="button"
+          onClick={() => {
+            const aboutEl = document.getElementById("about");
+            if (aboutEl) {
+              aboutEl.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+              });
+            }
+          }}
+          aria-label="Scroll to About section"
+          className="group flex flex-col items-center gap-2 rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
         >
-          <Mouse className="h-6 w-6 text-[#C084FC] transition-transform duration-200 group-hover:translate-y-0.5" />
-          <span>Scroll to explore</span>
-        </a>
-        <div className="hidden h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-purple-500/55 to-purple-400/85 sm:block" />
+          <span className="relative flex h-12 w-12 items-center justify-center transition duration-300 drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] group-hover:drop-shadow-[0_0_22px_rgba(236,72,153,0.75)]">
+            <span
+              aria-hidden="true"
+              className="absolute inset-[2px] bg-[#0C071E]/75 backdrop-blur-md"
+              style={{
+                clipPath: "polygon(50% 0%, 92% 23%, 92% 77%, 50% 100%, 8% 77%, 8% 23%)",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              className="absolute inset-0 h-12 w-12"
+              fill="none"
+            >
+              <defs>
+                <linearGradient
+                  id="scrollHexGrad"
+                  x1="6"
+                  y1="4"
+                  x2="42"
+                  y2="44"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#8b5cf6" />
+                  <stop offset="100%" stopColor="#ec4899" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="24,2 44,13 44,35 24,46 4,35 4,13"
+                fill="none"
+                stroke="url(#scrollHexGrad)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <ChevronsDown
+              aria-hidden="true"
+              className="animate-chevron-float relative z-10 h-5 w-5 text-[#c084fc]"
+            />
+          </span>
+          <span className="font-mono text-xs tracking-wide text-purple-300/75 transition-colors duration-200 group-hover:text-purple-200">
+            scroll_down
+          </span>
+        </button>
       </div>
     </section>
   );
