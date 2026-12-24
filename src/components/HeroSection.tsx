@@ -161,38 +161,38 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Clean, simple adjustable frame for workspace photo */}
+          {/* Right Column: Circular Profile Picture Frame */}
           <motion.div
-            className="relative mx-auto flex w-full max-w-[520px] items-center justify-center lg:col-span-5 lg:justify-end"
+            className="relative mx-auto flex w-full max-w-[380px] items-center justify-center lg:col-span-5 lg:justify-end"
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           >
-            <div className="group relative w-full max-w-[520px]">
-              {/* Subtle ambient indigo glow behind frame */}
+            <div className="group relative w-[290px] sm:w-[340px] lg:w-[380px]">
+              {/* Subtle ambient indigo glow behind circular frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-3xl opacity-65"
+                className="pointer-events-none absolute -inset-4 rounded-full opacity-65"
                 style={{
                   background:
-                    "radial-gradient(circle at 50% 55%, rgba(116, 104, 232, 0.2) 0%, rgba(97, 185, 232, 0.08) 50%, rgba(11, 16, 32, 0) 76%)",
+                    "radial-gradient(circle at 50% 50%, rgba(116, 104, 232, 0.22) 0%, rgba(97, 185, 232, 0.08) 52%, rgba(11, 16, 32, 0) 76%)",
                   filter: "blur(22px)",
                 }}
               />
 
-              {/* Simple, clean neutral border frame */}
-              <div className="relative rounded-2xl border border-portfolio-border bg-portfolio-secondary/80 p-1.5 shadow-card backdrop-blur-sm transition duration-300 group-hover:border-portfolio-lavender/45">
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl ring-1 ring-white/5">
+              {/* Circular profile picture frame */}
+              <div className="relative rounded-full border border-portfolio-border bg-portfolio-secondary/80 p-2 shadow-card backdrop-blur-sm transition duration-300 group-hover:border-portfolio-lavender/50">
+                <div className="relative aspect-square w-full overflow-hidden rounded-full ring-1 ring-white/10">
                   <img
                     src={PROFILE_DATA.heroPhoto}
                     alt="Atia Sanjida (Oishi) working at her desk"
                     width={2000}
                     height={1331}
-                    className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.015]"
+                    className="h-full w-full object-cover object-[62%_35%] transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/25 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-t from-[#0B1020]/20 via-transparent to-transparent"
                   />
                 </div>
               </div>
