@@ -7,13 +7,14 @@ export interface ContactChannel {
 
 export const PROFILE_DATA = {
   name: "Atia Sanjida",
+  brandPrefix: "A.S.",
+  brandAccent: "Oishi",
   fullName: "Atia Sanjida (Oishi)",
   handle: "AtiaAbk",
-  badgeText: "B.Sc. ICE • Systems & Security",
-  headlineTop: "Atia Sanjida (Oishi)",
-  headlineGradient: "Systems, Defensive Security & Applied AI.",
-  subtitle:
-    "Independent Systems Engineering Learner & B.Sc. in Information & Communication Engineering Undergrad.",
+  badgeText: "B.Sc. in ICE • BAUET",
+  headlineTop: "Hi, I’m",
+  headlineGradient: "Atia Sanjida",
+  subtitle: "learner and security researcher",
   methodologyQuote: 'First Principles — "Dissecting systems from memory layout to logic"',
   location: "Rajshahi, Bangladesh",
   institution: "Bangladesh Army University of Engineering & Technology (BAUET)",
