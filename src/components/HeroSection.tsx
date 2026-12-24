@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -17,6 +17,15 @@ import { PROFILE_DATA } from "@/data/profile";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [spot, setSpot] = useState({ x: 52, y: 62, hovered: false });
+
+  function handleWindowMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+    setSpot({ x, y, hovered: true });
+  }
 
   return (
     <section
@@ -242,9 +251,11 @@ export function HeroSection() {
                 </defs>
               </svg>
 
-              {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners + Premium Neon Glow) */}
+              {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners + Interactive Background) */}
               <div
-                className="relative h-full w-full overflow-hidden bg-[#0A051D]/95 shadow-[0_0_52px_-4px_rgba(168,85,247,0.58)]"
+                onMouseMove={handleWindowMove}
+                onMouseLeave={() => setSpot({ x: 52, y: 62, hovered: false })}
+                className="group/term relative h-full w-full overflow-hidden bg-[#0A051D]/95 shadow-[0_0_52px_-4px_rgba(168,85,247,0.58)]"
                 style={{
                   borderTopLeftRadius: "18px",
                   borderTopRightRadius: "18px",
@@ -252,25 +263,79 @@ export function HeroSection() {
                     "polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px))",
                 }}
               >
-                {/* Internal crisp purple cyber grid */}
+                {/* Internal crisp purple cyber grid with subtle cursor parallax */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-85"
+                  className="pointer-events-none absolute -inset-4 opacity-85 transition-transform duration-300 ease-out"
                   style={{
                     backgroundImage:
                       "linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px)",
                     backgroundSize: "38px 38px",
+                    transform: prefersReducedMotion
+                      ? undefined
+                      : `translate3d(${(spot.x - 52) * -0.14}px, ${(spot.y - 62) * -0.14}px, 0)`,
                   }}
                 />
-                {/* Vertical-ellipse violet/magenta core glow behind portrait */}
+
+                {/* Cursor-Reactive Interactive Violet/Magenta Spotlight behind portrait */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                   style={{
-                    background:
-                      "radial-gradient(ellipse 62% 68% at 54% 64%, rgba(168, 85, 247, 0.46) 0%, rgba(126, 34, 206, 0.2) 45%, rgba(10, 5, 29, 0.08) 76%)",
+                    background: `radial-gradient(${spot.hovered ? "250px" : "220px"} circle at ${spot.x}% ${spot.y}%, rgba(192, 132, 252, ${spot.hovered ? "0.46" : "0.34"}) 0%, rgba(236, 72, 153, ${spot.hovered ? "0.2" : "0.12"}) 42%, rgba(10, 5, 29, 0.08) 76%)`,
                   }}
                 />
+
+                {/* Interactive Cyber Orbital Rings & Corner Code Glyphs behind portrait */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 350"
+                  className="pointer-events-none absolute inset-0 z-[2] h-full w-full transition-transform duration-300 ease-out"
+                  fill="none"
+                  style={{
+                    transform: prefersReducedMotion
+                      ? undefined
+                      : `translate3d(${(spot.x - 52) * 0.12}px, ${(spot.y - 62) * 0.12}px, 0)`,
+                  }}
+                >
+                  <g transform="translate(208, 212)">
+                    <circle
+                      r="134"
+                      stroke={spot.hovered ? "rgba(192, 132, 252, 0.34)" : "rgba(168, 85, 247, 0.22)"}
+                      strokeWidth="1.2"
+                      strokeDasharray="6 9"
+                      className="animate-slow-spin origin-center transition-colors duration-300"
+                    />
+                    <circle
+                      r="108"
+                      stroke={spot.hovered ? "rgba(56, 189, 248, 0.3)" : "rgba(236, 72, 153, 0.18)"}
+                      strokeWidth="1"
+                      strokeDasharray="24 14 4 14"
+                      className="animate-slow-spin-reverse origin-center transition-colors duration-300"
+                    />
+                  </g>
+                  {/* Subtle corner terminal glyphs */}
+                  <text
+                    x="22"
+                    y="72"
+                    fill={spot.hovered ? "rgba(192, 132, 252, 0.48)" : "rgba(168, 85, 247, 0.24)"}
+                    fontFamily="monospace"
+                    fontSize="11"
+                    className="transition-colors duration-300"
+                  >
+                    0x01 // ICE
+                  </text>
+                  <text
+                    x="324"
+                    y="72"
+                    fill={spot.hovered ? "rgba(56, 189, 248, 0.5)" : "rgba(168, 85, 247, 0.24)"}
+                    fontFamily="monospace"
+                    fontSize="11"
+                    className="transition-colors duration-300"
+                  >
+                    &lt;sec/&gt;
+                  </text>
+                </svg>
 
                 {/* Top Window Title Bar */}
                 <div className="relative z-10 flex items-center justify-between border-b border-purple-500/50 bg-[#12092E]/88 px-4 py-3">
