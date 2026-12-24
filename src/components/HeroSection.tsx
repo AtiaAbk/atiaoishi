@@ -4,13 +4,13 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
-  ChevronsDown,
   FileText,
   FlaskConical,
   Github,
   GraduationCap,
   Linkedin,
   Mail,
+  Mouse,
   ShieldCheck,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
@@ -21,7 +21,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28 pb-7 sm:pt-32 sm:pb-8"
+      className="relative isolate flex flex-col justify-between overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-12"
     >
       {/* Full-viewport Atmospheric Deep Violet-Black Grid & Glowing Traces (starts at top:0 behind fixed Navbar) */}
       <div
@@ -74,7 +74,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Content Container spanning comfortably like the Navbar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Nameplate Column — Compact, Clean & Minimal */}
           <motion.div
@@ -196,9 +196,9 @@ export function HeroSection() {
               <span className="h-1 w-1 rounded-full bg-pink-400/70" />
             </div>
 
-            <div className="relative w-full max-w-[436px] drop-shadow-[0_0_38px_rgba(168,85,247,0.42)]">
+            <div className="relative aspect-[436/379] w-full max-w-[436px] drop-shadow-[0_0_38px_rgba(168,85,247,0.42)]">
               <div
-                className="relative overflow-hidden bg-[#0E0724]/95"
+                className="relative h-full w-full overflow-hidden bg-[#0E0724]/95"
                 style={{
                   clipPath:
                     "polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 16px)",
@@ -290,7 +290,7 @@ export function HeroSection() {
         >
           <a
             href="#experience"
-            className="flex items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
           >
             <GraduationCap className="h-8 w-8 shrink-0 text-[#A855F7]" />
             <div>
@@ -305,7 +305,7 @@ export function HeroSection() {
 
           <a
             href="#certificates"
-            className="flex items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
           >
             <ShieldCheck className="h-8 w-8 shrink-0 text-[#A855F7]" />
             <div>
@@ -320,7 +320,7 @@ export function HeroSection() {
 
           <a
             href="#research"
-            className="flex items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
           >
             <FlaskConical className="h-8 w-8 shrink-0 text-[#A855F7]" />
             <div>
@@ -335,8 +335,9 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Bottom Centered Hexagonal Scroll Down Button */}
-      <div className="relative z-10 mx-auto mt-10 flex w-full justify-center px-4">
+      {/* Bottom Scroll to Explore matching uploaded bottom reference with zoom-stable spacing */}
+      <div className="relative z-10 mx-auto mt-10 flex w-full max-w-[1320px] items-center justify-center gap-5 px-4 sm:mt-12 sm:px-6 lg:px-8">
+        <div className="hidden h-[1.5px] w-full max-w-[260px] bg-gradient-to-r from-transparent via-purple-500/45 to-purple-400/80 sm:block" />
         <button
           type="button"
           onClick={() => {
@@ -348,52 +349,12 @@ export function HeroSection() {
             }
           }}
           aria-label="Scroll to About section"
-          className="group flex flex-col items-center gap-2 rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
+          className="group inline-flex shrink-0 flex-col items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-medium text-slate-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
         >
-          <span className="relative flex h-12 w-12 items-center justify-center transition duration-300 drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] group-hover:drop-shadow-[0_0_22px_rgba(236,72,153,0.75)]">
-            <span
-              aria-hidden="true"
-              className="absolute inset-[2px] bg-[#0C071E]/75 backdrop-blur-md"
-              style={{
-                clipPath: "polygon(50% 0%, 92% 23%, 92% 77%, 50% 100%, 8% 77%, 8% 23%)",
-              }}
-            />
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 48 48"
-              className="absolute inset-0 h-12 w-12"
-              fill="none"
-            >
-              <defs>
-                <linearGradient
-                  id="scrollHexGrad"
-                  x1="6"
-                  y1="4"
-                  x2="42"
-                  y2="44"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#8b5cf6" />
-                  <stop offset="100%" stopColor="#ec4899" />
-                </linearGradient>
-              </defs>
-              <polygon
-                points="24,2 44,13 44,35 24,46 4,35 4,13"
-                fill="none"
-                stroke="url(#scrollHexGrad)"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <ChevronsDown
-              aria-hidden="true"
-              className="animate-chevron-float relative z-10 h-5 w-5 text-[#c084fc]"
-            />
-          </span>
-          <span className="font-mono text-xs tracking-wide text-purple-300/75 transition-colors duration-200 group-hover:text-purple-200">
-            scroll_down
-          </span>
+          <Mouse className="animate-chevron-float h-6 w-6 text-[#C084FC]" />
+          <span>Scroll to explore</span>
         </button>
+        <div className="hidden h-[1.5px] w-full max-w-[260px] bg-gradient-to-l from-transparent via-purple-500/45 to-purple-400/80 sm:block" />
       </div>
     </section>
   );
