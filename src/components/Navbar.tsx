@@ -48,18 +48,30 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md transition-colors duration-200 hover:border-portfolio-lavender/35 sm:px-6"
       >
-        {/* Transparent Header Logo & Nameplate */}
+        {/* Transparent Header Logo & Nameplate with hover lighting effect */}
         <a
           href="#home"
-          className="flex items-center transition-transform duration-200 hover:scale-[1.02] focus:outline-none"
+          className="group relative flex items-center overflow-hidden rounded-lg px-1.5 py-1 transition-transform duration-200 hover:scale-[1.03] focus:outline-none"
           aria-label="Atia Sanjida Oishi — Home"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                "radial-gradient(circle at 40% 50%, rgba(116, 104, 232, 0.42), rgba(97, 185, 232, 0.22), transparent 72%)",
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[150%] group-hover:opacity-100"
+          />
           <img
             src="/images/atia-logo-header.png"
             alt="Atia Sanjida Oishi"
             width={1500}
             height={403}
-            className="h-8 w-auto object-contain sm:h-9"
+            className="relative z-10 h-8 w-auto object-contain transition-all duration-300 group-hover:brightness-110 group-hover:drop-shadow-[0_0_12px_rgba(139,145,232,0.75)] sm:h-9"
           />
         </a>
 
