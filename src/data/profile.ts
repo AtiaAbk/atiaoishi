@@ -27,6 +27,7 @@ export const PROFILE_DATA = {
   portraitWebp: "/images/atia-profile.webp",
   portraitCutoutPng: "/images/profile/atia-cutout.png",
   portraitOriginal: "/images/profile/atia-portrait.jpg",
+  heroPhoto: "/images/profile/atia-hero.jpg",
   socials: {
     github: "https://github.com/AtiaAbk",
     linkedin: "https://www.linkedin.com/in/atia-sanjida-085947233/",
