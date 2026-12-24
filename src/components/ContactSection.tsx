@@ -6,6 +6,7 @@ import {
   AtSign,
   Check,
   Copy,
+  Download,
   ExternalLink,
   Github,
   Globe,
@@ -13,6 +14,7 @@ import {
   Mail,
   MapPin,
   MessageSquare,
+  QrCode,
   Send,
   Share2,
 } from "lucide-react";
@@ -62,6 +64,8 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const [copiedQrLink, setCopiedQrLink] = useState(false);
+  const aboutShareUrl = `${PROFILE_DATA.socials.existingPortfolio}/#about`;
 
   function validate(): FormErrors {
     const next: FormErrors = {};
@@ -118,6 +122,16 @@ export function ContactSection() {
       await navigator.clipboard.writeText(addr);
       setCopiedEmail(addr);
       setTimeout(() => setCopiedEmail(null), 2200);
+    } catch {
+      // Clipboard unavailable
+    }
+  }
+
+  async function handleCopyQrLink() {
+    try {
+      await navigator.clipboard.writeText(aboutShareUrl);
+      setCopiedQrLink(true);
+      setTimeout(() => setCopiedQrLink(false), 2200);
     } catch {
       // Clipboard unavailable
     }
@@ -391,6 +405,80 @@ export function ContactSection() {
             </form>
           </motion.div>
         </div>
+
+        {/* Portable QR Code Card — Direct link to About Me section */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.12 }}
+          className="surface-card mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7"
+        >
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            <div className="shrink-0 rounded-2xl border border-portfolio-primary/35 bg-white p-2.5 shadow-[0_8px_28px_-8px_rgba(116,104,232,0.45)]">
+              <img
+                src="/images/atia-about-qr.png"
+                alt="QR code linking directly to Atia Sanjida About Me section"
+                width={124}
+                height={124}
+                className="h-28 w-28 sm:h-32 sm:w-32"
+              />
+            </div>
+
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-primary/35 bg-portfolio-primary/10 px-3 py-1 text-xs font-medium text-portfolio-lavender">
+                <QrCode className="h-3.5 w-3.5" />
+                <span>Portable Portfolio QR</span>
+              </div>
+              <h3 className="mt-2.5 font-heading text-lg font-bold text-portfolio-text sm:text-xl">
+                Scan to Open About Me
+              </h3>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-portfolio-muted">
+                Download and use this QR code on your CV, slides, or business card — scanning it opens the{" "}
+                <span className="font-medium text-portfolio-text">About Me</span> section directly.
+              </p>
+              <p className="mt-2 font-mono text-xs text-portfolio-sky break-all">
+                {aboutShareUrl}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+            <a
+              href="/images/atia-about-qr.png"
+              download="atia-sanjida-about-qr.png"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-primary/45 bg-portfolio-primary/15 px-3.5 py-2 text-xs font-semibold text-portfolio-text transition hover:border-portfolio-primary hover:bg-portfolio-primary/25"
+            >
+              <Download className="h-3.5 w-3.5 text-portfolio-lavender" />
+              <span>Download PNG</span>
+            </a>
+            <a
+              href="/images/atia-about-qr.svg"
+              download="atia-sanjida-about-qr.svg"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-border bg-portfolio-bg/70 px-3.5 py-2 text-xs font-semibold text-portfolio-text transition hover:border-portfolio-primary/60 hover:bg-portfolio-bg"
+            >
+              <Download className="h-3.5 w-3.5 text-portfolio-sky" />
+              <span>Download SVG</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyQrLink}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-border bg-portfolio-bg/70 px-3.5 py-2 text-xs font-semibold text-portfolio-muted transition hover:border-portfolio-primary/60 hover:text-portfolio-text"
+            >
+              {copiedQrLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy Link</span>
+                </>
+              )}
+            </button>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
