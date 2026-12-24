@@ -36,18 +36,18 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-portfolio-bg/80 backdrop-blur-md">
       <nav
         aria-label="Primary Navigation"
-        className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md sm:px-6"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        {/* Monogram + A.S. Oishi | */}
+        {/* Minimal Monogram + Name */}
         <a
           href="#home"
           className="flex items-center gap-2.5 text-portfolio-text focus:outline-none"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center">
-            <svg viewBox="0 0 40 40" className="h-8 w-8" fill="none" aria-hidden="true">
+          <span className="relative flex h-7 w-7 items-center justify-center">
+            <svg viewBox="0 0 40 40" className="h-7 w-7" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient
                   id="atiaMonogram"
@@ -57,8 +57,7 @@ export function Navbar() {
                   y2="4"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop offset="0%" stopColor="#6366F1" />
-                  <stop offset="55%" stopColor="#8B91E8" />
+                  <stop offset="0%" stopColor="#7468E8" />
                   <stop offset="100%" stopColor="#61B9E8" />
                 </linearGradient>
               </defs>
@@ -74,15 +73,14 @@ export function Navbar() {
               />
             </svg>
           </span>
-          <span className="font-mono text-sm font-semibold tracking-tight text-portfolio-text sm:text-[15px]">
+          <span className="font-heading text-sm font-semibold tracking-tight text-portfolio-text sm:text-[15px]">
             {PROFILE_DATA.brandPrefix}{" "}
             <span className="text-portfolio-lavender">{PROFILE_DATA.brandAccent}</span>
-            <span className="ml-2 font-normal text-portfolio-muted/50">|</span>
           </span>
         </a>
 
-        {/* Desktop Links matching reference */}
-        <div className="hidden items-center gap-1 lg:flex xl:gap-4">
+        {/* Clean Desktop Links */}
+        <div className="hidden items-center gap-1 lg:flex xl:gap-5">
           {NAV_ITEMS.map((item) => {
             const id = item.href.replace("#", "");
             const isActive = activeSection === id;
@@ -90,16 +88,15 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative px-2.5 py-2 font-mono text-[13px] font-medium transition-colors duration-200 ${
+                className={`relative px-2 py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-portfolio-lavender"
+                    ? "text-portfolio-text"
                     : "text-portfolio-muted hover:text-portfolio-text"
                 }`}
               >
-                {isActive && <span className="mr-1 text-portfolio-sky">&gt;</span>}
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-1.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-portfolio-primary to-portfolio-sky" />
+                  <span className="absolute inset-x-2 -bottom-0.5 h-[1.5px] rounded-full bg-portfolio-lavender" />
                 )}
               </a>
             );
@@ -111,9 +108,9 @@ export function Navbar() {
           <a
             href={PROFILE_DATA.cvUrl}
             download="Atia_Sanjida_CV.pdf"
-            className="inline-flex items-center gap-2 rounded-full bg-portfolio-primary px-5 py-2 font-mono text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(116,104,232,0.5)] transition duration-200 hover:bg-[#665BE0] sm:text-[13px]"
+            className="inline-flex items-center gap-2 rounded-lg border border-portfolio-border bg-portfolio-secondary px-3.5 py-1.5 text-xs font-medium text-portfolio-text transition duration-200 hover:border-portfolio-lavender/50 hover:bg-portfolio-card sm:text-[13px]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-portfolio-lavender" />
             <span>Download CV</span>
           </a>
         </div>
@@ -124,15 +121,15 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-card text-portfolio-text lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-portfolio-border bg-portfolio-secondary text-portfolio-text lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </nav>
 
       {/* Responsive Mobile Drawer */}
       {mobileOpen && (
-        <div className="mt-2 rounded-2xl border border-portfolio-border bg-portfolio-secondary/95 p-4 shadow-2xl backdrop-blur-md lg:hidden">
+        <div className="border-t border-white/[0.06] bg-portfolio-bg/95 px-4 py-4 backdrop-blur-md lg:hidden">
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map((item) => {
               const id = item.href.replace("#", "");
@@ -142,23 +139,22 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3.5 py-2.5 font-mono text-sm font-medium transition ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive
-                      ? "bg-portfolio-primary/15 text-portfolio-lavender"
-                      : "text-portfolio-muted hover:bg-portfolio-card hover:text-portfolio-text"
+                      ? "bg-portfolio-secondary text-portfolio-text"
+                      : "text-portfolio-muted hover:bg-portfolio-secondary/60 hover:text-portfolio-text"
                   }`}
                 >
-                  {isActive && <span className="mr-1">&gt;</span>}
                   {item.label}
                 </a>
               );
             })}
           </div>
-          <div className="mt-4 border-t border-portfolio-border pt-3">
+          <div className="mt-3 border-t border-white/[0.06] pt-3">
             <a
               href={PROFILE_DATA.cvUrl}
               download="Atia_Sanjida_CV.pdf"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-portfolio-primary px-4 py-2.5 font-mono text-sm font-semibold text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-portfolio-primary px-4 py-2 text-sm font-medium text-white"
             >
               <Download className="h-4 w-4" />
               <span>Download CV</span>
