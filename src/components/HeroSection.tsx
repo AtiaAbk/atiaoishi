@@ -203,7 +203,7 @@ export function HeroSection() {
                 }}
               />
 
-              {/* Left-side Detailed HUD Connector Graphic — exact height, distance & lines from reference */}
+              {/* Left-side Clean Horizontal HUD Traces */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 180 260"
@@ -218,21 +218,7 @@ export function HeroSection() {
                   </linearGradient>
                 </defs>
                 {/* Floating hollow square upper-left */}
-                <rect x="52" y="12" width="9" height="9" rx="1" stroke="#A855F7" strokeWidth="1.5" fill="rgba(168,85,247,0.16)" />
-                {/* Tall angled vertical outer rail cleanly left of terminal border */}
-                <path
-                  d="M 122 72 L 136 58 V 176"
-                  stroke="rgba(168,85,247,0.85)"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                {/* Dashed inner vertical line beside rail */}
-                <path
-                  d="M 143 74 V 168"
-                  stroke="rgba(192,132,252,0.6)"
-                  strokeWidth="1.3"
-                  strokeDasharray="6 4"
-                />
+                <rect x="52" y="18" width="8" height="8" rx="1" stroke="rgba(168,85,247,0.65)" strokeWidth="1.4" fill="rgba(168,85,247,0.12)" />
                 {/* 3 Crisp horizontal parallel lines extending left with •• dots */}
                 <circle cx="8" cy="186" r="1.4" fill="#E879F9" />
                 <circle cx="14" cy="186" r="1.4" fill="#E879F9" />
