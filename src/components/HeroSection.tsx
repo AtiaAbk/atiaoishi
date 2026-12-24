@@ -28,48 +28,73 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Multi-layer rich violet/magenta ambient lighting matching reference */}
+        {/* Multi-layer rich violet/magenta ambient lighting */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(50% 60% at 76% 45%, rgba(147, 51, 234, 0.42) 0%, rgba(76, 29, 149, 0.18) 42%, rgba(5, 3, 15, 0) 74%), radial-gradient(40% 52% at 2% 28%, rgba(124, 58, 237, 0.34) 0%, rgba(5, 3, 15, 0) 70%), radial-gradient(44% 48% at 6% 88%, rgba(147, 51, 234, 0.3) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(44% 48% at 96% 90%, rgba(168, 85, 247, 0.32) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(58% 28% at 50% 100%, rgba(192, 38, 211, 0.24) 0%, rgba(5, 3, 15, 0) 72%)",
+              "radial-gradient(52% 62% at 76% 45%, rgba(168, 85, 247, 0.48) 0%, rgba(107, 33, 168, 0.24) 40%, rgba(5, 3, 15, 0) 75%), radial-gradient(42% 54% at 2% 24%, rgba(139, 92, 246, 0.4) 0%, rgba(5, 3, 15, 0) 70%), radial-gradient(46% 52% at 4% 92%, rgba(168, 85, 247, 0.36) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(46% 52% at 96% 92%, rgba(192, 38, 211, 0.36) 0%, rgba(5, 3, 15, 0) 72%), radial-gradient(60% 30% at 50% 100%, rgba(217, 70, 239, 0.28) 0%, rgba(5, 3, 15, 0) 72%)",
           }}
         />
         {/* Full-canvas subtle grid */}
         <div
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-65"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(139, 92, 246, 0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(139, 92, 246, 0.13) 1px, transparent 1px)",
             backgroundSize: "52px 52px",
           }}
         />
 
-        {/* Corner Circuit Traces & Glowing Square Nodes */}
+        {/* Corner Circuit Traces with Animated Traveling Light Pulses */}
         <svg
           viewBox="0 0 1440 820"
           fill="none"
           className="absolute inset-0 h-full w-full"
           preserveAspectRatio="none"
         >
-          {/* Top-left traces behind navbar */}
-          <path d="M0 112H62L92 82" stroke="rgba(168,85,247,0.45)" strokeWidth="1.2" />
+          <defs>
+            <filter id="neonLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="pulsePinkPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#8B5CF6" />
+              <stop offset="50%" stopColor="#E879F9" />
+              <stop offset="100%" stopColor="#38BDF8" />
+            </linearGradient>
+          </defs>
+
+          {/* Base static traces */}
+          <path d="M0 112H62L92 82" stroke="rgba(168,85,247,0.42)" strokeWidth="1.2" />
           <path d="M0 148H82L108 122H165" stroke="rgba(168,85,247,0.28)" strokeWidth="1" />
-          {/* Top-right subtle trace */}
-          <path d="M1440 120H1360L1330 90" stroke="rgba(168,85,247,0.32)" strokeWidth="1" />
-          {/* Floating neon square accents */}
-          <rect x="448" y="156" width="8" height="8" stroke="rgba(168,85,247,0.65)" strokeWidth="1.2" fill="rgba(168,85,247,0.18)" />
-          <rect x="822" y="198" width="9" height="9" stroke="rgba(192,132,252,0.9)" strokeWidth="1.4" fill="rgba(168,85,247,0.35)" />
-          <rect x="18" y="420" width="6" height="6" stroke="rgba(168,85,247,0.45)" />
-          <rect x="1392" y="610" width="6" height="6" fill="rgba(192,132,252,0.7)" />
-          <rect x="92" y="716" width="9" height="9" fill="rgba(192,132,252,0.9)" />
-          {/* Bottom-left angled neon traces */}
-          <path d="M0 676L98 762H180L215 732H300" stroke="rgba(168,85,247,0.48)" strokeWidth="1.5" />
-          <path d="M0 726L72 790H176" stroke="rgba(217,70,239,0.38)" strokeWidth="1.3" />
-          {/* Bottom-right angled neon traces */}
-          <path d="M1440 658L1338 752H1212L1168 720" stroke="rgba(168,85,247,0.52)" strokeWidth="1.5" />
-          <path d="M1440 714L1354 794H1208" stroke="rgba(217,70,239,0.42)" strokeWidth="1.3" />
+          <path d="M1440 120H1360L1330 90" stroke="rgba(168,85,247,0.34)" strokeWidth="1.1" />
+          <path d="M0 676L98 762H180L215 732H300" stroke="rgba(168,85,247,0.44)" strokeWidth="1.5" />
+          <path d="M0 726L72 790H176" stroke="rgba(217,70,239,0.36)" strokeWidth="1.3" />
+          <path d="M1440 658L1338 752H1212L1168 720" stroke="rgba(168,85,247,0.48)" strokeWidth="1.5" />
+          <path d="M1440 714L1354 794H1208" stroke="rgba(217,70,239,0.38)" strokeWidth="1.3" />
+
+          {/* Traveling light pulse overlays */}
+          <g filter="url(#neonLineGlow)">
+            <path d="M0 112H62L92 82" stroke="url(#pulsePinkPurple)" strokeWidth="2" strokeLinecap="round" className="animate-trace-pulse" />
+            <path d="M1440 120H1360L1330 90" stroke="url(#pulsePinkPurple)" strokeWidth="1.8" strokeLinecap="round" className="animate-trace-pulse-delay" />
+            <path d="M0 676L98 762H180L215 732H300" stroke="url(#pulsePinkPurple)" strokeWidth="2.2" strokeLinecap="round" className="animate-trace-pulse-slow" />
+            <path d="M0 726L72 790H176" stroke="#E879F9" strokeWidth="1.8" strokeLinecap="round" className="animate-trace-pulse-delay" />
+            <path d="M1440 658L1338 752H1212L1168 720" stroke="url(#pulsePinkPurple)" strokeWidth="2.2" strokeLinecap="round" className="animate-trace-pulse" />
+            <path d="M1440 714L1354 794H1208" stroke="#E879F9" strokeWidth="1.8" strokeLinecap="round" className="animate-trace-pulse-slow" />
+          </g>
+
+          {/* Floating glowing square nodes */}
+          <g filter="url(#neonLineGlow)">
+            <rect x="448" y="156" width="8" height="8" stroke="rgba(192,132,252,0.8)" strokeWidth="1.2" fill="rgba(168,85,247,0.28)" />
+            <rect x="822" y="198" width="9" height="9" stroke="rgba(232,121,249,0.95)" strokeWidth="1.4" fill="rgba(168,85,247,0.45)" />
+            <rect x="18" y="420" width="6" height="6" stroke="rgba(168,85,247,0.6)" />
+            <rect x="1392" y="610" width="6" height="6" fill="rgba(232,121,249,0.85)" />
+            <rect x="92" y="716" width="9" height="9" fill="rgba(232,121,249,0.95)" />
+          </g>
         </svg>
       </div>
 
@@ -174,8 +199,18 @@ export function HeroSection() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           >
-            {/* Outer wrapper giving room for the HUD brackets & outer offset rails */}
+            {/* Outer wrapper giving room for the HUD brackets, outer offset rails & breathing neon aura */}
             <div className="relative aspect-[448/392] w-full max-w-[448px]">
+              {/* Soft Breathing Ambient Terminal Aura */}
+              <div
+                aria-hidden="true"
+                className="animate-terminal-aura pointer-events-none absolute -inset-7 rounded-[36px]"
+                style={{
+                  background:
+                    "radial-gradient(circle at 52% 55%, rgba(168, 85, 247, 0.42) 0%, rgba(192, 38, 211, 0.18) 45%, rgba(5, 3, 15, 0) 72%)",
+                  filter: "blur(26px)",
+                }}
+              />
               {/* Left-side Detailed HUD Connector Graphic (vertical bracket + dashed bar + 3 horizontal lines + hollow squares) */}
               <svg
                 aria-hidden="true"
@@ -199,10 +234,11 @@ export function HeroSection() {
                   strokeWidth="1.3"
                   strokeDasharray="6 4"
                 />
-                {/* 3 Crisp horizontal parallel lines extending left */}
-                <circle cx="8" cy="152" r="1.2" fill="#E879F9" />
-                <circle cx="14" cy="152" r="1.2" fill="#E879F9" />
+                {/* 3 Crisp horizontal parallel lines extending left + animated pulse */}
+                <circle cx="8" cy="152" r="1.4" fill="#E879F9" />
+                <circle cx="14" cy="152" r="1.4" fill="#E879F9" />
                 <line x1="22" y1="152" x2="106" y2="152" stroke="url(#leftHudLine)" strokeWidth="1.5" />
+                <line x1="22" y1="152" x2="106" y2="152" stroke="#F0ABFC" strokeWidth="2.2" strokeLinecap="round" className="animate-trace-pulse" />
                 <line x1="46" y1="162" x2="112" y2="162" stroke="rgba(168,85,247,0.45)" strokeWidth="1.2" />
                 <line x1="36" y1="170" x2="98" y2="170" stroke="rgba(168,85,247,0.28)" strokeWidth="1" />
                 {/* Tiny hollow square near bottom of connector */}
@@ -216,9 +252,9 @@ export function HeroSection() {
                 </defs>
               </svg>
 
-              {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners) */}
+              {/* Main Terminal Window Body (Smooth ROUNDED top corners + 45° CHAMFERED bottom corners + Premium Neon Glow) */}
               <div
-                className="relative h-full w-full overflow-hidden bg-[#0A051D]/95 shadow-[0_0_40px_-8px_rgba(147,51,234,0.48)]"
+                className="relative h-full w-full overflow-hidden bg-[#0A051D]/95 shadow-[0_0_52px_-4px_rgba(168,85,247,0.58)]"
                 style={{
                   borderTopLeftRadius: "18px",
                   borderTopRightRadius: "18px",
@@ -301,21 +337,45 @@ export function HeroSection() {
                   strokeWidth="1.8"
                 />
 
-                {/* Bottom-Left Offset Outer Rail */}
+                {/* Bottom-Left Offset Outer Rail + Light Pulse */}
                 <path
                   d="M -9 316 V 364 L 28 401 H 152"
                   stroke="#9333EA"
                   strokeWidth="1.4"
                   strokeLinecap="round"
-                  opacity="0.72"
+                  opacity="0.78"
+                />
+                <path
+                  d="M -9 316 V 364 L 28 401 H 152"
+                  stroke="#F0ABFC"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  className="animate-trace-pulse-delay"
                 />
 
-                {/* Bottom-Right Offset Outer Glowing Rail */}
+                {/* Bottom-Right Offset Outer Glowing Rail + Light Pulse */}
                 <path
                   d="M 272 401 H 420 L 457 364 V 230"
                   stroke="url(#outerRailGrad)"
                   strokeWidth="1.6"
                   strokeLinecap="round"
+                />
+                <path
+                  d="M 272 401 H 420 L 457 364 V 230"
+                  stroke="#F0ABFC"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  className="animate-trace-pulse"
+                />
+
+                {/* Primary Frame Subtle Light Pulse */}
+                <path
+                  d="M 18 1 H 430 A 17 17 0 0 1 447 18 V 358 L 414 391 H 34 L 1 358 V 18 A 17 17 0 0 1 18 1 Z"
+                  stroke="#E879F9"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  className="animate-trace-pulse-slow"
+                  opacity="0.85"
                 />
 
                 {/* 3 Vertical Glowing Micro Dots on Right Outer Edge */}
@@ -381,9 +441,14 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Bottom Scroll to Explore matching uploaded bottom reference with zoom-stable spacing */}
+      {/* Bottom Scroll to Explore matching uploaded bottom reference with animated light glide */}
       <div className="relative z-10 mx-auto mt-10 flex w-full max-w-[1320px] items-center justify-center gap-5 px-4 sm:mt-12 sm:px-6 lg:px-8">
-        <div className="hidden h-[1.5px] w-full max-w-[260px] bg-gradient-to-r from-transparent via-purple-500/45 to-purple-400/80 sm:block" />
+        <div className="relative hidden h-[1.5px] w-full max-w-[260px] overflow-hidden rounded-full bg-gradient-to-r from-transparent via-purple-500/45 to-purple-400/80 sm:block">
+          <span
+            aria-hidden="true"
+            className="animate-line-glide-left absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-[#E879F9] to-transparent"
+          />
+        </div>
         <button
           type="button"
           onClick={() => {
@@ -400,7 +465,12 @@ export function HeroSection() {
           <Mouse className="animate-chevron-float h-6 w-6 text-[#C084FC]" />
           <span>Scroll to explore</span>
         </button>
-        <div className="hidden h-[1.5px] w-full max-w-[260px] bg-gradient-to-l from-transparent via-purple-500/45 to-purple-400/80 sm:block" />
+        <div className="relative hidden h-[1.5px] w-full max-w-[260px] overflow-hidden rounded-full bg-gradient-to-l from-transparent via-purple-500/45 to-purple-400/80 sm:block">
+          <span
+            aria-hidden="true"
+            className="animate-line-glide-right absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-[#E879F9] to-transparent"
+          />
+        </div>
       </div>
     </section>
   );
