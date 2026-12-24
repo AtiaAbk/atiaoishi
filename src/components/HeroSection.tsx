@@ -97,7 +97,7 @@ export function HeroSection() {
             </p>
             <h1 className="mt-1.5 font-heading text-4xl font-extrabold tracking-tight text-portfolio-text sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
               <span className="block">{PROFILE_DATA.headlineTop}</span>
-              <span className="mt-1.5 block bg-gradient-to-r from-[#9D8DF8] via-portfolio-primary to-portfolio-sky bg-clip-text text-2xl sm:text-3xl lg:text-[2.35rem] lg:leading-[1.2] text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-[#9D8DF8] via-portfolio-primary to-portfolio-sky bg-clip-text text-xl text-transparent sm:text-2xl lg:text-[1.9rem] lg:leading-[1.25]">
                 {PROFILE_DATA.headlineGradient}
               </span>
             </h1>
