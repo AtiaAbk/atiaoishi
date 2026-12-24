@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -36,15 +38,20 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
+    <motion.header
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className="fixed inset-x-0 top-4 z-50 mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8"
+    >
       <nav
         aria-label="Primary Navigation"
-        className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md sm:px-6"
+        className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md transition-colors duration-200 hover:border-portfolio-lavender/35 sm:px-6"
       >
         {/* Transparent Header Logo & Nameplate */}
         <a
           href="#home"
-          className="flex items-center focus:outline-none"
+          className="flex items-center transition-transform duration-200 hover:scale-[1.02] focus:outline-none"
           aria-label="Atia Sanjida Oishi — Home"
         >
           <img
@@ -74,7 +81,11 @@ export function Navbar() {
                 {isActive && <span className="mr-1 text-portfolio-sky">&gt;</span>}
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-1.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-portfolio-primary to-portfolio-sky" />
+                  <motion.span
+                    layoutId={prefersReducedMotion ? undefined : "navActiveUnderline"}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-1.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-portfolio-primary to-portfolio-sky"
+                  />
                 )}
               </a>
             );
@@ -141,6 +152,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }
