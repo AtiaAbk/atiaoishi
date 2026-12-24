@@ -70,9 +70,9 @@ export function HeroSection() {
       {/* Main Content Container vertically centered as a cohesive profile cover */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1180px] flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Hero Nameplate Column — Compact, Balanced & Professional */}
+          {/* Left Hero Nameplate Column — Below portrait on mobile/tablet, left on desktop */}
           <motion.div
-            className="lg:col-span-7"
+            className="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
@@ -106,7 +106,7 @@ export function HeroSection() {
             </p>
 
             {/* Primary CTA, View CV, Divider, Social Icons */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <a
                 href="#projects"
                 className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-portfolio-primary px-4 py-2 font-mono text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(116,104,232,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#665BE0]"
@@ -161,7 +161,7 @@ export function HeroSection() {
             </div>
 
             {/* 3 Sleek Focus Pills anchored cleanly to the left column */}
-            <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-portfolio-border/50 pt-5">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 border-t border-portfolio-border/50 pt-5 lg:justify-start">
               <a
                 href="#research"
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-portfolio-border/80 bg-portfolio-secondary/75 py-1.5 pr-3.5 pl-2 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/50 hover:bg-portfolio-card"
@@ -200,14 +200,14 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Balanced Circular Profile Picture Frame */}
+          {/* Right Column: Circular Profile Picture Frame — Top on mobile/tablet, larger on desktop */}
           <motion.div
-            className="relative mx-auto flex w-full max-w-[340px] items-center justify-center lg:col-span-5 lg:justify-end"
+            className="order-1 relative mx-auto flex w-full max-w-[390px] items-center justify-center lg:order-2 lg:col-span-5 lg:justify-end"
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
           >
-            <div className="group relative w-[260px] sm:w-[305px] lg:w-[340px]">
+            <div className="group relative w-[240px] sm:w-[300px] lg:w-[390px]">
               {/* Subtle ambient indigo glow behind circular frame */}
               <div
                 aria-hidden="true"
