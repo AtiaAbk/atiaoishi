@@ -140,7 +140,7 @@ export function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] px-5 py-2.5 font-mono text-xs font-semibold text-white shadow-[0_0_26px_-2px_rgba(217,70,239,0.82)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:text-[13px]"
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] px-5 py-2.5 font-mono text-xs font-semibold text-white shadow-[0_0_24px_-2px_rgba(217,70,239,0.75)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_0_32px_0px_rgba(236,72,153,0.92)] sm:text-[13px]"
               >
                 <span className="text-purple-100">&gt;_</span>
                 <span>Explore My Work</span>
@@ -151,7 +151,7 @@ export function HeroSection() {
                 href={PROFILE_DATA.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-purple-500/45 bg-[#0D0721]/90 px-4 py-2.5 font-mono text-xs font-semibold text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:bg-[#190F3A] sm:text-[13px]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-purple-500/45 bg-[#0D0721]/90 px-4 py-2.5 font-mono text-xs font-semibold text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:bg-[#190F3A] hover:shadow-[0_0_18px_-4px_rgba(168,85,247,0.65)] sm:text-[13px]"
               >
                 <FileText className="h-3.5 w-3.5 text-sky-400" />
                 <span>View CV</span>
@@ -168,7 +168,7 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-sky-400 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-sky-400 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(168,85,247,0.65)]"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -177,14 +177,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-slate-100 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(168,85,247,0.65)]"
                 >
                   <Github className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
                   aria-label="Email"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-[#E879F9] transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-purple-500/45 bg-[#0D0721]/90 text-[#E879F9] transition duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:text-white hover:shadow-[0_0_16px_-2px_rgba(236,72,153,0.65)]"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -234,11 +234,10 @@ export function HeroSection() {
                   strokeWidth="1.3"
                   strokeDasharray="6 4"
                 />
-                {/* 3 Crisp horizontal parallel lines extending left + animated pulse */}
+                {/* 3 Crisp horizontal parallel lines extending left */}
                 <circle cx="8" cy="152" r="1.4" fill="#E879F9" />
                 <circle cx="14" cy="152" r="1.4" fill="#E879F9" />
                 <line x1="22" y1="152" x2="106" y2="152" stroke="url(#leftHudLine)" strokeWidth="1.5" />
-                <line x1="22" y1="152" x2="106" y2="152" stroke="#F0ABFC" strokeWidth="2.2" strokeLinecap="round" className="animate-trace-pulse" />
                 <line x1="46" y1="162" x2="112" y2="162" stroke="rgba(168,85,247,0.45)" strokeWidth="1.2" />
                 <line x1="36" y1="170" x2="98" y2="170" stroke="rgba(168,85,247,0.28)" strokeWidth="1" />
                 {/* Tiny hollow square near bottom of connector */}
@@ -294,16 +293,16 @@ export function HeroSection() {
                   </span>
                 </div>
 
-                {/* Actual Portrait cleanly framed from below title bar down to bottom border */}
+                {/* Actual Portrait — slightly larger and prominently framed */}
                 <div className="relative z-10 flex h-[calc(100%-44px)] items-end justify-center overflow-hidden">
                   <picture className="flex h-full items-end justify-center">
                     <source srcSet={PROFILE_DATA.portraitWebp} type="image/webp" />
                     <img
                       src={PROFILE_DATA.portraitCutoutPng}
                       alt="Atia Sanjida (Oishi) — B.Sc. in ICE Student at BAUET"
-                      width={390}
-                      height={488}
-                      className="h-[104%] w-auto translate-y-2 object-contain drop-shadow-[0_10px_24px_rgba(6,3,18,0.85)]"
+                      width={420}
+                      height={525}
+                      className="h-[112%] w-auto translate-y-4 scale-[1.06] object-contain drop-shadow-[0_10px_24px_rgba(6,3,18,0.85)]"
                     />
                   </picture>
                 </div>
@@ -337,7 +336,7 @@ export function HeroSection() {
                   strokeWidth="1.8"
                 />
 
-                {/* Bottom-Left Offset Outer Rail + Light Pulse */}
+                {/* Bottom-Left Offset Outer Rail */}
                 <path
                   d="M -9 316 V 364 L 28 401 H 152"
                   stroke="#9333EA"
@@ -345,37 +344,13 @@ export function HeroSection() {
                   strokeLinecap="round"
                   opacity="0.78"
                 />
-                <path
-                  d="M -9 316 V 364 L 28 401 H 152"
-                  stroke="#F0ABFC"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  className="animate-trace-pulse-delay"
-                />
 
-                {/* Bottom-Right Offset Outer Glowing Rail + Light Pulse */}
+                {/* Bottom-Right Offset Outer Glowing Rail */}
                 <path
                   d="M 272 401 H 420 L 457 364 V 230"
                   stroke="url(#outerRailGrad)"
                   strokeWidth="1.6"
                   strokeLinecap="round"
-                />
-                <path
-                  d="M 272 401 H 420 L 457 364 V 230"
-                  stroke="#F0ABFC"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  className="animate-trace-pulse"
-                />
-
-                {/* Primary Frame Subtle Light Pulse */}
-                <path
-                  d="M 18 1 H 430 A 17 17 0 0 1 447 18 V 358 L 414 391 H 34 L 1 358 V 18 A 17 17 0 0 1 18 1 Z"
-                  stroke="#E879F9"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  className="animate-trace-pulse-slow"
-                  opacity="0.85"
                 />
 
                 {/* 3 Vertical Glowing Micro Dots on Right Outer Edge */}
@@ -396,14 +371,14 @@ export function HeroSection() {
         >
           <a
             href="#experience"
-            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <GraduationCap className="h-8 w-8 shrink-0 text-[#A855F7]" />
+            <GraduationCap className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
             <div>
               <p className="font-mono text-sm font-semibold text-white">
                 {PROFILE_DATA.academicStatus}
               </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400">
+              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
                 B.Sc. in ICE, BAUET
               </p>
             </div>
@@ -411,14 +386,14 @@ export function HeroSection() {
 
           <a
             href="#certificates"
-            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <ShieldCheck className="h-8 w-8 shrink-0 text-[#A855F7]" />
+            <ShieldCheck className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
             <div>
               <p className="font-mono text-sm font-semibold text-white">
                 Cybersecurity
               </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400">
+              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
                 Security Research &amp; Learning
               </p>
             </div>
@@ -426,14 +401,14 @@ export function HeroSection() {
 
           <a
             href="#research"
-            className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-[#130B2E]/90"
+            className="group flex min-h-[76px] cursor-pointer items-center gap-4 rounded-2xl border border-purple-500/35 bg-[#0C071E]/85 px-6 py-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/80 hover:bg-[#140B33]/90 hover:shadow-[0_10px_28px_-8px_rgba(168,85,247,0.48)]"
           >
-            <FlaskConical className="h-8 w-8 shrink-0 text-[#A855F7]" />
+            <FlaskConical className="h-8 w-8 shrink-0 text-[#A855F7] transition duration-200 group-hover:scale-110 group-hover:text-[#C084FC]" />
             <div>
               <p className="font-mono text-sm font-semibold text-white">
                 Research
               </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-400">
+              <p className="mt-0.5 font-mono text-xs text-slate-400 group-hover:text-slate-300">
                 BAUET &amp; LezyLabs
               </p>
             </div>
@@ -460,9 +435,9 @@ export function HeroSection() {
             }
           }}
           aria-label="Scroll to About section"
-          className="group inline-flex shrink-0 flex-col items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-medium text-slate-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
+          className="group inline-flex shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-medium text-slate-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030F]"
         >
-          <Mouse className="animate-chevron-float h-6 w-6 text-[#C084FC]" />
+          <Mouse className="animate-chevron-float h-6 w-6 text-[#C084FC] transition-colors duration-200 group-hover:text-[#E879F9]" />
           <span>Scroll to explore</span>
         </button>
         <div className="relative hidden h-[1.5px] w-full max-w-[260px] overflow-hidden rounded-full bg-gradient-to-l from-transparent via-purple-500/45 to-purple-400/80 sm:block">
