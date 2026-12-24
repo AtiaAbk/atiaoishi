@@ -84,102 +84,52 @@ h6 {
 
 @keyframes tracePulse {
   0% {
-    stroke-dashoffset: 360;
+    stroke-dashoffset: 240;
     opacity: 0;
   }
-  15% {
-    opacity: 1;
+  20% {
+    opacity: 0.48;
   }
   75% {
-    opacity: 0.95;
+    opacity: 0.42;
   }
   100% {
-    stroke-dashoffset: -120;
+    stroke-dashoffset: 0;
     opacity: 0;
   }
 }
 
 .animate-trace-pulse {
-  stroke-dasharray: 64 420;
-  animation: tracePulse 5.2s linear infinite;
-}
-
-.animate-trace-pulse-slow {
-  stroke-dasharray: 82 520;
-  animation: tracePulse 6.8s linear infinite;
+  stroke-dasharray: 28 240;
+  animation: tracePulse 8.5s ease-in-out infinite;
 }
 
 .animate-trace-pulse-delay {
-  stroke-dasharray: 56 440;
-  animation: tracePulse 6s linear 1.8s infinite;
+  stroke-dasharray: 28 240;
+  animation: tracePulse 9.5s ease-in-out 3s infinite;
 }
 
 @keyframes terminalAuraPulse {
   0%, 100% {
     opacity: 0.72;
-    transform: scale(0.99);
+    transform: scale(0.995);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.015);
+    opacity: 0.92;
+    transform: scale(1.01);
   }
 }
 
 .animate-terminal-aura {
-  animation: terminalAuraPulse 4.8s ease-in-out infinite;
-}
-
-@keyframes scrollLineGlideLeft {
-  0% {
-    transform: translateX(110%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-}
-
-@keyframes scrollLineGlideRight {
-  0% {
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(110%);
-    opacity: 0;
-  }
-}
-
-.animate-line-glide-left {
-  animation: scrollLineGlideLeft 3.8s ease-in-out infinite;
-}
-
-.animate-line-glide-right {
-  animation: scrollLineGlideRight 3.8s ease-in-out 0.6s infinite;
+  animation: terminalAuraPulse 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-cursor-blink,
   .animate-chevron-float,
   .animate-trace-pulse,
-  .animate-trace-pulse-slow,
   .animate-trace-pulse-delay,
-  .animate-terminal-aura,
-  .animate-line-glide-left,
-  .animate-line-glide-right {
+  .animate-terminal-aura {
     animation: none;
     opacity: 1;
     transform: none;
