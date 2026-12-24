@@ -69,10 +69,25 @@ h6 {
   animation: cursorBlink 1.3s ease-in-out infinite;
 }
 
+@keyframes chevronFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-chevron-float {
+  animation: chevronFloat 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-cursor-blink {
+  .animate-cursor-blink,
+  .animate-chevron-float {
     animation: none;
     opacity: 1;
+    transform: none;
   }
 }
 
