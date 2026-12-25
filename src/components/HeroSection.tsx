@@ -13,13 +13,20 @@ export function HeroSection() {
       id="home"
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#1d2024]"
     >
-      {/* Subtle Studio Charcoal Key-Light Behind Portrait */}
+      {/* Studio Key-Light Pool & Outer Edge Vignette Shadow (matching reference wall lighting) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(50% 70% at 74% 52%, rgba(58, 62, 70, 0.72) 0%, rgba(34, 38, 44, 0.92) 48%, rgba(20, 23, 27, 1) 100%)",
+            "radial-gradient(46% 64% at 68% 46%, rgba(62, 66, 74, 0.78) 0%, rgba(36, 40, 46, 0.9) 46%, rgba(20, 23, 27, 0.98) 78%, rgba(14, 16, 20, 1) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          boxShadow: "inset 0 0 140px rgba(0, 0, 0, 0.65)",
         }}
       />
 
@@ -85,21 +92,33 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Hero Portrait — High-Res Transparent Studio Cutout (Zero Black Overlay) */}
+        {/* Right Hero Portrait — High-Res Transparent Studio Cutout with Multi-Layer Studio Shadow */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
           className="relative mt-6 flex w-full shrink-0 items-end justify-center self-end lg:mt-0 lg:w-[46%] lg:justify-end xl:w-[48%]"
         >
-          {/* Soft grounded studio shadow behind blazer */}
+          {/* Ambient studio wall shadow cast behind her silhouette (strictly behind z-10 portrait) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-[54%] z-0 h-[78%] w-[68%] -translate-x-1/2 rounded-full bg-black/70 blur-[48px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-[60%] z-0 h-[62%] w-[52%] -translate-x-1/2 rounded-full bg-black/75 blur-[28px]"
+          />
+
           <div className="relative flex w-full max-w-[360px] items-end justify-center sm:max-w-[440px] lg:max-w-[620px] xl:max-w-[760px]">
             <img
               src="/images/profile/atia-hero-blazer-cutout.png"
               alt="Atia Sanjida"
               width={909}
               height={955}
-              className="relative z-10 h-auto max-h-[50svh] w-auto select-none object-contain object-bottom drop-shadow-[14px_12px_28px_rgba(0,0,0,0.45)] sm:max-h-[56svh] lg:max-h-[78svh]"
+              className="relative z-10 h-auto max-h-[50svh] w-auto select-none object-contain object-bottom sm:max-h-[56svh] lg:max-h-[78svh]"
+              style={{
+                filter: "drop-shadow(18px 14px 24px rgba(0, 0, 0, 0.78)) drop-shadow(-8px 10px 32px rgba(0, 0, 0, 0.45))",
+              }}
             />
           </div>
         </motion.div>
