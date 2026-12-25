@@ -5,6 +5,11 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp, AtSign, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
+import {
+  SIGNATURE_DOT,
+  SIGNATURE_STROKES,
+  SIGNATURE_VIEWBOX,
+} from "@/data/signaturePaths";
 
 const SOCIAL_ITEMS = [
   { label: "GitHub", href: PROFILE_DATA.socials.github, icon: Github },
@@ -74,7 +79,7 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Real handwritten signature with smooth left-to-right ink write animation (click to replay) */}
+          {/* Real handwritten signature animated stroke-by-stroke like signing with a pen (click to replay) */}
           <button
             type="button"
             onClick={() => setSigKey((k) => k + 1)}
@@ -82,26 +87,53 @@ export function Footer() {
             aria-label="Atia Sanjida signature"
             className="group cursor-pointer self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:self-auto"
           >
-            <motion.div
+            <svg
               key={sigKey}
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { clipPath: "inset(0 100% 0 0)", opacity: 0.25 }
-              }
-              whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
+              viewBox={SIGNATURE_VIEWBOX}
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-14 w-auto text-[#f2f4f7] drop-shadow-[0_0_14px_rgba(214,62,56,0.28)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-16"
             >
-              <img
-                src="/images/atia-signature-white.png"
-                alt="Atia Sanjida signature"
-                width={1054}
-                height={851}
-                className="h-14 w-auto object-contain opacity-95 drop-shadow-[0_0_14px_rgba(214,62,56,0.28)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-16"
+              {SIGNATURE_STROKES.map((stroke, idx) => (
+                <motion.path
+                  key={`sig-stroke-${idx}`}
+                  d={stroke.d}
+                  stroke="currentColor"
+                  strokeWidth={13}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
+                  whileInView={{ pathLength: 1, opacity: 0.96 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{
+                    pathLength: {
+                      duration: stroke.duration,
+                      delay: stroke.delay,
+                      ease: [0.32, 0, 0.25, 1],
+                    },
+                    opacity: {
+                      duration: 0.08,
+                      delay: stroke.delay,
+                    },
+                  }}
+                />
+              ))}
+              <motion.circle
+                cx={SIGNATURE_DOT.cx}
+                cy={SIGNATURE_DOT.cy}
+                r={SIGNATURE_DOT.r + 3.5}
+                fill="#e85c3f"
+                initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 0.95 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.22,
+                  delay: SIGNATURE_DOT.delay,
+                  ease: "easeOut",
+                }}
               />
-            </motion.div>
+            </svg>
           </button>
         </div>
 
