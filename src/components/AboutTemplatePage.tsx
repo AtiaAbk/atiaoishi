@@ -412,14 +412,14 @@ export function AboutTemplatePage() {
             })}
           </nav>
 
-          {/* Bottom: Red Cloud Download & View CV Icon (pre-dated blob URL for native view + download) */}
+          {/* Bottom: Red Cloud Download & View CV Icon (opens /cv live dated viewer + downloads dated PDF) */}
           <a
-            href={datedCvUrl ?? PROFILE_DATA.cvUrl}
+            href="/cv"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
               const targetUrl = datedCvUrl ?? PROFILE_DATA.cvUrl;
-              // Defer download slightly so native view tab opens first
+              // Defer download slightly so native view tab opens /cv reliably
               window.setTimeout(() => {
                 const downloadLink = document.createElement("a");
                 downloadLink.href = targetUrl;
@@ -428,7 +428,7 @@ export function AboutTemplatePage() {
                 document.body.appendChild(downloadLink);
                 downloadLink.click();
                 document.body.removeChild(downloadLink);
-              }, 120);
+              }, 150);
             }}
             aria-label="Download & View CV"
             className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"

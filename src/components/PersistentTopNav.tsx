@@ -40,6 +40,10 @@ export function PersistentTopNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [currentPath]);
 
+  if (currentPath === "/cv") {
+    return null;
+  }
+
   const isHome = currentPath === "/";
   const isAbout = currentPath === "/about";
   const showLogo = !isAbout;
