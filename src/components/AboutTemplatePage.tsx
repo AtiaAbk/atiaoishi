@@ -468,7 +468,7 @@ export function AboutTemplatePage() {
         {/* B. Photo Card: Base 451px wide x 885px tall on desktop, native 1598x2000 original portrait */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group/photo order-1 relative z-[2] flex min-h-[450px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:order-2 sm:h-[calc(885px*var(--s))] sm:min-h-0 sm:w-[calc(451px*var(--s))] sm:shrink-0"
+          className="group/photo order-1 relative z-[2] flex min-h-[560px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:order-2 sm:h-[calc(885px*var(--s))] sm:min-h-0 sm:w-[calc(451px*var(--s))] sm:shrink-0"
           style={
             isDesktop
               ? {
@@ -496,7 +496,7 @@ export function AboutTemplatePage() {
             quality={95}
             sizes="(min-width: 768px) 451px, 100vw"
             priority
-            className="absolute inset-x-0 -top-[7%] z-[1] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100 sm:-top-[9%] sm:object-center"
+            className="absolute inset-x-0 -top-[14%] z-[1] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100 sm:-top-[9%] sm:object-center"
           />
 
           {/* Layer 2: Ultra-smooth multi-stop bottom fade, side edge fades (solid #0b0d0e outer borders) & studio vignette */}
