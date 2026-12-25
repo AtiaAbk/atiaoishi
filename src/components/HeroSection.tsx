@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -148,27 +147,6 @@ export function HeroSection() {
           </motion.p>
         </div>
       </div>
-
-      {/* Bottom-Right Split CTA Button ("[ → | LET'S CHAT ]") in Previous Reference Design */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.3, ease: "easeOut" }}
-        className="fixed bottom-[64px] right-3.5 z-30 sm:bottom-[104px] sm:right-6 lg:absolute lg:bottom-7 lg:right-8 xl:right-12"
-      >
-        <Link
-          href="/contact"
-          aria-label="Let's Chat — Go to Contact page"
-          className="group inline-flex shrink-0 items-stretch overflow-hidden border border-white/25 bg-[#1e1e20]/90 shadow-[0_12px_30px_rgba(0,0,0,0.55)] backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#d63e38] hover:shadow-[0_14px_34px_rgba(214,62,56,0.3)]"
-        >
-          <span className="flex items-center justify-center bg-[#d63e38] px-2.5 py-2 text-white transition-colors duration-200 group-hover:bg-[#e05248] sm:px-3 sm:py-2.5">
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </span>
-          <span className="flex items-center px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white sm:px-4 sm:py-2.5 sm:text-[11px]">
-            Let&apos;s Chat
-          </span>
-        </Link>
-      </motion.div>
     </section>
   );
 }
