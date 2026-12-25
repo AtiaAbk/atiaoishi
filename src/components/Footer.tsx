@@ -98,28 +98,15 @@ export function Footer() {
               aria-hidden="true"
               className="h-14 w-auto drop-shadow-[0_0_12px_rgba(214,62,56,0.25)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-16"
             >
-              <defs>
-                <linearGradient id="atiaFooterSigInk" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
-                  <stop offset="58%" stopColor="#d4d8de" stopOpacity="0.92" />
-                  <stop offset="100%" stopColor="#e85c3f" stopOpacity="0.9" />
-                </linearGradient>
-                <linearGradient id="atiaFooterSigLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#d63e38" stopOpacity="0.9" />
-                  <stop offset="65%" stopColor="#e85c3f" stopOpacity="0.75" />
-                  <stop offset="100%" stopColor="#d63e38" stopOpacity="0.1" />
-                </linearGradient>
-              </defs>
-
-              {/* 1. Single continuous flowing calligraphic stroke */}
+              {/* 1. Single continuous flowing calligraphic stroke (solid crisp white-silver ink) */}
               <motion.path
                 d="M18 54 C28 18, 41 10, 46 10 C51 10, 47 46, 54 53 C61 60, 74 28, 84 16 C90 9, 86 44, 93 50 C100 56, 114 31, 121 26 C126 22, 123 47, 130 50 C137 53, 152 30, 164 28 C172 27, 163 48, 173 50 C185 52, 210 24, 232 23 C248 22, 256 35, 266 31"
-                stroke="url(#atiaFooterSigInk)"
+                stroke="#e5e8ec"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
-                whileInView={{ pathLength: 1, opacity: 1 }}
+                whileInView={{ pathLength: 1, opacity: 0.95 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 1.45, ease: [0.3, 0.04, 0.25, 1] }}
               />
@@ -134,14 +121,14 @@ export function Footer() {
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.36, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
               />
-              {/* 3. Theme crimson-ember underline flourish */}
+              {/* 3. Theme crimson underline flourish (solid color) */}
               <motion.path
                 d="M24 64 C84 57, 162 54, 256 59"
-                stroke="url(#atiaFooterSigLine)"
+                stroke="#d63e38"
                 strokeWidth="1.7"
                 strokeLinecap="round"
                 initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.92 }}
+                whileInView={{ pathLength: 1, opacity: 0.9 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.75, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
               />
