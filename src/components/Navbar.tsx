@@ -31,29 +31,37 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
         initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-3.5 pt-4 sm:px-10 sm:pt-6 lg:px-14"
+        className="fixed inset-x-0 top-0 z-50 w-full px-3 py-4 sm:px-5 md:px-10 md:py-5 lg:px-14"
       >
         <nav aria-label="Primary Navigation" className="flex items-center justify-between gap-2">
-          {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "tia" (restored previous wordmark) */}
+          {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "T!A" (T & A white-gray gradient, ! red) */}
           <Link
             href="/"
             aria-label="Atia Sanjida Oishi — Home"
-            className="group inline-flex shrink-0 items-baseline focus:outline-none"
+            className="group inline-flex shrink-0 items-center focus:outline-none"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="A"
               width={714}
               height={686}
-              className="h-[1.2rem] w-auto translate-y-[2.5px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
+              className="h-[1.25rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.05rem]"
             />
-            <span className="ml-[3px] font-sans text-[1.08rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:ml-[6px] sm:text-[1.82rem]">
-              t<span className="text-[#8b919a]">!</span>a
+            <span className="ml-[3px] font-sans text-[1.12rem] font-extrabold uppercase leading-none tracking-[0.02em] sm:ml-[5px] sm:text-[1.72rem]">
+              <span className="bg-gradient-to-b from-white via-[#d4d8de] to-[#7b818a] bg-clip-text text-transparent transition-opacity duration-200 group-hover:opacity-90">
+                T
+              </span>
+              <span className="text-[#d63e38] transition-colors duration-200 group-hover:text-[#e85049]">
+                !
+              </span>
+              <span className="bg-gradient-to-b from-white via-[#d4d8de] to-[#7b818a] bg-clip-text text-transparent transition-opacity duration-200 group-hover:opacity-90">
+                A
+              </span>
             </span>
           </Link>
 
-          {/* Always-Visible Single-Line Menu Links Across All Screen Sizes */}
-          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-5 lg:gap-7">
+          {/* Always-Visible Single-Line Menu Links Matching About Page Position */}
+          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-6 md:gap-7 lg:gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
@@ -61,13 +69,23 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.01em] transition-colors duration-200 active:text-[#e05248] sm:text-[12px] sm:tracking-[0.05em] lg:text-[12.5px] lg:tracking-[0.08em] ${
+                  className={`relative whitespace-nowrap pb-1 text-[8px] font-medium uppercase tracking-[0.01em] transition-colors duration-200 sm:text-[12.5px] sm:tracking-[0.08em] ${
                     isActive
-                      ? "text-[#e05248]"
+                      ? "text-[#e85c3f]"
                       : "text-[#c8ccd2] hover:text-white"
                   }`}
+                  style={{
+                    fontFamily: '"Inter", "Roboto", sans-serif',
+                    lineHeight: "16px",
+                  }}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)] sm:h-[2px]"
+                    />
+                  )}
                 </Link>
               );
             })}
