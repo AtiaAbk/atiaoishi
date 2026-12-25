@@ -17,6 +17,8 @@ export const NAV_ITEMS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+export const TOP_MENU_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/research");
+
 export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }) {
   const prefersReducedMotion = useReducedMotion();
   const pathname = usePathname() || "/";
@@ -27,13 +29,11 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
 
   if (variant === "hero") {
     return (
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        className="fixed inset-x-0 top-0 z-50 w-full px-3 py-4 sm:px-5 md:px-10 md:py-5 lg:px-14"
-      >
-        <nav aria-label="Primary Navigation" className="flex items-center justify-between gap-2">
+      <header className="pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14">
+        <nav
+          aria-label="Primary Navigation"
+          className="flex h-9 w-full items-center justify-between sm:h-[16px]"
+        >
           {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "T!A" (T & A white-gray gradient, ! red) */}
           <Link
             href="/"
@@ -45,10 +45,10 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               alt="A"
               width={714}
               height={686}
-              className="h-[1.65rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.05rem]"
+              className="h-[1.6rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[1.55rem] md:h-[2.05rem]"
             />
             <span
-              className="ml-[4px] text-[1.6rem] font-extrabold uppercase leading-none tracking-[0.03em] sm:ml-[5px] sm:text-[2rem]"
+              className="ml-[4px] text-[1.55rem] font-extrabold uppercase leading-none tracking-[0.03em] sm:text-[1.5rem] md:ml-[5px] md:text-[2rem]"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
               <span className="bg-gradient-to-b from-white via-[#d4d8de] to-[#7b818a] bg-clip-text text-transparent transition-opacity duration-200 group-hover:opacity-90">
@@ -63,22 +63,23 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
             </span>
           </Link>
 
-          {/* Desktop Single-Line Right-Aligned Menu Links (collapses to button below 1024px so HOME never crowds [A] T!A) */}
-          <div className="hidden shrink-0 items-center justify-end lg:flex lg:gap-6 xl:gap-8">
-            {NAV_ITEMS.map((item) => {
+          {/* Desktop & Tablet Single-Line Menu (>= 640px) — 100% identical items, size, ratio & coordinates to About page */}
+          <div className="hidden items-center justify-end gap-6 whitespace-nowrap sm:flex md:gap-7 lg:gap-8">
+            {TOP_MENU_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap pb-1 text-[12px] font-medium uppercase tracking-[0.07em] transition-all duration-200 xl:text-[12.5px] xl:tracking-[0.08em] ${
+                  className={`relative text-[12.5px] uppercase tracking-[0.08em] transition-all duration-200 focus-visible:text-white focus-visible:outline-none ${
                     isActive
                       ? "text-[#e85c3f]"
                       : "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                   }`}
                   style={{
                     fontFamily: '"Inter", "Roboto", sans-serif',
+                    fontWeight: 500,
                     lineHeight: "16px",
                   }}
                 >
@@ -86,7 +87,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)]"
+                      className="pointer-events-none absolute inset-x-0 -bottom-[5px] h-[2px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)]"
                     />
                   )}
                 </Link>
@@ -94,44 +95,42 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
             })}
           </div>
 
-          {/* Mobile & Tablet Menu Toggle Button (< 1024px) */}
+          {/* Mobile Menu Toggle Button (< 640px) — identical size & position to About page */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a1c]/85 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d63e38] hover:text-[#e85c3f] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a1c]/90 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d63e38] hover:text-[#e85c3f] sm:hidden"
           >
             {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
         </nav>
 
-        {/* Mobile & Tablet Dropdown Menu Drawer (< 1024px) */}
+        {/* Mobile Dropdown Menu Drawer (< 640px) — identical geometry & items to About page */}
         {mobileOpen && (
-          <div className="mt-3 rounded-2xl border border-white/10 bg-[#1a1a1c]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md lg:hidden">
-            <div className="grid grid-cols-2 gap-1.5">
-              {NAV_ITEMS.map((item) => {
-                const isActive = currentPath === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
-                      isActive
-                        ? "bg-[#d63e38]/15 text-[#e85c3f]"
-                        : "text-[#787d85] hover:bg-white/5 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
+          <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#1a1a1c]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md sm:hidden">
+            {TOP_MENU_ITEMS.map((item) => {
+              const isActive = currentPath === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
+                    isActive
+                      ? "bg-[#d63e38]/15 text-[#e85c3f]"
+                      : "text-[#787d85] hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         )}
-      </motion.header>
+      </header>
     );
   }
 

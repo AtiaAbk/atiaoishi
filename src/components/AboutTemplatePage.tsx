@@ -21,7 +21,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { NAV_ITEMS } from "@/components/Navbar";
+import { NAV_ITEMS, TOP_MENU_ITEMS } from "@/components/Navbar";
 import { MechanicalStencilLetter, type StencilChar } from "@/components/MechanicalStencilLetter";
 import { PROFILE_DATA } from "@/data/profile";
 
@@ -211,7 +211,7 @@ export function AboutTemplatePage() {
         {/* Mobile dropdown drawer (< 640px) */}
         {mobileMenuOpen && (
           <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#2e3233] bg-[#1c1f20]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md sm:hidden">
-            {NAV_ITEMS.filter((item) => item.href !== "/research").map((item) => {
+            {TOP_MENU_ITEMS.map((item) => {
               const isActive = item.href === "/about";
               return (
                 <Link
@@ -234,7 +234,7 @@ export function AboutTemplatePage() {
 
         {/* Desktop & Tablet single-line menu (>= 640px) */}
         <div className="hidden items-center justify-end gap-6 whitespace-nowrap sm:flex md:gap-7 lg:gap-8">
-          {NAV_ITEMS.filter((item) => item.href !== "/research").map((item) => {
+          {TOP_MENU_ITEMS.map((item) => {
             const isActive = item.href === "/about";
             return (
               <Link
