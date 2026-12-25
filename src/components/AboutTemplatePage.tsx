@@ -354,16 +354,6 @@ export function AboutTemplatePage() {
               height={686}
               className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105 md:h-[calc(48px*var(--s))] md:w-[calc(48px*var(--s))]"
             />
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-[calc(12px*var(--s))] md:-translate-x-1 md:-translate-y-1/2 md:px-[calc(10px*var(--s))] md:py-[calc(4px*var(--s))] md:text-[calc(12px*var(--s))] md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
-            >
-              <span
-                aria-hidden="true"
-                className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
-              />
-              Home
-            </span>
           </Link>
 
           {/* Middle: Website menu items in exact navbar order + Achievements */}
