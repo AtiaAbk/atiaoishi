@@ -120,7 +120,7 @@ export function HeroSection() {
             className="absolute -top-9 left-[32%] z-20 sm:-top-12 sm:left-[33%] lg:-top-16 lg:left-[32.5%]"
           >
             <Link
-              href="/services"
+              href="/contact"
               className="group flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#d63e38] p-1.5 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)] sm:h-[86px] sm:w-[86px] sm:p-2 lg:h-[108px] lg:w-[108px]"
             >
               <span className="font-sans text-[7.5px] font-bold uppercase leading-[1.2] tracking-[0.05em] text-white sm:text-[10.5px] lg:text-[11.5px]">
