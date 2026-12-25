@@ -174,8 +174,8 @@ export function AboutTemplatePage() {
   const { isDesktop, scale } = viewportState;
   const fixedSideWidth = 180;
   const showSideNameLetters = isDesktop;
-  const leftLetterSize = 168;
-  const rightLetterSize = 82;
+  const leftLetterSize = 144;
+  const rightLetterSize = 78;
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
   const scaleVarStyle = {
@@ -345,31 +345,33 @@ export function AboutTemplatePage() {
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-[calc(50%-755px)] top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[72px] select-none"
+            className="pointer-events-none fixed left-[calc(50%-680px)] top-1/2 z-0 flex -translate-y-1/2 flex-col items-center gap-[32px] select-none"
             style={{ width: `${fixedSideWidth}px` }}
           >
             {LEFT_NAME_LETTERS.map((letter, idx) => (
-              <MechanicalStencilLetter
-                key={`left-${idx}`}
-                char={letter}
-                size={leftLetterSize}
-                gradId={`stencilLeft-${idx}`}
-              />
+              <div key={`left-${idx}`} className="shrink-0">
+                <MechanicalStencilLetter
+                  char={letter}
+                  size={leftLetterSize}
+                  gradId={`stencilLeft-${idx}`}
+                />
+              </div>
             ))}
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-[calc(50%-755px)] top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[88px] pb-[72px] select-none"
+            className="pointer-events-none fixed right-[calc(50%-680px)] top-1/2 z-0 flex -translate-y-1/2 flex-col items-center gap-[24px] pt-[12px] select-none"
             style={{ width: `${fixedSideWidth}px` }}
           >
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
-              <MechanicalStencilLetter
-                key={`right-${idx}`}
-                char={letter}
-                size={rightLetterSize}
-                gradId={`stencilRight-${idx}`}
-              />
+              <div key={`right-${idx}`} className="shrink-0">
+                <MechanicalStencilLetter
+                  char={letter}
+                  size={rightLetterSize}
+                  gradId={`stencilRight-${idx}`}
+                />
+              </div>
             ))}
           </div>
         </>
