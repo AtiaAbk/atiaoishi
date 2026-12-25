@@ -40,11 +40,24 @@ export function PersistentTopNav() {
   return (
     <header
       className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
-        isSubpage && isScrolled
-          ? "bg-[#141718]/85 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
-          : "bg-transparent shadow-none"
+        isSubpage
+          ? isScrolled
+            ? "bg-[#141718]/88 backdrop-blur-md"
+            : "bg-[#141718]/45 backdrop-blur-sm"
+          : "bg-transparent"
       }`}
     >
+      {/* Subtle architectural hairline separating header and body on subpages */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent transition-opacity duration-300 ${
+          isSubpage
+            ? isScrolled
+              ? "via-white/[0.16] opacity-100"
+              : "via-white/[0.11] opacity-100"
+            : "via-white/[0.08] opacity-0"
+        }`}
+      />
       <nav
         aria-label="Primary Navigation"
         className="flex h-9 w-full items-center justify-between sm:h-[16px]"
