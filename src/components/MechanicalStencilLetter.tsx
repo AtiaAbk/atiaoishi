@@ -4,38 +4,44 @@ import React from "react";
 
 export type StencilChar = "A" | "T" | "I" | "S" | "N" | "J" | "D";
 
+/**
+ * Custom upright geometric mechanical stencil display glyphs modeled directly
+ * on the reference ATIA lettering: straight vertical stems (0 deg), bold ~21px
+ * stroke weight on a 100x100 grid, parallel diagonal end-cuts, and clean
+ * stencil gaps shared uniformly across A, T, I, S, N, J, and D.
+ */
 const GLYPH_PATHS: Record<StencilChar, string[]> = {
-  // Matches reference A: slanted apex, diagonal chamfered shoulders, open left crossbar stencil cut
+  // Exact A: narrow chamfered apex, straight-tapered legs, right-attached crossbar with slanted left gap
   A: [
-    "M38 6 L64 6 L90 94 L68 94 L51 28 L33 94 L11 94 Z",
-    "M42 54 L67 54 L72 70 L37 70 Z",
+    "M39 5 L61 5 L63 8 L90 95 L68 95 L50 28 L32 95 L10 95 L37 8 Z",
+    "M46 57 L68 57 L74 75 L40 75 Z",
   ],
-  // Matches reference T: wide chamfered top bar (left & right angled cuts), sturdy centered stem
+  // Exact T: straight vertical stem with parallel forward-slant (/) cuts on both ends of the top bar
   T: [
-    "M12 6 L92 6 L85 25 L61 25 L61 94 L40 94 L40 25 L6 25 Z",
+    "M14 5 L92 5 L84 26 L61 26 L61 95 L39 95 L39 26 L6 26 Z",
   ],
-  // Matches reference I: vertical slab with clipped top-left & notched bottom-right step
+  // Exact I: straight vertical slab with large top-left chamfer, subtle top-right step, and bottom-right chamfer
   I: [
-    "M43 6 L66 6 L66 80 L55 94 L34 94 L34 22 Z",
+    "M49 5 L66 5 L66 15 L62 21 L62 84 L51 95 L38 95 L38 22 Z",
   ],
-  // Matching mechanical stencil S: chamfered terminals with crisp horizontal mid stencil cut
+  // Matching S: upright vertical outer walls, uniform 21px weight, parallel diagonal cuts & center stencil break
   S: [
-    "M24 6 L82 6 L75 24 L35 24 L31 38 L78 38 L86 50 L80 82 L68 94 L14 94 L21 76 L62 76 L66 56 L20 56 L12 44 L18 18 Z",
+    "M27 5 L86 5 L78 25 L35 25 L35 40 L76 40 L84 52 L84 80 L70 95 L14 95 L22 75 L63 75 L63 59 L22 59 L14 47 L14 19 Z",
   ],
-  // Matching mechanical stencil N: chamfered vertical bars with floating diagonal bridge
+  // Matching N: straight vertical slabs with chamfered floating diagonal bridge
   N: [
-    "M14 6 L34 6 L34 94 L14 94 Z",
-    "M66 6 L86 6 L86 94 L66 94 Z",
-    "M38 14 L54 14 L63 86 L47 86 Z",
+    "M14 5 L35 5 L35 95 L14 95 Z",
+    "M65 5 L86 5 L86 95 L65 95 Z",
+    "M39 10 L51 10 L61 90 L49 90 Z",
   ],
-  // Matching mechanical stencil J: clipped top bar with chamfered lower hook
+  // Matching J: straight vertical right slab matching I, chamfered lower hook
   J: [
-    "M54 6 L76 6 L76 76 L58 94 L24 94 L14 82 L20 68 L32 76 L54 76 Z",
+    "M54 5 L75 5 L75 80 L60 95 L22 95 L14 85 L22 69 L32 75 L54 75 Z",
   ],
-  // Matching mechanical stencil D: flat left slab with chamfered outer curve
+  // Matching D: straight vertical left slab with chamfered outer wall matching S/J
   D: [
-    "M14 6 L34 6 L34 94 L14 94 Z",
-    "M38 6 L64 6 L86 24 L86 76 L64 94 L38 94 L38 76 L58 76 L66 68 L66 32 L58 24 L38 24 Z",
+    "M14 5 L35 5 L35 95 L14 95 Z",
+    "M40 5 L68 5 L86 23 L86 77 L68 95 L40 95 L40 75 L59 75 L65 69 L65 31 L59 25 L40 25 Z",
   ],
 };
 
@@ -61,15 +67,14 @@ export function MechanicalStencilLetter({
       aria-hidden="true"
       className="block overflow-visible"
       style={{
-        transform: "skewX(-6deg)",
         filter:
-          "drop-shadow(-1px -1px 0px rgba(255,255,255,0.06)) drop-shadow(3px 5px 8px rgba(8,8,8,0.72))",
+          "drop-shadow(-1px -1px 0px rgba(255,255,255,0.065)) drop-shadow(3px 5px 8px rgba(8,8,8,0.74))",
       }}
     >
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#454545" />
-          <stop offset="50%" stopColor="#2a2a2a" />
+          <stop offset="0%" stopColor="#464646" />
+          <stop offset="52%" stopColor="#2a2a2a" />
           <stop offset="100%" stopColor="#1b1b1b" />
         </linearGradient>
       </defs>
@@ -78,8 +83,8 @@ export function MechanicalStencilLetter({
           key={i}
           d={d}
           fill={`url(#${gradId})`}
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="1.2"
+          stroke="rgba(255,255,255,0.065)"
+          strokeWidth="1.1"
           strokeLinejoin="miter"
         />
       ))}
