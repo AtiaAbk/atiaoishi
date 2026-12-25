@@ -25,7 +25,7 @@ export function HeroSection() {
       {/* Luminous Circular Backdrop Orb Framed Dead-Center Behind Head/Upper Profile */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[39%] z-[1] -translate-x-1/2 sm:top-[28%] lg:left-[59%] lg:top-[8%]"
+        className="pointer-events-none absolute left-1/2 top-[39%] z-[1] -translate-x-1/2 sm:top-[30%] md:left-[56%] lg:left-[59%] lg:top-[8%]"
       >
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}

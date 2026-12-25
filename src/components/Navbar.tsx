@@ -63,8 +63,8 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
             </span>
           </Link>
 
-          {/* Desktop / Tablet Single-Line Right-Aligned Menu Links (matching About page position) */}
-          <div className="hidden shrink-0 items-center justify-end md:flex md:gap-7 lg:gap-8">
+          {/* Desktop Single-Line Right-Aligned Menu Links (collapses to button below 1024px so HOME never crowds [A] T!A) */}
+          <div className="hidden shrink-0 items-center justify-end lg:flex lg:gap-6 xl:gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
@@ -72,7 +72,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap pb-1 text-[12.5px] font-medium uppercase tracking-[0.08em] transition-all duration-200 ${
+                  className={`relative whitespace-nowrap pb-1 text-[12px] font-medium uppercase tracking-[0.07em] transition-all duration-200 xl:text-[12.5px] xl:tracking-[0.08em] ${
                     isActive
                       ? "text-[#e85c3f]"
                       : "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
@@ -94,21 +94,21 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
             })}
           </div>
 
-          {/* Mobile Menu Toggle Button (< 768px) */}
+          {/* Mobile & Tablet Menu Toggle Button (< 1024px) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a1c]/85 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d63e38] hover:text-[#e85c3f] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a1c]/85 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d63e38] hover:text-[#e85c3f] lg:hidden"
           >
             {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
         </nav>
 
-        {/* Mobile Dropdown Menu Drawer (< 768px) */}
+        {/* Mobile & Tablet Dropdown Menu Drawer (< 1024px) */}
         {mobileOpen && (
-          <div className="mt-3 rounded-2xl border border-white/10 bg-[#1a1a1c]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md md:hidden">
+          <div className="mt-3 rounded-2xl border border-white/10 bg-[#1a1a1c]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md lg:hidden">
             <div className="grid grid-cols-2 gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive = currentPath === item.href;
