@@ -45,10 +45,10 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               alt="A"
               width={714}
               height={686}
-              className="h-[1.35rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2rem]"
+              className="h-[1.15rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2rem]"
             />
             <span
-              className="ml-[3px] text-[1.25rem] font-extrabold uppercase leading-none tracking-[0.02em] text-white transition-colors duration-200 group-hover:text-[#e05248] sm:ml-[5px] sm:text-[1.7rem]"
+              className="ml-[2px] text-[1.08rem] font-extrabold uppercase leading-none tracking-[0.02em] text-white transition-colors duration-200 group-hover:text-[#e05248] sm:ml-[5px] sm:text-[1.7rem]"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
               tia
@@ -56,7 +56,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
           </Link>
 
           {/* Always-Visible Single-Line Menu Links Across All Screen Sizes */}
-          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-5 lg:gap-7">
+          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-5 lg:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
@@ -64,7 +64,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative whitespace-nowrap pb-1 text-[9px] font-semibold uppercase tracking-[0.04em] transition-all duration-200 active:scale-95 active:text-[#e05248] sm:text-[12px] lg:text-[12.5px] lg:tracking-[0.08em] ${
+                  className={`group relative whitespace-nowrap pb-1 text-[8px] font-semibold uppercase tracking-[0.01em] transition-all duration-200 active:scale-95 active:text-[#e05248] sm:text-[12px] sm:tracking-[0.05em] lg:text-[12.5px] lg:tracking-[0.08em] ${
                     isActive
                       ? "text-[#e05248] drop-shadow-[0_0_10px_rgba(224,82,72,0.45)]"
                       : "text-[#c8ccd2] hover:-translate-y-0.5 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
