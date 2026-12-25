@@ -83,10 +83,25 @@ export async function GET() {
       };
     }
 
-    // Optional GraphQL contribution enrichment if server token is configured
+    // Fetch live public contribution count (no token required) as baseline enrichment
     let totalContributions = VERIFIED_GITHUB_SNAPSHOT.profile.totalContributions;
     let totalCommits = VERIFIED_GITHUB_SNAPSHOT.profile.totalCommits;
     let totalPullRequests = VERIFIED_GITHUB_SNAPSHOT.profile.totalPullRequests;
+
+    try {
+      const cRes = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
+        { next: { revalidate: 900 } }
+      );
+      if (cRes.ok) {
+        const cJson = (await cRes.json()) as { total?: { lastYear?: number } };
+        if (typeof cJson?.total?.lastYear === "number") {
+          totalContributions = Math.max(cJson.total.lastYear, totalContributions);
+        }
+      }
+    } catch {
+      // Keep verified baseline contribution count
+    }
 
     if (process.env.GITHUB_TOKEN) {
       try {

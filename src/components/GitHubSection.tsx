@@ -10,6 +10,7 @@ import {
   GitCommitHorizontal,
   GitPullRequest,
   Github,
+  RefreshCw,
   Users,
 } from "lucide-react";
 import type { GitHubLivePayload } from "@/types/portfolio";
@@ -17,9 +18,11 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 interface GitHubSectionProps {
   github: GitHubLivePayload;
+  loading?: boolean;
+  onRefresh?: () => void;
 }
 
-export function GitHubSection({ github }: GitHubSectionProps) {
+export function GitHubSection({ github, loading = false, onRefresh }: GitHubSectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const recentRepos = useMemo(() => {
@@ -47,19 +50,33 @@ export function GitHubSection({ github }: GitHubSectionProps) {
             subtitle="Live activity and metrics automatically updated from GitHub contributions."
           />
 
-          <div className="inline-flex items-center gap-2 self-start rounded-full border border-portfolio-border bg-portfolio-secondary px-3.5 py-1.5 text-xs text-portfolio-muted sm:self-auto">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                github.source === "github-live-api"
-                  ? "bg-emerald-400"
-                  : "bg-portfolio-sky"
-              }`}
-            />
-            <span>
-              {github.source === "github-live-api"
-                ? "Live GitHub API Connected"
-                : "Verified GitHub Snapshot"}
-            </span>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-2 rounded-full border border-portfolio-border bg-portfolio-secondary px-3.5 py-1.5 text-xs text-portfolio-muted">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  github.source === "github-live-api"
+                    ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
+                    : "bg-portfolio-primary"
+                }`}
+              />
+              <span>
+                {github.source === "github-live-api"
+                  ? "Live GitHub API Connected"
+                  : "Verified GitHub Snapshot"}
+              </span>
+            </div>
+            {onRefresh && (
+              <button
+                type="button"
+                onClick={onRefresh}
+                disabled={loading}
+                aria-label="Refresh live GitHub stats"
+                className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-border bg-portfolio-secondary px-3 py-1.5 text-xs text-portfolio-muted transition-all duration-200 hover:border-portfolio-primary/60 hover:text-white disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
+                <span>{loading ? "Syncing..." : "Refresh"}</span>
+              </button>
+            )}
           </div>
         </div>
 

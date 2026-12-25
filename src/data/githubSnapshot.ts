@@ -7,7 +7,7 @@ import type { GitHubLivePayload } from "@/types/portfolio";
  */
 export const VERIFIED_GITHUB_SNAPSHOT: GitHubLivePayload = {
   source: "verified-snapshot-fallback",
-  fetchedAt: "2026-12-23T23:10:00Z",
+  fetchedAt: "2026-12-25T23:02:00Z",
   profile: {
     login: "AtiaAbk",
     html_url: "https://github.com/AtiaAbk",
@@ -16,8 +16,8 @@ export const VERIFIED_GITHUB_SNAPSHOT: GitHubLivePayload = {
     public_repos: 74,
     followers: 42,
     following: 28,
-    totalContributions: 1449,
-    totalCommits: 1144,
+    totalContributions: 1647,
+    totalCommits: 1342,
     totalPullRequests: 73,
   },
   languageTotals: [
