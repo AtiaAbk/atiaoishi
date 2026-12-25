@@ -28,14 +28,15 @@ const LEFT_NAME_LETTERS = ["A", "T", "I", "A"] as const;
 const RIGHT_NAME_LETTERS = ["S", "A", "N", "J", "I", "D", "A"] as const;
 
 const EMBOSSED_LETTER_STYLE: React.CSSProperties = {
-  fontFamily: 'var(--font-manrope), "Manrope", "Roboto", sans-serif',
-  fontWeight: 800,
-  backgroundImage: "linear-gradient(155deg, #3c3c3c 0%, #282828 52%, #1b1b1b 100%)",
+  fontFamily: 'var(--font-jetbrains-mono), "JetBrains Mono", var(--font-manrope), monospace',
+  fontWeight: 600,
+  backgroundImage: "linear-gradient(155deg, #424242 0%, #2a2a2a 48%, #181818 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
   WebkitTextFillColor: "transparent",
-  filter: "drop-shadow(-1px -1px 0px rgba(255,255,255,0.06)) drop-shadow(2px 4px 6px rgba(10,10,10,0.68))",
+  WebkitTextStroke: "1px rgba(255, 255, 255, 0.075)",
+  filter: "drop-shadow(-1px -1px 0px rgba(255,255,255,0.055)) drop-shadow(3px 5px 7px rgba(8,8,8,0.72))",
 };
 
 type LucideIconComponent = React.ComponentType<{
@@ -305,44 +306,81 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Desktop-only embossed vertical background name letters fused with background layer */}
+      {/* Desktop-only embossed mechanical background name letters fused with background layer */}
       {showSideNameLetters && (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[9vh] select-none"
+            className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[8.5vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
+            {/* Subtle vertical machined drafting rail & registration ticks */}
+            <div className="pointer-events-none absolute inset-y-[5vh] left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-white/[0.045] to-transparent" />
+            <span className="pointer-events-none absolute top-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
+              +
+            </span>
+            <span className="pointer-events-none absolute bottom-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
+              +
+            </span>
             {LEFT_NAME_LETTERS.map((letter, idx) => (
-              <span
+              <div
                 key={`left-${idx}`}
-                className="leading-none"
-                style={{
-                  ...EMBOSSED_LETTER_STYLE,
-                  fontSize: `${leftLetterSize}px`,
-                }}
+                className="relative flex items-center justify-center"
               >
-                {letter}
-              </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-3 h-[1px] w-2 bg-white/[0.06]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-3 h-[1px] w-2 bg-white/[0.06]"
+                />
+                <span
+                  className="relative leading-none"
+                  style={{
+                    ...EMBOSSED_LETTER_STYLE,
+                    fontSize: `${leftLetterSize}px`,
+                  }}
+                >
+                  {letter}
+                </span>
+              </div>
             ))}
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[11vh] pb-[9vh] select-none"
+            className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[10.5vh] pb-[8.5vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
+            {/* Subtle vertical machined drafting rail & registration ticks */}
+            <div className="pointer-events-none absolute inset-y-[6.5vh] left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-white/[0.045] to-transparent" />
+            <span className="pointer-events-none absolute bottom-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
+              +
+            </span>
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
-              <span
+              <div
                 key={`right-${idx}`}
-                className="leading-none"
-                style={{
-                  ...EMBOSSED_LETTER_STYLE,
-                  fontSize: `${rightLetterSize}px`,
-                }}
+                className="relative flex items-center justify-center"
               >
-                {letter}
-              </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-2.5 h-[1px] w-1.5 bg-white/[0.06]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2.5 h-[1px] w-1.5 bg-white/[0.06]"
+                />
+                <span
+                  className="relative leading-none"
+                  style={{
+                    ...EMBOSSED_LETTER_STYLE,
+                    fontSize: `${rightLetterSize}px`,
+                  }}
+                >
+                  {letter}
+                </span>
+              </div>
             ))}
           </div>
         </>
@@ -451,7 +489,7 @@ export function AboutTemplatePage() {
         {/* B. Photo Card: Base 451px wide x 885px tall on desktop, native 1598x2000 original portrait */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[calc(885px*var(--s))] md:min-h-0 md:w-[calc(451px*var(--s))] md:shrink-0"
+          className="group/photo order-1 relative z-[2] flex min-h-[540px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[600px] md:order-2 md:h-[calc(885px*var(--s))] md:min-h-0 md:w-[calc(451px*var(--s))] md:shrink-0"
           style={
             isDesktop
               ? {
@@ -470,7 +508,7 @@ export function AboutTemplatePage() {
             }}
           />
 
-          {/* Layer 1: Full-resolution 1598x2000 original portrait (raised 9% inside card for balanced headroom; black fade untouched) */}
+          {/* Layer 1: Full-resolution 1598x2000 original portrait (object-top on mobile prevents head crop; raised 9% on tall desktop card) */}
           <Image
             src={PROFILE_DATA.portraitCutoutPng}
             alt="Atia Sanjida"
@@ -479,7 +517,7 @@ export function AboutTemplatePage() {
             quality={95}
             sizes="(min-width: 768px) 451px, 100vw"
             priority
-            className="absolute inset-x-0 -top-[9%] z-[1] h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
+            className="absolute inset-x-0 top-0 z-[1] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100 md:-top-[9%] md:object-center"
           />
 
           {/* Layer 2: Ultra-smooth multi-stop bottom fade, side edge fades (solid #0b0d0e outer borders) & studio vignette */}
@@ -585,13 +623,13 @@ export function AboutTemplatePage() {
             About me
           </h1>
 
-          {/* 2. Red italic line separated by slashes */}
-          <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
+          {/* 2. Red line separated by slashes (normal upright font) */}
+          <p className="mt-3 text-[14.5px] not-italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
             {aboutPage.subtitleLine}
           </p>
 
-          {/* 3. Exact Biography Paragraph */}
-          <p className="mt-6 text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(26.4px*var(--s))]">
+          {/* 3. Exact Biography Paragraph (justified alignment) */}
+          <p className="mt-6 text-justify text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(26.4px*var(--s))]">
             {aboutPage.paragraph}
           </p>
 
