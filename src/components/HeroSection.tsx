@@ -69,12 +69,12 @@ export function HeroSection() {
             >
               <span className="block whitespace-nowrap">
                 <span className="text-white">Building</span>{" "}
-                <span className="text-[#5a5c60]">Systems</span>
+                <span className="text-white/[0.24]">Systems</span>
               </span>
-              <span className="block whitespace-nowrap text-[#5a5c60]">
+              <span className="block whitespace-nowrap text-white/[0.24]">
                 That Think
               </span>
-              <span className="block whitespace-nowrap text-[#5a5c60]">
+              <span className="block whitespace-nowrap text-white/[0.24]">
                 And Defend.
               </span>
             </motion.h1>
