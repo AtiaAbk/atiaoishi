@@ -171,9 +171,9 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
-  const { isDesktop, scale, sideMargin } = viewportState;
+  const { isDesktop, scale } = viewportState;
   const fixedSideWidth = 220;
-  const showSideNameLetters = isDesktop && sideMargin >= 190;
+  const showSideNameLetters = isDesktop;
   const leftLetterSize = 168;
   const rightLetterSize = 82;
 
@@ -345,7 +345,7 @@ export function AboutTemplatePage() {
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[8.5vh] select-none"
+            className="pointer-events-none fixed left-[calc(50%-810px)] top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[72px] select-none"
             style={{ width: `${fixedSideWidth}px` }}
           >
             {LEFT_NAME_LETTERS.map((letter, idx) => (
@@ -360,7 +360,7 @@ export function AboutTemplatePage() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[10.5vh] pb-[8.5vh] select-none"
+            className="pointer-events-none fixed right-[calc(50%-810px)] top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[88px] pb-[72px] select-none"
             style={{ width: `${fixedSideWidth}px` }}
           >
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
