@@ -176,24 +176,42 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
   assert.ok(
     profileSrc.includes("I'm Atia Sanjida, Co-Founder of Foxbat Intelligence, a cybersecurity startup") &&
       profileSrc.includes("vulnerability assessment") &&
-      profileSrc.includes("malware removal"),
-    "About page paragraph must lead with Co-Founder of Foxbat Intelligence startup role and services"
+      profileSrc.includes("malware removal") &&
+      profileSrc.includes("system engineering (Linux, networking, and DevOps) and cybersecurity") &&
+      profileSrc.includes("exploring AI/ML with Python") &&
+      profileSrc.includes("All of my work and projects are available on GitHub."),
+    "About page paragraph must match Foxbat startup lead, system engineering + cybersecurity focus, exploring AI/ML, and GitHub projects"
+  );
+  assert.ok(
+    !profileSrc.includes("cybersecurity research"),
+    "About page paragraph must not say 'cybersecurity research'"
   );
   assert.ok(profileSrc.includes("@atia_abk"), "Missing @atia_abk handle");
   assert.ok(profileSrc.includes("Student / Rajshahi / Bangladesh"), "Missing Student / Rajshahi / Bangladesh subtitle line");
 
-  // Fixed 1120x885 desktop layout dimensions and uniform proportional scaling
+  // Fixed 1120x885 desktop layout dimensions via real CSS layout scaling (no transform: scale or will-change blur)
   for (const dimToken of [
     "BASE_CARD_WIDTH = 1120",
     "BASE_CARD_HEIGHT = 885",
-    "md:w-[96px]",
-    "md:h-[822px]",
-    "md:w-[451px]",
-    "md:h-[885px]",
-    "md:w-[573px]",
+    "calc(96px*var(--s))",
+    "calc(822px*var(--s))",
+    "calc(451px*var(--s))",
+    "calc(885px*var(--s))",
+    "calc(573px*var(--s))",
     "(vw - 64) / BASE_CARD_WIDTH",
     "(vh - 48) / BASE_CARD_HEIGHT",
+    "quality={95}",
+    'sizes="(min-width: 768px) 451px, 100vw"',
+    "priority",
   ]) {
-    assert.ok(aboutComponentSrc.includes(dimToken), `About page missing 1120x885 layout token: ${dimToken}`);
+    assert.ok(aboutComponentSrc.includes(dimToken), `About page missing 1120x885 / HiDPI sharpness token: ${dimToken}`);
   }
+  assert.ok(!aboutComponentSrc.includes("will-change"), "About page photo must not use will-change");
+  assert.ok(!aboutComponentSrc.includes("transform: `scale("), "About page card must use real layout scaling instead of CSS transform: scale");
+
+  // Verify full-resolution >= 1598x2000 PNG dimensions on public/images/profile/atia-cutout.png
+  const cutoutBuf = fs.readFileSync(path.join(ROOT, "public/images/profile/atia-cutout.png"));
+  const pngW = cutoutBuf.readUInt32BE(16);
+  const pngH = cutoutBuf.readUInt32BE(20);
+  assert.ok(pngW >= 1598 && pngH >= 2000, `Expected full-res >=1598x2000 cutout PNG, got ${pngW}x${pngH}`);
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   BrainCircuit,
@@ -152,21 +153,11 @@ export function AboutTemplatePage() {
   }, []);
 
   const { isDesktop, scale } = viewportState;
-  const scaledStageStyle: React.CSSProperties | undefined = isDesktop
-    ? {
-        width: `${BASE_CARD_WIDTH * scale}px`,
-        height: `${BASE_CARD_HEIGHT * scale}px`,
-      }
-    : undefined;
 
-  const cardTransformStyle: React.CSSProperties | undefined = isDesktop
-    ? {
-        width: `${BASE_CARD_WIDTH}px`,
-        height: `${BASE_CARD_HEIGHT}px`,
-        transform: `scale(${scale})`,
-        transformOrigin: "top left",
-      }
-    : undefined;
+  // Real calculated layout scaling via --s avoids parent GPU texture blur
+  const scaleVarStyle = {
+    "--s": isDesktop ? scale : 1,
+  } as React.CSSProperties;
 
   return (
     <div
@@ -258,258 +249,270 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Scaled Centering Stage (uses exact scaled size on >=768px so there is no extra space or scrollbar) */}
-      <div className="relative z-10 w-full md:w-auto" style={scaledStageStyle}>
-        {/* Fixed Base 1120 x 885 Card on Desktop (96 + 451 + 573 = 1120); Unscaled Mobile Stack below 768px */}
-        <div
-          className="flex w-full flex-col md:h-[885px] md:w-[1120px] md:flex-row md:items-center"
-          style={cardTransformStyle}
+      {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
+      <div
+        className="relative z-10 flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center"
+        style={scaleVarStyle}
+      >
+        {/* A. Sidebar: Base 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
+        <aside
+          aria-label="About page sidebar navigation"
+          className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-auto md:h-[calc(822px*var(--s))] md:w-[calc(96px*var(--s))] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-[calc(36px*var(--s))] md:backdrop-blur-none"
         >
-          {/* A. Sidebar: 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
-          <aside
-            aria-label="About page sidebar navigation"
-            className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-auto md:h-[822px] md:w-[96px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-9 md:backdrop-blur-none"
+          {/* Top: Website's existing logo */}
+          <Link
+            href="/"
+            aria-label="Home — Atia Sanjida Oishi"
+            className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:p-[calc(4px*var(--s))]"
           >
-            {/* Top: Website's existing logo */}
-            <Link
-              href="/"
-              aria-label="Home — Atia Sanjida Oishi"
-              className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
-            >
-              <img
-                src="/images/atia-logo-mark.png"
-                alt="Atia Sanjida Oishi Logo"
-                width={940}
-                height={991}
-                className="h-7 w-7 object-contain md:h-12 md:w-12"
-              />
-              <span
-                role="tooltip"
-                className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
-              >
-                <span
-                  aria-hidden="true"
-                  className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
-                />
-                Home
-              </span>
-            </Link>
-
-            {/* Middle: Website menu items in exact navbar order + Achievements */}
-            <nav
-              aria-label="Section links"
-              className="flex items-center gap-1 sm:gap-2.5 md:flex-col md:gap-5"
-            >
-              {SIDEBAR_MENU_ITEMS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-label={item.label}
-                    aria-current={item.active ? "page" : undefined}
-                    className={`group relative flex h-8 w-8 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-10 md:w-10 ${
-                      item.active
-                        ? "text-[#d62223]"
-                        : "text-[#6e7375] hover:text-[#61B9E8] active:text-[#d62223]"
-                    }`}
-                  >
-                    <Icon
-                      className="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
-                      strokeWidth={1.5}
-                    />
-                    <span
-                      role="tooltip"
-                      className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
-                      />
-                      {item.active ? (
-                        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
-                      ) : null}
-                      {item.label}
-                    </span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Bottom: Red Cloud Download CV Icon */}
-            <a
-              href={PROFILE_DATA.cvUrl}
-              download="Atia_Sanjida_CV.pdf"
-              aria-label="Download CV"
-              className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-11 md:w-11"
-            >
-              <CloudDownload
-                className="h-[22px] w-[22px] md:h-[28px] md:w-[28px]"
-                strokeWidth={1.45}
-              />
-              <span
-                role="tooltip"
-                className="pointer-events-none absolute -top-10 right-0 z-50 flex items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
-              >
-                <span
-                  aria-hidden="true"
-                  className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
-                />
-                Download CV
-              </span>
-            </a>
-          </aside>
-
-          {/* B. Photo Card: 451px wide x 885px tall on desktop, studio black fade, smooth zoom-in on hover only */}
-          <section
-            aria-label="Atia Sanjida Portrait and Social Links"
-            className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[885px] md:min-h-0 md:w-[451px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)]"
-          >
-            {/* Layer 0: Deep Low-Key Studio Backdrop behind cutout portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 74% 48% at 50% 36%, #2a2e31 0%, #15181a 55%, #090b0c 100%)",
-              }}
-            />
-
-            {/* Layer 1: Full-bleed Portrait filling entire card to the bottom (smooth zoom-in on hover, no glow/color shift) */}
             <img
-              src={PROFILE_DATA.portraitCutoutPng}
-              alt="Atia Sanjida"
-              width={960}
-              height={1202}
-              className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out will-change-transform group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
+              src="/images/atia-logo-mark.png"
+              alt="Atia Sanjida Oishi Logo"
+              width={940}
+              height={991}
+              className="h-7 w-7 object-contain md:h-[calc(48px*var(--s))] md:w-[calc(48px*var(--s))]"
             />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-[calc(12px*var(--s))] md:-translate-x-1 md:-translate-y-1/2 md:px-[calc(10px*var(--s))] md:py-[calc(4px*var(--s))] md:text-[calc(12px*var(--s))] md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
+            >
+              <span
+                aria-hidden="true"
+                className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+              />
+              Home
+            </span>
+          </Link>
 
-            {/* Layer 2: Full-Edge Studio Vignette + Side Edge Fades + Solid Bottom Fade into #171a1b */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[2]"
-              style={{
-                background: [
-                  "linear-gradient(to right, rgba(17,19,20,0.85) 0%, rgba(17,19,20,0.28) 9%, rgba(17,19,20,0) 22%, rgba(17,19,20,0) 76%, rgba(17,19,20,0.38) 89%, #141617 100%)",
-                  "radial-gradient(ellipse 78% 68% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.48) 74%, #0b0d0e 100%)",
-                  "linear-gradient(to bottom, rgba(23,26,27,0) 44%, rgba(23,26,27,0.38) 55%, rgba(23,26,27,0.78) 65%, rgba(23,26,27,0.96) 75%, #171a1b 82%, #171a1b 100%)",
-                ].join(", "),
-              }}
+          {/* Middle: Website menu items in exact navbar order + Achievements */}
+          <nav
+            aria-label="Section links"
+            className="flex items-center gap-1 sm:gap-2.5 md:flex-col md:gap-[calc(20px*var(--s))]"
+          >
+            {SIDEBAR_MENU_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  aria-current={item.active ? "page" : undefined}
+                  className={`group relative flex h-8 w-8 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-[calc(40px*var(--s))] md:w-[calc(40px*var(--s))] ${
+                    item.active
+                      ? "text-[#d62223]"
+                      : "text-[#6e7375] hover:text-[#61B9E8] active:text-[#d62223]"
+                  }`}
+                >
+                  <Icon
+                    className="h-[18px] w-[18px] md:h-[calc(22px*var(--s))] md:w-[calc(22px*var(--s))]"
+                    strokeWidth={1.5}
+                  />
+                  <span
+                    role="tooltip"
+                    className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-[calc(12px*var(--s))] md:-translate-x-1 md:-translate-y-1/2 md:px-[calc(10px*var(--s))] md:py-[calc(4px*var(--s))] md:text-[calc(12px*var(--s))] md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                    />
+                    {item.active ? (
+                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
+                    ) : null}
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Bottom: Red Cloud Download CV Icon */}
+          <a
+            href={PROFILE_DATA.cvUrl}
+            download="Atia_Sanjida_CV.pdf"
+            aria-label="Download CV"
+            className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-[calc(44px*var(--s))] md:w-[calc(44px*var(--s))]"
+          >
+            <CloudDownload
+              className="h-[22px] w-[22px] md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
+              strokeWidth={1.45}
             />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute -top-10 right-0 z-50 flex items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-[calc(12px*var(--s))] md:-translate-x-1 md:-translate-y-1/2 md:px-[calc(10px*var(--s))] md:py-[calc(4px*var(--s))] md:text-[calc(12px*var(--s))] md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
+            >
+              <span
+                aria-hidden="true"
+                className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+              />
+              Download CV
+            </span>
+          </a>
+        </aside>
 
-            {/* Layer 3: Name, Red Handle & Social Icons above dark gradient */}
-            <div className="relative z-[3] px-6 pt-10 pb-10 text-center md:pb-12">
-              <h2 className="text-[32px] font-bold leading-tight tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-[40px]">
-                {PROFILE_DATA.name}
-              </h2>
-              <p className="mt-2 text-[14px] font-medium tracking-[0.02em] text-[#e12728] drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] md:text-[16px]">
-                {aboutPage.handle}
-              </p>
+        {/* B. Photo Card: Base 451px wide x 885px tall on desktop, native 1598x2000 original portrait */}
+        <section
+          aria-label="Atia Sanjida Portrait and Social Links"
+          className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[calc(885px*var(--s))] md:min-h-0 md:w-[calc(451px*var(--s))] md:shrink-0"
+          style={
+            isDesktop
+              ? {
+                  boxShadow: `0 0 ${40 * scale}px rgba(0,0,0,0.55), 0 ${18 * scale}px ${45 * scale}px rgba(0,0,0,0.45)`,
+                }
+              : undefined
+          }
+        >
+          {/* Layer 0: Deep Low-Key Studio Backdrop behind cutout portrait */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 74% 48% at 50% 36%, #2a2e31 0%, #15181a 55%, #090b0c 100%)",
+            }}
+          />
 
-              {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (red hover) */}
-              <div className="mt-5 flex items-center justify-center gap-6">
-                <a
-                  href={PROFILE_DATA.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-                >
-                  <LinkedInIcon className="h-[16px] w-[16px] md:h-[18px] md:w-[18px]" />
-                </a>
-                <a
-                  href={PROFILE_DATA.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-                >
-                  <GitHubBrandIcon className="h-[17px] w-[17px] md:h-[19px] md:w-[19px]" />
-                </a>
-                <a
-                  href={PROFILE_DATA.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  title="Facebook"
-                  className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-                >
-                  <FacebookBrandIcon className="h-[17px] w-[17px] md:h-[19px] md:w-[19px]" />
-                </a>
-                <a
-                  href={PROFILE_DATA.socials.reddit}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Reddit"
-                  title="Reddit"
-                  className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-                >
-                  <RedditBrandIcon className="h-[17px] w-[17px] md:h-[19px] md:w-[19px]" />
-                </a>
-              </div>
-            </div>
-          </section>
+          {/* Layer 1: Full-resolution 1598x2000 original portrait */}
+          <Image
+            src={PROFILE_DATA.portraitCutoutPng}
+            alt="Atia Sanjida"
+            width={1598}
+            height={2000}
+            quality={95}
+            sizes="(min-width: 768px) 451px, 100vw"
+            priority
+            className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
+          />
 
-          {/* C. Right Content Panel: 573px wide x 822px tall on desktop */}
-          <main className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:h-[822px] md:w-[573px] md:flex-none md:px-14 md:py-12">
-            {/* 1. Heading (capital A) */}
-            <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[52px]">
-              About me
-            </h1>
+          {/* Layer 2: Full-Edge Studio Vignette + Side Edge Fades + Solid Bottom Fade into #171a1b */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-[2px] z-[2]"
+            style={{
+              background: [
+                "linear-gradient(to right, rgba(17,19,20,0.85) 0%, rgba(17,19,20,0.28) 9%, rgba(17,19,20,0) 22%, rgba(17,19,20,0) 76%, rgba(17,19,20,0.38) 89%, #141617 100%)",
+                "radial-gradient(ellipse 78% 68% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.48) 74%, #0b0d0e 100%)",
+                "linear-gradient(to bottom, rgba(23,26,27,0) 44%, rgba(23,26,27,0.38) 55%, rgba(23,26,27,0.78) 65%, rgba(23,26,27,0.96) 75%, #171a1b 82%, #171a1b 100%)",
+              ].join(", "),
+            }}
+          />
+          {/* Solid bottom seal preventing any 1px subpixel image bleed across zoom/DPR levels */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-[2px] -bottom-[2px] z-[2] h-[16px] bg-[#171a1b]"
+          />
 
-            {/* 2. Red italic line separated by slashes */}
-            <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] md:text-[16px]">
-              {aboutPage.subtitleLine}
+          {/* Layer 3: Name, Red Handle & Social Icons above dark gradient */}
+          <div className="relative z-[3] px-6 pt-10 pb-10 text-center md:px-[calc(24px*var(--s))] md:pt-[calc(40px*var(--s))] md:pb-[calc(48px*var(--s))]">
+            <h2 className="text-[32px] font-bold leading-tight tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-[calc(40px*var(--s))]">
+              {PROFILE_DATA.name}
+            </h2>
+            <p className="mt-2 text-[14px] font-medium tracking-[0.02em] text-[#e12728] drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] md:mt-[calc(8px*var(--s))] md:text-[calc(16px*var(--s))]">
+              {aboutPage.handle}
             </p>
 
-            {/* 3. Exact Biography Paragraph */}
-            <p className="mt-6 text-[13.5px] leading-[1.74] text-[#8e9294] md:text-[15px] md:leading-[1.76]">
-              {aboutPage.paragraph}
-            </p>
-
-            {/* 4. Directly below: red envelope icon + mailto link */}
-            <div className="mt-5">
+            {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (red hover) */}
+            <div className="mt-5 flex items-center justify-center gap-6 md:mt-[calc(20px*var(--s))] md:gap-[calc(24px*var(--s))]">
               <a
-                href={`mailto:${PROFILE_DATA.email}`}
-                className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:text-[15px]"
+                href={PROFILE_DATA.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
               >
-                <Mail
-                  className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223] md:h-[18px] md:w-[18px]"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-                <span>{PROFILE_DATA.email}</span>
+                <LinkedInIcon className="h-[16px] w-[16px] md:h-[calc(18px*var(--s))] md:w-[calc(18px*var(--s))]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+              >
+                <GitHubBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+              >
+                <FacebookBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.reddit}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Reddit"
+                title="Reddit"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+              >
+                <RedditBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
               </a>
             </div>
+          </div>
+        </section>
 
-            {/* 5. Thin Divider (#2e3233) */}
-            <hr className="my-7 h-[1px] w-full border-0 bg-[#2e3233]" />
+        {/* C. Right Content Panel: Base 573px wide x 822px tall on desktop */}
+        <main className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:h-[calc(822px*var(--s))] md:w-[calc(573px*var(--s))] md:flex-none md:px-[calc(56px*var(--s))] md:py-[calc(48px*var(--s))]">
+          {/* 1. Heading (capital A) */}
+          <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[calc(52px*var(--s))]">
+            About me
+          </h1>
 
-            {/* 6. 2x2 Grid of 4 cards in template "my services" style (1 col below 768px) */}
-            <div className="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2">
-              {FOCUS_CARDS.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div key={card.id}>
-                    <Icon
-                      className="h-6 w-6 text-[#d62223] md:h-7 md:w-7"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white md:text-[19px]">
-                      {card.title}
-                    </h2>
-                    <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] md:text-[14px]">
-                      {card.text}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </main>
-        </div>
+          {/* 2. Red italic line separated by slashes */}
+          <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))]">
+            {aboutPage.subtitleLine}
+          </p>
+
+          {/* 3. Exact Biography Paragraph */}
+          <p className="mt-6 text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[1.76]">
+            {aboutPage.paragraph}
+          </p>
+
+          {/* 4. Directly below: red envelope icon + mailto link */}
+          <div className="mt-5 md:mt-[calc(20px*var(--s))]">
+            <a
+              href={`mailto:${PROFILE_DATA.email}`}
+              className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:gap-[calc(10px*var(--s))] md:text-[calc(15px*var(--s))]"
+            >
+              <Mail
+                className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223] md:h-[calc(18px*var(--s))] md:w-[calc(18px*var(--s))]"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <span>{PROFILE_DATA.email}</span>
+            </a>
+          </div>
+
+          {/* 5. Thin Divider (#2e3233) */}
+          <hr className="my-7 h-[1px] w-full border-0 bg-[#2e3233] md:my-[calc(28px*var(--s))]" />
+
+          {/* 6. 2x2 Grid of 4 cards in template "my services" style (1 col below 768px) */}
+          <div className="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2 md:gap-x-[calc(32px*var(--s))] md:gap-y-[calc(28px*var(--s))]">
+            {FOCUS_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div key={card.id}>
+                  <Icon
+                    className="h-6 w-6 text-[#d62223] md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white md:mt-[calc(12px*var(--s))] md:text-[calc(19px*var(--s))]">
+                    {card.title}
+                  </h2>
+                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] md:mt-[calc(6px*var(--s))] md:text-[calc(14px*var(--s))]">
+                    {card.text}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </main>
       </div>
     </div>
   );

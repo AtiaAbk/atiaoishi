@@ -123,6 +123,6 @@ export const PROFILE_DATA = {
     subtitleLine: "Student / Rajshahi / Bangladesh",
     location: "Rajshahi, Bangladesh",
     paragraph:
-      "I'm Atia Sanjida, Co-Founder of Foxbat Intelligence, a cybersecurity startup providing free security consultation, vulnerability assessment, and malware removal services. Based in Rajshahi, Bangladesh, I am pursuing my B.Sc. in Information and Communication Engineering (ICE) at Bangladesh Army University of Engineering & Technology (BAUET), currently in my 3rd year, 2nd semester. I focus on system engineering, cybersecurity research, and AI/ML with Python, while exploring Linux, networking, and DevOps and documenting my work on GitHub.",
+      "I'm Atia Sanjida, Co-Founder of Foxbat Intelligence, a cybersecurity startup providing free security consultation, vulnerability assessment, and malware removal services. Based in Rajshahi, Bangladesh, I am pursuing my B.Sc. in Information and Communication Engineering (ICE) at Bangladesh Army University of Engineering & Technology (BAUET), currently in my 3rd year, 2nd semester. I focus on system engineering (Linux, networking, and DevOps) and cybersecurity, while exploring AI/ML with Python. All of my work and projects are available on GitHub.",
   },
 } as const;
