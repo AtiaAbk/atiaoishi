@@ -11,9 +11,9 @@ function normalizePath(path: string): string {
 }
 
 /**
- * Shared persistent top navigation bar for `/` (Home) and `/about`.
- * Lives in RootLayout outside `template.tsx` so route changes between Home and
- * About only transition theme/active colors without remounting or shifting the bar.
+ * Global persistent top navigation bar mounted in RootLayout outside `template.tsx`.
+ * Stays 100% still in place across all route changes while smoothly transitioning
+ * theme colors and active indicator states per page.
  */
 export function PersistentTopNav() {
   const pathname = usePathname() || "/";
@@ -24,26 +24,31 @@ export function PersistentTopNav() {
     setMobileOpen(false);
   }, [currentPath]);
 
-  if (currentPath !== "/" && currentPath !== "/about") {
-    return null;
-  }
-
   const isHome = currentPath === "/";
+  const isAbout = currentPath === "/about";
+  const showLogo = !isAbout;
+  const isSubpage = !isHome && !isAbout;
 
   return (
-    <header className="pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14">
+    <header
+      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-colors duration-500 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
+        isSubpage
+          ? "bg-[#0d0f12]/75 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
       <nav
         aria-label="Primary Navigation"
         className="flex h-9 w-full items-center justify-between sm:h-[16px]"
       >
-        {/* Brand Wordmark stays in DOM to keep right-aligned menu items pixel-locked across / and /about */}
+        {/* Brand Wordmark stays in DOM to keep right-aligned menu items pixel-locked across every page */}
         <Link
           href="/"
           aria-label="Atia Sanjida Oishi — Home"
-          aria-hidden={!isHome}
-          tabIndex={isHome ? undefined : -1}
+          aria-hidden={!showLogo}
+          tabIndex={showLogo ? undefined : -1}
           className={`group inline-flex shrink-0 items-center transition-opacity duration-500 focus:outline-none ${
-            isHome ? "opacity-100" : "pointer-events-none opacity-0"
+            showLogo ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
           <img
@@ -73,13 +78,16 @@ export function PersistentTopNav() {
         <div className="hidden items-center justify-end gap-6 whitespace-nowrap sm:flex md:gap-7 lg:gap-8">
           {TOP_MENU_ITEMS.map((item) => {
             const isActive = currentPath === item.href;
-            const colorClass = isHome
+            const showAccentUnderline = isActive && !isAbout;
+            const colorClass = isAbout
               ? isActive
-                ? "text-[#e85c3f]"
-                : "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
-              : isActive
                 ? "text-[#b5b9bb] hover:text-white"
-                : "text-[#565a5c] hover:text-white";
+                : "text-[#565a5c] hover:text-white"
+              : isActive
+                ? "text-[#e85c3f]"
+                : isHome
+                  ? "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                  : "text-[#9aa0a8] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]";
 
             return (
               <Link
@@ -94,14 +102,12 @@ export function PersistentTopNav() {
                 }}
               >
                 {item.label}
-                {item.href === "/" && (
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 -bottom-[5px] h-[2px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)] transition-opacity duration-500 ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 -bottom-[5px] h-[2px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)] transition-opacity duration-500 ${
+                    showAccentUnderline ? "opacity-100" : "opacity-0"
+                  }`}
+                />
               </Link>
             );
           })}
@@ -114,9 +120,9 @@ export function PersistentTopNav() {
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
           className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white backdrop-blur-md transition-colors duration-500 sm:hidden ${
-            isHome
-              ? "bg-[#1a1a1c]/90 hover:border-[#d63e38] hover:text-[#e85c3f]"
-              : "bg-[#1c1f20]/90 hover:border-[#d62223] hover:text-[#d62223]"
+            isAbout
+              ? "bg-[#1c1f20]/90 hover:border-[#d62223] hover:text-[#d62223]"
+              : "bg-[#1a1a1c]/90 hover:border-[#d63e38] hover:text-[#e85c3f]"
           }`}
         >
           {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
@@ -127,20 +133,20 @@ export function PersistentTopNav() {
       {mobileOpen && (
         <div
           className={`mt-2.5 grid grid-cols-2 gap-1.5 rounded-2xl border p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md transition-colors duration-500 sm:hidden ${
-            isHome
-              ? "border-white/10 bg-[#1a1a1c]/95"
-              : "border-[#2e3233] bg-[#1c1f20]/95"
+            isAbout
+              ? "border-[#2e3233] bg-[#1c1f20]/95"
+              : "border-white/10 bg-[#1a1a1c]/95"
           }`}
         >
           {TOP_MENU_ITEMS.map((item) => {
             const isActive = currentPath === item.href;
-            const mobileItemClass = isHome
+            const mobileItemClass = isAbout
               ? isActive
-                ? "bg-[#d63e38]/15 text-[#e85c3f]"
-                : "text-[#787d85] hover:bg-white/5 hover:text-white"
-              : isActive
                 ? "bg-[#d62223]/15 text-[#e12728]"
-                : "text-[#8e9294] hover:bg-white/5 hover:text-white";
+                : "text-[#8e9294] hover:bg-white/5 hover:text-white"
+              : isActive
+                ? "bg-[#d63e38]/15 text-[#e85c3f]"
+                : "text-[#9aa0a8] hover:bg-white/5 hover:text-white";
 
             return (
               <Link
