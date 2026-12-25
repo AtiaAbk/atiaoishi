@@ -87,16 +87,17 @@ export default function CvViewerPage() {
       </div>
 
       <div className="relative flex-1 bg-[#1e2022]">
-        {!ready && (
+        {!ready ? (
           <div className="absolute inset-0 flex items-center justify-center bg-[#141718] font-mono text-xs text-[#9da3a8]">
             Preparing dated CV ({dateLabel})...
           </div>
+        ) : (
+          <iframe
+            src={pdfUrl}
+            title="Atia Sanjida — Curriculum Vitae"
+            className="h-full w-full border-0"
+          />
         )}
-        <iframe
-          src={pdfUrl}
-          title="Atia Sanjida — Curriculum Vitae"
-          className="h-full w-full border-0"
-        />
       </div>
     </div>
   );
