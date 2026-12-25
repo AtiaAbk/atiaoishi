@@ -135,9 +135,9 @@ export function Footer() {
                   />
                   {/* 3. 'i' — stem curving down-right toward 'a' */}
                   <motion.path
-                    d="M625 110 C665 185, 720 258, 795 235"
+                    d="M615 100 C660 185, 725 268, 815 245"
                     stroke="white"
-                    strokeWidth={56}
+                    strokeWidth={84}
                     strokeLinecap="round"
                     initial={prefersReducedMotion ? false : { pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
@@ -146,9 +146,9 @@ export function Footer() {
                   />
                   {/* 4. 'a' — bowl loop + right flick tail */}
                   <motion.path
-                    d="M780 198 C742 135, 748 52, 800 50 C852 48, 888 125, 868 188 C848 242, 792 228, 780 198 M868 168 C896 155, 922 138, 938 124"
+                    d="M810 215 C765 145, 775 48, 845 45 C915 42, 955 128, 925 205 C900 262, 832 248, 810 215 M925 182 C965 162, 1000 135, 1028 112"
                     stroke="white"
-                    strokeWidth={60}
+                    strokeWidth={110}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     initial={prefersReducedMotion ? false : { pathLength: 0 }}
@@ -160,7 +160,7 @@ export function Footer() {
                   <motion.circle
                     cx={570}
                     cy={66}
-                    r={32}
+                    r={42}
                     fill="white"
                     initial={prefersReducedMotion ? false : { scale: 0 }}
                     whileInView={{ scale: 1 }}
@@ -169,9 +169,9 @@ export function Footer() {
                   />
                   {/* 6. Final slanted underline swoosh (bottom-left up to top-right) */}
                   <motion.path
-                    d="M254 832 C420 660, 690 390, 1038 106"
+                    d="M240 838 C420 660, 700 380, 1046 102"
                     stroke="white"
-                    strokeWidth={54}
+                    strokeWidth={80}
                     strokeLinecap="round"
                     initial={prefersReducedMotion ? false : { pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
