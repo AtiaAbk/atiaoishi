@@ -48,7 +48,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               className="h-[1.2rem] w-auto translate-y-[2.5px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
             />
             <span className="ml-[3px] font-sans text-[1.08rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:ml-[6px] sm:text-[1.82rem]">
-              t<span className="text-white">!</span>a
+              t<span className="text-[#8b919a]">!</span>a
             </span>
           </Link>
 
