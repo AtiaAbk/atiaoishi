@@ -1,41 +1,29 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
+export const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Projects", href: "/projects" },
+  { label: "Research", href: "/research" },
+  { label: "Experience", href: "/experience" },
+  { label: "Contact", href: "/contact" },
+] as const;
 
 export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
-  const [activeSection, setActiveSection] = useState<string>("home");
+  const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((i) => i.href.replace("#", ""));
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 150;
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sectionIds[i]);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const normalizePath = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  const currentPath = normalizePath(pathname);
 
   return (
     <motion.header
@@ -49,8 +37,8 @@ export function Navbar() {
         className="flex items-center justify-between rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-4 py-2 shadow-card backdrop-blur-md transition-colors duration-200 hover:border-portfolio-lavender/35 sm:px-6"
       >
         {/* Transparent Header Logo & Nameplate */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="flex items-center transition-transform duration-200 hover:scale-[1.02] focus:outline-none"
           aria-label="Atia Sanjida Oishi — Home"
         >
@@ -61,17 +49,17 @@ export function Navbar() {
             height={403}
             className="h-8 w-auto object-contain sm:h-9"
           />
-        </a>
+        </Link>
 
-        {/* Desktop Links matching reference */}
+        {/* Desktop Links */}
         <div className="hidden items-center gap-1 lg:flex xl:gap-4">
           {NAV_ITEMS.map((item) => {
-            const id = item.href.replace("#", "");
-            const isActive = activeSection === id;
+            const isActive = currentPath === item.href;
             return (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`relative px-2.5 py-2 font-mono text-[13px] font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-portfolio-lavender"
@@ -87,7 +75,7 @@ export function Navbar() {
                     className="absolute inset-x-1.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-portfolio-primary to-portfolio-sky"
                   />
                 )}
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -121,13 +109,13 @@ export function Navbar() {
         <div className="mt-2 rounded-2xl border border-portfolio-border bg-portfolio-secondary/95 p-4 shadow-2xl backdrop-blur-md lg:hidden">
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map((item) => {
-              const id = item.href.replace("#", "");
-              const isActive = activeSection === id;
+              const isActive = currentPath === item.href;
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
                   className={`rounded-xl px-3.5 py-2.5 font-mono text-sm font-medium transition ${
                     isActive
                       ? "bg-portfolio-primary/15 text-portfolio-lavender"
@@ -136,7 +124,7 @@ export function Navbar() {
                 >
                   {isActive && <span className="mr-1">&gt;</span>}
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </div>

@@ -1,37 +1,37 @@
 "use client";
 
-import React from "react";
-import { useGitHubStats } from "@/lib/github/useGitHubStats";
+import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
-import { SkillsSection } from "@/components/SkillsSection";
-import { ProjectsSection } from "@/components/ProjectsSection";
-import { ResearchSection } from "@/components/ResearchSection";
-import { CertificatesSection } from "@/components/CertificatesSection";
-import { ExperienceSection } from "@/components/ExperienceSection";
-import { GitHubSection } from "@/components/GitHubSection";
-import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
+
+const HASH_ROUTES: Record<string, string> = {
+  "#about": "/about",
+  "#skills": "/skills",
+  "#projects": "/projects",
+  "#research": "/research",
+  "#certificates": "/experience",
+  "#experience": "/experience",
+  "#contact": "/contact",
+};
 
 export default function PortfolioHomePage() {
-  const { data: github } = useGitHubStats();
+  const router = useRouter();
+
+  useEffect(() => {
+    const hash = window.location.hash.toLowerCase();
+    const target = HASH_ROUTES[hash];
+    if (target) {
+      router.replace(target);
+    }
+  }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#05030F] text-portfolio-text">
+    <div className="min-h-[100svh] bg-portfolio-bg text-portfolio-text">
       <Navbar />
       <main>
         <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection liveRepos={github.repos} />
-        <ResearchSection />
-        <CertificatesSection />
-        <ExperienceSection />
-        <GitHubSection github={github} />
-        <ContactSection />
       </main>
-      <Footer />
     </div>
   );
 }

@@ -1,16 +1,16 @@
 import React from "react";
+import Link from "next/link";
 import { AtSign, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 const FOOTER_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Projects", href: "/projects" },
+  { label: "Research", href: "/research" },
+  { label: "Experience", href: "/experience" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Footer() {
@@ -31,13 +31,13 @@ export function Footer() {
 
           <nav aria-label="Footer Navigation" className="flex flex-wrap gap-x-5 gap-y-2">
             {FOOTER_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-xs font-medium text-portfolio-muted transition hover:text-portfolio-text sm:text-sm"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

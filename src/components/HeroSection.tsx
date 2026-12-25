@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Mouse,
   ShieldCheck,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
@@ -21,7 +21,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-4 sm:pt-28 sm:pb-5"
+      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10"
     >
       {/* Full-viewport Calm, Eye-Soothing Slate-Navy Grid & Subtle Traces */}
       <div
@@ -126,14 +126,14 @@ export function HeroSection() {
               transition={{ duration: 0.38, delay: 0.22, ease: "easeOut" }}
               className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
             >
-              <a
-                href="#projects"
+              <Link
+                href="/projects"
                 className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-portfolio-primary px-4 py-2 font-mono text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(116,104,232,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#665BE0] hover:shadow-[0_10px_24px_-6px_rgba(116,104,232,0.65)]"
               >
                 <span className="text-indigo-100">&gt;_</span>
                 <span>Explore My Work</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
+              </Link>
 
               <a
                 href={PROFILE_DATA.cvUrl}
@@ -186,8 +186,8 @@ export function HeroSection() {
               transition={{ duration: 0.4, delay: 0.28, ease: "easeOut" }}
               className="mt-7 flex flex-wrap items-center justify-center gap-2.5 border-t border-portfolio-border/50 pt-5 lg:justify-start"
             >
-              <a
-                href="#research"
+              <Link
+                href="/research"
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-portfolio-border/80 bg-portfolio-secondary/75 py-1.5 pr-3.5 pl-2 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/60 hover:bg-portfolio-card hover:shadow-[0_8px_20px_-8px_rgba(116,104,232,0.45)]"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:scale-105 group-hover:bg-portfolio-primary/25">
@@ -196,10 +196,10 @@ export function HeroSection() {
                 <span className="font-mono text-xs font-semibold tracking-wide text-portfolio-text">
                   AI / ML
                 </span>
-              </a>
+              </Link>
 
-              <a
-                href="#certificates"
+              <Link
+                href="/experience"
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-portfolio-border/80 bg-portfolio-secondary/75 py-1.5 pr-3.5 pl-2 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/60 hover:bg-portfolio-card hover:shadow-[0_8px_20px_-8px_rgba(116,104,232,0.45)]"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:scale-105 group-hover:bg-portfolio-primary/25">
@@ -208,10 +208,10 @@ export function HeroSection() {
                 <span className="font-mono text-xs font-semibold tracking-wide text-portfolio-text">
                   Cyber Security
                 </span>
-              </a>
+              </Link>
 
-              <a
-                href="#about"
+              <Link
+                href="/about"
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-portfolio-border/80 bg-portfolio-secondary/75 py-1.5 pr-3.5 pl-2 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-lavender/60 hover:bg-portfolio-card hover:shadow-[0_8px_20px_-8px_rgba(116,104,232,0.45)]"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-portfolio-primary/15 text-portfolio-lavender transition duration-200 group-hover:scale-105 group-hover:bg-portfolio-primary/25">
@@ -220,7 +220,7 @@ export function HeroSection() {
                 <span className="font-mono text-xs font-semibold tracking-wide text-portfolio-text">
                   System Engineering
                 </span>
-              </a>
+              </Link>
             </motion.div>
           </div>
 
@@ -269,33 +269,6 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
-
-      {/* Bottom Scroll to Explore — smooth entrance + gentle float */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.36, ease: "easeOut" }}
-        className="relative z-10 mx-auto mt-4 flex w-full max-w-[1180px] items-center justify-center gap-5 px-4 pb-1 sm:px-6 lg:px-8"
-      >
-        <div className="hidden h-[1px] w-full max-w-[260px] rounded-full bg-gradient-to-r from-transparent via-portfolio-border to-portfolio-lavender/45 sm:block" />
-        <button
-          type="button"
-          onClick={() => {
-            const aboutEl = document.getElementById("about");
-            if (aboutEl) {
-              aboutEl.scrollIntoView({
-                behavior: prefersReducedMotion ? "auto" : "smooth",
-              });
-            }
-          }}
-          aria-label="Scroll to About section"
-          className="group inline-flex shrink-0 cursor-pointer flex-col items-center gap-1 rounded-xl px-2 py-1 text-xs font-medium text-portfolio-muted transition hover:text-portfolio-text focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
-        >
-          <Mouse className="animate-chevron-float h-5 w-5 text-portfolio-lavender transition-colors duration-200 group-hover:text-portfolio-sky" />
-          <span>Scroll to explore</span>
-        </button>
-        <div className="hidden h-[1px] w-full max-w-[260px] rounded-full bg-gradient-to-l from-transparent via-portfolio-border to-portfolio-lavender/45 sm:block" />
-      </motion.div>
     </section>
   );
 }
