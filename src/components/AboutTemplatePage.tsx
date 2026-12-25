@@ -198,17 +198,17 @@ export function AboutTemplatePage() {
         aria-label="Primary Navigation"
         className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-4 whitespace-nowrap px-5 py-4 sm:gap-6 md:gap-7 md:px-10 md:py-5 lg:gap-8 lg:px-14"
       >
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.filter((item) => item.href !== "/research").map((item) => {
           const isActive = item.href === "/about";
           return (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`uppercase transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
+              className={`uppercase transition-colors duration-200 focus-visible:text-white focus-visible:outline-none ${
                 isActive
-                  ? "text-white"
-                  : "text-[#9a9e9f] hover:text-white"
+                  ? "text-[#737779] hover:text-white"
+                  : "text-[#5c6062] hover:text-white"
               }`}
               style={{
                 fontFamily: '"Inter", "Roboto", sans-serif',
