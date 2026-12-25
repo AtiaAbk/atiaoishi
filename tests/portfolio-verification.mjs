@@ -174,10 +174,10 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
 
   // Exact biography, handle, and subtitle line
   assert.ok(
-    profileSrc.includes("Foxbat Intelligence") &&
+    profileSrc.includes("I'm Atia Sanjida, Co-Founder of Foxbat Intelligence, a cybersecurity startup") &&
       profileSrc.includes("vulnerability assessment") &&
       profileSrc.includes("malware removal"),
-    "About page paragraph must mention Foxbat Intelligence co-founder role and services"
+    "About page paragraph must lead with Co-Founder of Foxbat Intelligence startup role and services"
   );
   assert.ok(profileSrc.includes("@atia_abk"), "Missing @atia_abk handle");
   assert.ok(profileSrc.includes("Student / Rajshahi / Bangladesh"), "Missing Student / Rajshahi / Bangladesh subtitle line");
