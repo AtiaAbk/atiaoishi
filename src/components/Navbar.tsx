@@ -61,21 +61,13 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative whitespace-nowrap pb-1 text-[8px] font-semibold uppercase tracking-[0.01em] transition-all duration-200 active:scale-95 active:text-[#e05248] sm:text-[12px] sm:tracking-[0.05em] lg:text-[12.5px] lg:tracking-[0.08em] ${
+                  className={`whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.01em] transition-colors duration-200 active:text-[#e05248] sm:text-[12px] sm:tracking-[0.05em] lg:text-[12.5px] lg:tracking-[0.08em] ${
                     isActive
-                      ? "text-[#e05248] drop-shadow-[0_0_10px_rgba(224,82,72,0.45)]"
-                      : "text-[#c8ccd2] hover:-translate-y-0.5 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                      ? "text-[#e05248]"
+                      : "text-[#c8ccd2] hover:text-white"
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full transition-all duration-200 sm:h-[2px] ${
-                      isActive
-                        ? "scale-x-100 bg-gradient-to-r from-[#b82832] via-[#e05248] to-[#b82832] opacity-100 shadow-[0_0_8px_rgba(224,82,72,0.75)]"
-                        : "scale-x-0 bg-white/80 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
-                    }`}
-                  />
+                  {item.label}
                 </Link>
               );
             })}
