@@ -21,6 +21,7 @@ export const PROFILE_DATA = {
   degree: "B.Sc. in Information & Communication Engineering",
   academicStatus: "3rd Year, 2nd Semester",
   cgpa: "3.72",
+  phone: "+880 1708-341409",
   email: "atia.abk@gmail.com",
   cvEmail: "atiasanjida1209@gmail.com",
   cvUrl: "/cv/Atia_Sanjida_CV.pdf",

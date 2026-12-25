@@ -8,6 +8,7 @@ import {
   Briefcase,
   CloudDownload,
   Cpu,
+  FileText,
   FlaskConical,
   FolderKanban,
   GraduationCap,
@@ -18,12 +19,17 @@ import {
   Trophy,
   User,
 } from "lucide-react";
-import { NAV_ITEMS } from "@/components/Navbar";
+import { NAV_ITEMS, Navbar } from "@/components/Navbar";
+import { AboutMiniResume } from "@/components/AboutMiniResume";
 import { PROFILE_DATA } from "@/data/profile";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
+const BASE_RESUME_WIDTH = 396;
+const BASE_RESUME_GAP = 28;
+const NAVBAR_HEIGHT = 56;
 const DESKTOP_BREAKPOINT = 768;
+const WIDE_ASPECT_THRESHOLD = 3 / 4;
 
 type LucideIconComponent = React.ComponentType<{
   className?: string;
@@ -114,9 +120,12 @@ function RedditBrandIcon({ className }: { className?: string }) {
   );
 }
 
-function computeDesktopScale(vw: number, vh: number): number {
-  const widthScale = (vw - 64) / BASE_CARD_WIDTH;
-  const heightScale = (vh - 48) / BASE_CARD_HEIGHT;
+function computeDesktopScale(vw: number, vh: number, includeResume: boolean): number {
+  const baseWidth = includeResume
+    ? BASE_CARD_WIDTH + BASE_RESUME_GAP + BASE_RESUME_WIDTH
+    : BASE_CARD_WIDTH;
+  const widthScale = (vw - 56) / baseWidth;
+  const heightScale = (vh - NAVBAR_HEIGHT - 36) / BASE_CARD_HEIGHT;
   return Math.max(0.2, Math.min(1, widthScale, heightScale));
 }
 
@@ -124,35 +133,42 @@ export function AboutTemplatePage() {
   const { aboutPage } = PROFILE_DATA;
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
+    isWideAspect: boolean;
     scale: number;
   }>({
     isDesktop: false,
+    isWideAspect: false,
     scale: 1,
   });
+  const [resumeMinimized, setResumeMinimized] = useState(false);
+  const [resumeDrawerOpen, setResumeDrawerOpen] = useState(false);
 
   useEffect(() => {
     const updateScale = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      if (vw >= DESKTOP_BREAKPOINT) {
-        setViewportState({
-          isDesktop: true,
-          scale: computeDesktopScale(vw, vh),
-        });
-      } else {
-        setViewportState({
-          isDesktop: false,
-          scale: 1,
-        });
+      const isDesktop = vw >= DESKTOP_BREAKPOINT;
+      const isWideAspect = vw / Math.max(1, vh) > WIDE_ASPECT_THRESHOLD;
+      const showSide = isDesktop && isWideAspect && !resumeMinimized;
+
+      if (isWideAspect) {
+        setResumeDrawerOpen(false);
       }
+
+      setViewportState({
+        isDesktop,
+        isWideAspect,
+        scale: isDesktop ? computeDesktopScale(vw, vh, showSide) : 1,
+      });
     };
 
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
-  }, []);
+  }, [resumeMinimized]);
 
-  const { isDesktop, scale } = viewportState;
+  const { isDesktop, isWideAspect, scale } = viewportState;
+  const showSideResume = isDesktop && isWideAspect && !resumeMinimized;
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
   const scaleVarStyle = {
@@ -161,12 +177,14 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] text-white md:h-screen md:overflow-hidden"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-[56px] text-white md:h-screen md:overflow-hidden md:pt-[56px]"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
+      {/* Theme-matched top website menubar */}
+      <Navbar variant="about" />
       {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
       <svg
         aria-hidden="true"
@@ -249,11 +267,16 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
+      {/* Stage Wrapper: Centers About Card (+ Side Mini-Resume when screen ratio > 3:4) */}
       <div
-        className="relative z-10 flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
-        style={scaleVarStyle}
+        className="relative z-10 flex w-full flex-col md:w-auto md:flex-row md:items-center md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
+        style={{
+          ...scaleVarStyle,
+          gap: showSideResume ? `calc(${BASE_RESUME_GAP}px * var(--s))` : undefined,
+        }}
       >
+        {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
+        <div className="relative flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center">
         {/* A. Sidebar: Base 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
         <aside
           aria-label="About page sidebar navigation"
@@ -536,7 +559,55 @@ export function AboutTemplatePage() {
             })}
           </div>
         </main>
+        </div>
+
+        {/* D. Compact Professional Mini-Resume Panel (auto-shown side-by-side when viewport ratio > 3:4) */}
+        {showSideResume && (
+          <AboutMiniResume
+            mode="side"
+            scale={scale}
+            onClose={() => setResumeMinimized(true)}
+          />
+        )}
       </div>
+
+      {/* Minimized Resume Toggle Button (shown when viewport ratio <= 3:4 or manually minimized) */}
+      {!showSideResume && (
+        <button
+          type="button"
+          onClick={() => {
+            if (isDesktop && isWideAspect) {
+              setResumeMinimized(false);
+            } else {
+              setResumeDrawerOpen(true);
+            }
+          }}
+          aria-label="Open quick resume"
+          aria-expanded={resumeDrawerOpen}
+          className="group fixed right-4 bottom-[72px] z-30 inline-flex items-center gap-2 rounded-full border border-[#d62223]/70 bg-[#171a1b]/95 px-4 py-2 text-[12.5px] font-medium text-white shadow-[0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors duration-150 hover:bg-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:right-6 md:bottom-6"
+        >
+          <FileText className="h-4 w-4 text-[#d62223] transition-colors group-hover:text-white" aria-hidden="true" />
+          <span>Resume</span>
+        </button>
+      )}
+
+      {/* Slide-over Resume Drawer (for aspect ratio <= 3:4 or mobile) */}
+      {resumeDrawerOpen && !showSideResume && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick Resume Snapshot"
+          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-[2px]"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setResumeDrawerOpen(false);
+          }}
+        >
+          <AboutMiniResume
+            mode="drawer"
+            onClose={() => setResumeDrawerOpen(false)}
+          />
+        </div>
+      )}
     </div>
   );
 }
