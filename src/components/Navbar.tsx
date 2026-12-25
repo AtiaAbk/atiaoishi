@@ -47,7 +47,10 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               height={686}
               className="h-[1.65rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.05rem]"
             />
-            <span className="ml-[4px] font-sans text-[1.4rem] font-extrabold uppercase leading-none tracking-[0.02em] sm:ml-[5px] sm:text-[1.72rem]">
+            <span
+              className="ml-[4px] text-[1.6rem] font-extrabold uppercase leading-none tracking-[0.03em] sm:ml-[5px] sm:text-[2rem]"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
               <span className="bg-gradient-to-b from-white via-[#d4d8de] to-[#7b818a] bg-clip-text text-transparent transition-opacity duration-200 group-hover:opacity-90">
                 T
               </span>
