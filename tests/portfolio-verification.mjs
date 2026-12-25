@@ -140,3 +140,33 @@ test("Security & Privacy: no tokens, secrets, or private phone numbers exposed i
 
   for (const d of dirsToScan) walk(path.join(ROOT, d));
 });
+
+test("Multi-page menu routing and Renuvo About page specifications are verified", () => {
+  const homeSrc = readText("src/app/page.tsx");
+  const aboutComponentSrc = readText("src/components/AboutTemplatePage.tsx");
+  const profileSrc = readText("src/data/profile.ts");
+
+  // Home page must only render HeroSection (no stacked sections below)
+  assert.ok(homeSrc.includes("<HeroSection />"), "Home page must render HeroSection");
+  for (const stacked of ["<SkillsSection", "<ProjectsSection", "<ResearchSection", "<ContactSection"]) {
+    assert.ok(!homeSrc.includes(stacked), `Home page must not stack ${stacked} below Hero`);
+  }
+
+  // Required palette, typography, and absence of template placeholder strings
+  for (const token of ["#1c1f20", "#171a1b", "#d62223", "#282828", "#252829", "Roboto", "about me", "my university", "contact"]) {
+    assert.ok(aboutComponentSrc.includes(token), `About page missing required token: ${token}`);
+  }
+  for (const forbidden of ["RENUVO", "Creative Resume Template", "Ren Nolan", "Freelance"]) {
+    assert.ok(!aboutComponentSrc.includes(forbidden), `About page must not contain "${forbidden}"`);
+  }
+
+  // Exact biography and BAUET 16th batch details
+  assert.ok(
+    profileSrc.includes(
+      "I'm Atia Sanjida, a student of Information and Communication Engineering at Bangladesh Army University of Engineering & Technology (BAUET). My interests are Linux, Ubuntu Server, networking, DevOps and cybersecurity. I enjoy building projects and documenting what I learn on GitHub."
+    ),
+    "About page paragraph must match exact specification"
+  );
+  assert.ok(profileSrc.includes("Qadirabad, Natore"), "Missing Qadirabad, Natore campus detail");
+  assert.ok(profileSrc.includes("16th batch"), "Missing 16th batch detail");
+});

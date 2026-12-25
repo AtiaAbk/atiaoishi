@@ -65,7 +65,7 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [copiedQrLink, setCopiedQrLink] = useState(false);
-  const aboutShareUrl = `${PROFILE_DATA.socials.existingPortfolio}/#about`;
+  const aboutShareUrl = `${PROFILE_DATA.socials.existingPortfolio}/about`;
 
   function validate(): FormErrors {
     const next: FormErrors = {};
