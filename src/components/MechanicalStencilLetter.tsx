@@ -83,9 +83,6 @@ export function MechanicalStencilLetter({
           key={i}
           d={d}
           fill={`url(#${gradId})`}
-          stroke="rgba(255,255,255,0.065)"
-          strokeWidth="1.1"
-          strokeLinejoin="miter"
         />
       ))}
     </svg>

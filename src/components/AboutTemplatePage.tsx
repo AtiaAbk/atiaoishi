@@ -293,7 +293,7 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Desktop-only embossed mechanical background name letters fused with background layer */}
+      {/* Desktop-only pure embossed mechanical stencil letters fused with background layer */}
       {showSideNameLetters && (
         <>
           <div
@@ -301,33 +301,13 @@ export function AboutTemplatePage() {
             className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[8.5vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
-            {/* Subtle vertical machined drafting rail & registration ticks */}
-            <div className="pointer-events-none absolute inset-y-[5vh] left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-white/[0.045] to-transparent" />
-            <span className="pointer-events-none absolute top-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
-              +
-            </span>
-            <span className="pointer-events-none absolute bottom-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
-              +
-            </span>
             {LEFT_NAME_LETTERS.map((letter, idx) => (
-              <div
+              <MechanicalStencilLetter
                 key={`left-${idx}`}
-                className="relative flex items-center justify-center"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-3 h-[1px] w-2 bg-white/[0.06]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-3 h-[1px] w-2 bg-white/[0.06]"
-                />
-                <MechanicalStencilLetter
-                  char={letter}
-                  size={leftLetterSize}
-                  gradId={`stencilLeft-${idx}`}
-                />
-              </div>
+                char={letter}
+                size={leftLetterSize}
+                gradId={`stencilLeft-${idx}`}
+              />
             ))}
           </div>
 
@@ -336,30 +316,13 @@ export function AboutTemplatePage() {
             className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[10.5vh] pb-[8.5vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
-            {/* Subtle vertical machined drafting rail & registration ticks */}
-            <div className="pointer-events-none absolute inset-y-[6.5vh] left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-white/[0.045] to-transparent" />
-            <span className="pointer-events-none absolute bottom-[4vh] left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.25em] text-white/[0.08]">
-              +
-            </span>
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
-              <div
+              <MechanicalStencilLetter
                 key={`right-${idx}`}
-                className="relative flex items-center justify-center"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-2.5 h-[1px] w-1.5 bg-white/[0.06]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2.5 h-[1px] w-1.5 bg-white/[0.06]"
-                />
-                <MechanicalStencilLetter
-                  char={letter}
-                  size={rightLetterSize}
-                  gradId={`stencilRight-${idx}`}
-                />
-              </div>
+                char={letter}
+                size={rightLetterSize}
+                gradId={`stencilRight-${idx}`}
+              />
             ))}
           </div>
         </>
