@@ -350,8 +350,8 @@ export function AboutTemplatePage() {
             <img
               src="/images/atia-logo-mark.png"
               alt="Atia Sanjida Oishi Logo"
-              width={940}
-              height={991}
+              width={714}
+              height={684}
               className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105 md:h-[calc(48px*var(--s))] md:w-[calc(48px*var(--s))]"
             />
             <span
