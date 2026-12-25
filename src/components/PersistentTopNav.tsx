@@ -86,13 +86,11 @@ export function PersistentTopNav() {
         <div className="hidden items-center justify-end gap-6 whitespace-nowrap sm:flex md:gap-7 lg:gap-8">
           {TOP_MENU_ITEMS.map((item) => {
             const isActive = currentPath === item.href;
-            const showAccentUnderline = isActive && !isAbout;
-            const colorClass = isAbout
-              ? isActive
-                ? "text-[#b5b9bb] hover:text-white"
-                : "text-[#565a5c] hover:text-white"
-              : isActive
-                ? "text-[#e85c3f]"
+            const showAccentUnderline = isActive;
+            const colorClass = isActive
+              ? "text-[#e85c3f]"
+              : isAbout
+                ? "text-[#565a5c] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                 : isHome
                   ? "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                   : "text-[#9aa0a8] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]";
@@ -148,12 +146,10 @@ export function PersistentTopNav() {
         >
           {TOP_MENU_ITEMS.map((item) => {
             const isActive = currentPath === item.href;
-            const mobileItemClass = isAbout
-              ? isActive
-                ? "bg-[#d62223]/15 text-[#e12728]"
-                : "text-[#8e9294] hover:bg-white/5 hover:text-white"
-              : isActive
-                ? "bg-[#d63e38]/15 text-[#e85c3f]"
+            const mobileItemClass = isActive
+              ? "bg-[#d63e38]/15 text-[#e85c3f]"
+              : isAbout
+                ? "text-[#8e9294] hover:bg-white/5 hover:text-white"
                 : "text-[#9aa0a8] hover:bg-white/5 hover:text-white";
 
             return (
