@@ -34,13 +34,22 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
         className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-6 pt-5 sm:px-10 sm:pt-7 lg:px-16"
       >
         <nav aria-label="Primary Navigation" className="flex items-center justify-between">
-          {/* Bold Maroon Wordmark */}
+          {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "tia" */}
           <Link
             href="/"
             aria-label="Atia Sanjida Oishi — Home"
-            className="font-sans text-[1.65rem] font-extrabold tracking-tight text-[#b3263d] transition-colors duration-200 hover:text-[#d0344e] focus:outline-none sm:text-[1.85rem]"
+            className="group inline-flex items-baseline focus:outline-none"
           >
-            Atia
+            <img
+              src="/images/atia-logo-mark.png"
+              alt="A"
+              width={714}
+              height={686}
+              className="h-[1.95rem] w-auto translate-y-[4px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
+            />
+            <span className="-ml-[3px] font-sans text-[1.6rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:text-[1.82rem]">
+              tia
+            </span>
           </Link>
 
           {/* Clean Transparent Right-Aligned Menu */}
