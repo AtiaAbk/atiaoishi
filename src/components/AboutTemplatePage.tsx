@@ -263,14 +263,14 @@ export function AboutTemplatePage() {
           <Link
             href="/"
             aria-label="Home — Atia Sanjida Oishi"
-            className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:p-[calc(4px*var(--s))]"
+            className="group relative flex shrink-0 items-center justify-center rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:p-[calc(4px*var(--s))]"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="Atia Sanjida Oishi Logo"
               width={940}
               height={991}
-              className="h-7 w-7 object-contain md:h-[calc(48px*var(--s))] md:w-[calc(48px*var(--s))]"
+              className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105 md:h-[calc(48px*var(--s))] md:w-[calc(48px*var(--s))]"
             />
             <span
               role="tooltip"
@@ -330,10 +330,10 @@ export function AboutTemplatePage() {
             href={PROFILE_DATA.cvUrl}
             download="Atia_Sanjida_CV.pdf"
             aria-label="Download CV"
-            className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-[calc(44px*var(--s))] md:w-[calc(44px*var(--s))]"
+            className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-[calc(44px*var(--s))] md:w-[calc(44px*var(--s))]"
           >
             <CloudDownload
-              className="h-[22px] w-[22px] md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
+              className="h-[22px] w-[22px] transition-transform duration-150 group-hover:scale-110 md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
               strokeWidth={1.45}
             />
             <span
