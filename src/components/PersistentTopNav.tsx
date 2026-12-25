@@ -66,12 +66,12 @@ export function PersistentTopNav() {
             : "via-white/[0.08] opacity-0"
         }`}
       />
-      {/* Smooth spring-driven crimson reading-progress bar on scrollable subpages */}
+      {/* Ultra-thin neutral lightray scroll progress matched to the [A] T!A logo */}
       {isSubpage && (
         <motion.span
           aria-hidden="true"
           style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-[#d63e38]/70 via-[#e85c3f] to-[#ff7a59] shadow-[0_0_10px_rgba(232,92,63,0.65)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] origin-left bg-gradient-to-r from-transparent via-[#9aa0a8]/55 to-[#b83530]/65 shadow-[0_0_6px_rgba(212,216,222,0.2)]"
         />
       )}
       <nav
