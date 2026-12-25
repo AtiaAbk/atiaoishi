@@ -28,11 +28,9 @@ const GLYPH_PATHS: Record<StencilChar, string[]> = {
   S: [
     "M27 5 L86 5 L78 25 L35 25 L35 40 L76 40 L84 52 L84 80 L70 95 L14 95 L22 75 L63 75 L63 59 L22 59 L14 47 L14 19 Z",
   ],
-  // Matching N: straight vertical slabs with chamfered floating diagonal bridge
+  // Matching N: bold continuous upright N with matching top-left and bottom-right diagonal chamfers
   N: [
-    "M14 5 L35 5 L35 95 L14 95 Z",
-    "M65 5 L86 5 L86 95 L65 95 Z",
-    "M39 10 L51 10 L61 90 L49 90 Z",
+    "M24 5 L36 5 L68 63 L68 5 L88 5 L88 83 L76 95 L64 95 L32 37 L32 95 L12 95 L12 17 Z",
   ],
   // Matching J: straight vertical right slab matching I, chamfered lower hook
   J: [
