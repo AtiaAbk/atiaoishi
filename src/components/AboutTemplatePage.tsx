@@ -363,7 +363,7 @@ export function AboutTemplatePage() {
           {/* B. Photo Card: 451px wide x 885px tall on desktop, studio black fade, smooth zoom-in on hover only */}
           <section
             aria-label="Atia Sanjida Portrait and Social Links"
-            className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.04] sm:min-h-[520px] md:order-2 md:h-[885px] md:min-h-0 md:w-[451px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)]"
+            className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[885px] md:min-h-0 md:w-[451px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)]"
           >
             {/* Layer 0: Deep Low-Key Studio Backdrop behind cutout portrait */}
             <div
@@ -384,14 +384,15 @@ export function AboutTemplatePage() {
               className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out will-change-transform group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
             />
 
-            {/* Layer 2: Studio Perimeter Vignette + Smooth Multi-Stop Bottom Black Fade into #171a1b */}
+            {/* Layer 2: Full-Edge Studio Vignette + Side Edge Fades + Solid Bottom Fade into #171a1b */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-[2]"
               style={{
                 background: [
-                  "radial-gradient(ellipse 84% 74% at 50% 35%, rgba(10,12,13,0) 44%, rgba(10,12,13,0.38) 76%, rgba(7,9,10,0.82) 100%)",
-                  "linear-gradient(to bottom, rgba(23,26,27,0) 46%, rgba(23,26,27,0.32) 58%, rgba(23,26,27,0.72) 69%, rgba(23,26,27,0.93) 79%, #171a1b 89%, #171a1b 100%)",
+                  "linear-gradient(to right, rgba(17,19,20,0.85) 0%, rgba(17,19,20,0.28) 9%, rgba(17,19,20,0) 22%, rgba(17,19,20,0) 76%, rgba(17,19,20,0.38) 89%, #141617 100%)",
+                  "radial-gradient(ellipse 78% 68% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.48) 74%, #0b0d0e 100%)",
+                  "linear-gradient(to bottom, rgba(23,26,27,0) 44%, rgba(23,26,27,0.38) 55%, rgba(23,26,27,0.78) 65%, rgba(23,26,27,0.96) 75%, #171a1b 82%, #171a1b 100%)",
                 ].join(", "),
               }}
             />
