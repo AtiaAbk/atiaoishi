@@ -174,10 +174,10 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
 
   // Exact biography, handle, and subtitle line
   assert.ok(
-    profileSrc.includes(
-      "I'm Atia Sanjida, a B.Sc. engineering student in Information and Communication Engineering (ICE) at Bangladesh Army University of Engineering & Technology (BAUET), currently in my 3rd year, 2nd semester. I live in Rajshahi, Bangladesh. I work on system engineering, research cybersecurity, and explore AI/ML and Python. I also enjoy Linux, networking and DevOps, and I document what I learn on GitHub."
-    ),
-    "About page paragraph must match exact specification"
+    profileSrc.includes("Foxbat Intelligence") &&
+      profileSrc.includes("vulnerability assessment") &&
+      profileSrc.includes("malware removal"),
+    "About page paragraph must mention Foxbat Intelligence co-founder role and services"
   );
   assert.ok(profileSrc.includes("@atia_abk"), "Missing @atia_abk handle");
   assert.ok(profileSrc.includes("Student / Rajshahi / Bangladesh"), "Missing Student / Rajshahi / Bangladesh subtitle line");

@@ -257,10 +257,10 @@ export function AboutTemplatePage() {
                   aria-label={item.label}
                   aria-current={item.active ? "page" : undefined}
                   title={item.tooltip}
-                  className={`group relative flex h-9 w-9 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] ${
+                  className={`group relative flex h-9 w-9 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] ${
                     item.active
                       ? "text-[#d62223]"
-                      : "text-[#6e7375] hover:text-[#d62223]"
+                      : "text-[#6e7375] hover:text-[#61B9E8] active:text-[#d62223]"
                   }`}
                 >
                   <Icon className="h-[19px] w-[19px]" strokeWidth={1.5} />
@@ -281,7 +281,7 @@ export function AboutTemplatePage() {
             download="Atia_Sanjida_CV.pdf"
             aria-label="Download CV"
             title="Download CV"
-            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded text-[#d62223] transition-transform duration-150 hover:scale-110 hover:text-[#ef2f30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
           >
             <CloudDownload className="h-[24px] w-[24px]" strokeWidth={1.45} />
             <span
@@ -296,7 +296,7 @@ export function AboutTemplatePage() {
         {/* B. Photo Card — Stacked FIRST below 768px; slightly taller & overlapping top/bottom on desktop */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="order-1 relative z-20 flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_24px_60px_rgba(0,0,0,0.72)] sm:min-h-[500px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 lg:w-[410px] xl:w-[450px]"
+          className="group order-1 relative z-20 flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_24px_60px_rgba(0,0,0,0.72)] transition-shadow duration-300 hover:shadow-[0_24px_70px_rgba(97,185,232,0.24)] sm:min-h-[500px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 lg:w-[410px] xl:w-[450px]"
         >
           {/* Full-bleed Portrait Container fading seamlessly into #171a1b */}
           <div
@@ -306,16 +306,25 @@ export function AboutTemplatePage() {
                 "radial-gradient(circle at 50% 34%, #272b2d 0%, #141718 58%, #0c0e0f 100%)",
             }}
           >
+            {/* Blue Light Highlight on Portrait Hover */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 36%, rgba(97, 185, 232, 0.34) 0%, rgba(116, 104, 232, 0.16) 46%, rgba(23, 26, 27, 0) 76%)",
+              }}
+            />
             <img
               src={PROFILE_DATA.portraitCutoutPng}
               alt="Atia Sanjida"
               width={840}
               height={1050}
-              className="h-[88%] w-full object-cover object-[50%_10%]"
+              className="relative z-10 h-[88%] w-full object-cover object-[50%_10%] transition-all duration-500 ease-out group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_24px_rgba(97,185,232,0.42)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%]"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[56%]"
               style={{
                 background:
                   "linear-gradient(to bottom, rgba(23, 26, 27, 0) 0%, rgba(23, 26, 27, 0.58) 42%, rgba(23, 26, 27, 0.94) 68%, #171a1b 84%)",
@@ -324,7 +333,7 @@ export function AboutTemplatePage() {
           </div>
 
           {/* Name, Red Handle & Social Icons Panel (#171a1b) */}
-          <div className="relative z-10 px-6 pt-8 pb-7 text-center">
+          <div className="relative z-30 px-6 pt-8 pb-7 text-center">
             <h2 className="text-[30px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[34px]">
               {PROFILE_DATA.name}
             </h2>
@@ -340,7 +349,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <LinkedInIcon className="h-[15px] w-[15px]" />
               </a>
@@ -350,7 +359,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <GitHubBrandIcon className="h-[16px] w-[16px]" />
               </a>
@@ -360,7 +369,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <FacebookBrandIcon className="h-[16px] w-[16px]" />
               </a>
@@ -370,7 +379,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Reddit"
                 title="Reddit"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <RedditBrandIcon className="h-[16px] w-[16px]" />
               </a>
@@ -399,9 +408,9 @@ export function AboutTemplatePage() {
           <div className="mt-3.5">
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="inline-flex items-center gap-2 rounded text-[13px] text-[#c7cbcd] transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+              className="group inline-flex items-center gap-2 rounded text-[13px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
             >
-              <Mail className="h-4 w-4 shrink-0 text-[#d62223]" strokeWidth={1.6} aria-hidden="true" />
+              <Mail className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223]" strokeWidth={1.6} aria-hidden="true" />
               <span>{PROFILE_DATA.email}</span>
             </a>
           </div>
