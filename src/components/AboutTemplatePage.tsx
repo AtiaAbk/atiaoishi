@@ -207,8 +207,8 @@ export function AboutTemplatePage() {
               aria-current={isActive ? "page" : undefined}
               className={`uppercase transition-colors duration-200 focus-visible:text-white focus-visible:outline-none ${
                 isActive
-                  ? "text-[#737779] hover:text-white"
-                  : "text-[#5c6062] hover:text-white"
+                  ? "text-[#b5b9bb] hover:text-white"
+                  : "text-[#565a5c] hover:text-white"
               }`}
               style={{
                 fontFamily: '"Inter", "Roboto", sans-serif',
@@ -482,15 +482,15 @@ export function AboutTemplatePage() {
             className="absolute inset-x-0 -top-[9%] z-[1] h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
           />
 
-          {/* Layer 2: Seamless Bottom Fade (on top), Side Edge Fades & Studio Vignette all converging to #0b0d0e */}
+          {/* Layer 2: Ultra-smooth multi-stop bottom fade, side edge fades (solid #0b0d0e outer borders) & studio vignette */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-[2px] z-[2]"
             style={{
               background: [
-                "linear-gradient(to bottom, rgba(11,13,14,0) 44%, rgba(11,13,14,0.34) 55%, rgba(11,13,14,0.74) 65%, rgba(11,13,14,0.94) 75%, #0b0d0e 82%, #0b0d0e 100%)",
-                "linear-gradient(to right, rgba(11,13,14,0.88) 0%, rgba(11,13,14,0.28) 9%, rgba(11,13,14,0) 22%, rgba(11,13,14,0) 76%, rgba(11,13,14,0.38) 89%, #0b0d0e 100%)",
-                "radial-gradient(ellipse 78% 68% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.48) 74%, #0b0d0e 100%)",
+                "linear-gradient(to bottom, rgba(11,13,14,0) 44%, rgba(11,13,14,0.28) 54%, rgba(11,13,14,0.68) 64%, rgba(11,13,14,0.92) 74%, #0b0d0e 82%, #0b0d0e 100%)",
+                "linear-gradient(to right, #0b0d0e 0%, #0b0d0e 2.5%, rgba(11,13,14,0.88) 6%, rgba(11,13,14,0.52) 12%, rgba(11,13,14,0.18) 20%, rgba(11,13,14,0) 30%, rgba(11,13,14,0) 68%, rgba(11,13,14,0.18) 77%, rgba(11,13,14,0.56) 85%, rgba(11,13,14,0.90) 93%, #0b0d0e 97.5%, #0b0d0e 100%)",
+                "radial-gradient(ellipse 76% 66% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.46) 74%, #0b0d0e 100%)",
               ].join(", "),
             }}
           />
