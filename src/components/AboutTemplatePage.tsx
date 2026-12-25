@@ -197,7 +197,7 @@ export function AboutTemplatePage() {
       {/* Classic transparent uppercase right-aligned developer portfolio menu (matching reference proportions) */}
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-4 whitespace-nowrap px-5 py-4 sm:gap-6 md:gap-7 md:px-10 md:py-5 lg:gap-8 lg:px-14"
+        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-2.5 whitespace-nowrap px-3 py-4 sm:justify-end sm:gap-6 sm:px-5 md:gap-7 md:px-10 md:py-5 lg:gap-8 lg:px-14"
       >
         {NAV_ITEMS.filter((item) => item.href !== "/research").map((item) => {
           const isActive = item.href === "/about";
@@ -206,16 +206,14 @@ export function AboutTemplatePage() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`uppercase transition-colors duration-200 focus-visible:text-white focus-visible:outline-none ${
+              className={`text-[9.5px] uppercase tracking-[0.04em] transition-colors duration-200 focus-visible:text-white focus-visible:outline-none sm:text-[12.5px] sm:tracking-[0.08em] ${
                 isActive
                   ? "text-[#b5b9bb] hover:text-white"
                   : "text-[#565a5c] hover:text-white"
               }`}
               style={{
                 fontFamily: '"Inter", "Roboto", sans-serif',
-                fontSize: "12.5px",
                 fontWeight: 500,
-                letterSpacing: "0.08em",
                 lineHeight: "16px",
               }}
             >
