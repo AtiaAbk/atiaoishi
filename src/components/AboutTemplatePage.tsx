@@ -24,6 +24,20 @@ import { PROFILE_DATA } from "@/data/profile";
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
 const DESKTOP_BREAKPOINT = 768;
+const LEFT_NAME_LETTERS = ["A", "T", "I", "A"] as const;
+const RIGHT_NAME_LETTERS = ["S", "A", "N", "J", "I", "D", "A"] as const;
+
+const EMBOSSED_LETTER_STYLE: React.CSSProperties = {
+  fontFamily: '"Roboto", sans-serif',
+  color: "#2b2b2b",
+  textShadow: [
+    "-1px -1px 1px rgba(46, 46, 46, 0.95)",
+    "-2px -2px 4px rgba(255, 255, 255, 0.065)",
+    "1px 1px 1px rgba(27, 27, 27, 0.95)",
+    "3px 4px 6px rgba(18, 18, 18, 0.85)",
+    "6px 10px 18px rgba(0, 0, 0, 0.52)",
+  ].join(", "),
+};
 
 type LucideIconComponent = React.ComponentType<{
   className?: string;
@@ -116,7 +130,7 @@ function RedditBrandIcon({ className }: { className?: string }) {
 
 function computeDesktopScale(vw: number, vh: number): number {
   const widthScale = (vw - 64) / BASE_CARD_WIDTH;
-  const heightScale = (vh - 48) / BASE_CARD_HEIGHT;
+  const heightScale = (vh - 76) / BASE_CARD_HEIGHT;
   return Math.max(0.2, Math.min(1, widthScale, heightScale));
 }
 
@@ -125,9 +139,11 @@ export function AboutTemplatePage() {
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
     scale: number;
+    sideMargin: number;
   }>({
     isDesktop: false,
     scale: 1,
+    sideMargin: 0,
   });
 
   useEffect(() => {
@@ -135,14 +151,18 @@ export function AboutTemplatePage() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       if (vw >= DESKTOP_BREAKPOINT) {
+        const scale = computeDesktopScale(vw, vh);
+        const sideMargin = (vw - BASE_CARD_WIDTH * scale) / 2;
         setViewportState({
           isDesktop: true,
-          scale: computeDesktopScale(vw, vh),
+          scale,
+          sideMargin,
         });
       } else {
         setViewportState({
           isDesktop: false,
           scale: 1,
+          sideMargin: 0,
         });
       }
     };
@@ -152,7 +172,8 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
-  const { isDesktop, scale } = viewportState;
+  const { isDesktop, scale, sideMargin } = viewportState;
+  const showSideNameLetters = isDesktop && sideMargin >= 110;
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
   const scaleVarStyle = {
@@ -161,12 +182,41 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] text-white md:h-screen md:overflow-hidden"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-10 text-white md:h-screen md:overflow-hidden md:pt-6"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
+      {/* Ultra-minimal fully transparent top text-only menu */}
+      <nav
+        aria-label="Primary Navigation"
+        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-3 px-4 py-3 sm:gap-6 md:gap-8 md:py-3.5"
+      >
+        {NAV_ITEMS.map((item) => {
+          const isActive = item.href === "/about";
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`relative text-[10.5px] font-medium tracking-[0.06em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d62223] sm:text-[12px] md:text-[12.5px] ${
+                isActive
+                  ? "text-white"
+                  : "text-[#8e9294] hover:text-white"
+              }`}
+            >
+              {item.label}
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1 mx-auto h-[1.5px] w-full bg-[#d62223]"
+                />
+              )}
+            </Link>
+          );
+        })}
+      </nav>
       {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
       <svg
         aria-hidden="true"
@@ -248,6 +298,53 @@ export function AboutTemplatePage() {
           />
         </g>
       </svg>
+
+      {/* Desktop-only embossed vertical background name letters: ATIA (left) / SANJIDA (right) */}
+      {showSideNameLetters && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed left-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-center select-none"
+            style={{ width: `${sideMargin}px` }}
+          >
+            <div className="flex flex-col items-center gap-[4.5vh]">
+              {LEFT_NAME_LETTERS.map((letter, idx) => (
+                <span
+                  key={`left-${idx}`}
+                  className="font-bold leading-none"
+                  style={{
+                    ...EMBOSSED_LETTER_STYLE,
+                    fontSize: `${Math.min(112, Math.max(58, Math.round(sideMargin * 0.44)))}px`,
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed right-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-center select-none"
+            style={{ width: `${sideMargin}px` }}
+          >
+            <div className="flex flex-col items-center gap-[2vh]">
+              {RIGHT_NAME_LETTERS.map((letter, idx) => (
+                <span
+                  key={`right-${idx}`}
+                  className="font-bold leading-none"
+                  style={{
+                    ...EMBOSSED_LETTER_STYLE,
+                    fontSize: `${Math.min(92, Math.max(46, Math.round(sideMargin * 0.36)))}px`,
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
       <div
