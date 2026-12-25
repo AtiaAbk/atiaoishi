@@ -120,7 +120,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-t border-portfolio-border/60 py-20 sm:py-24"
+      className="relative py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -134,24 +134,24 @@ export function SkillsSection() {
             return (
               <motion.div
                 key={category.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 0.4,
-                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.25),
-                  ease: "easeOut",
+                  duration: 0.48,
+                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.06, 0.3),
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`surface-card flex flex-col rounded-2xl p-6 transition duration-200 hover:-translate-y-1 hover:border-portfolio-primary/50 ${
+                className={`surface-card group flex flex-col rounded-2xl p-6 hover:-translate-y-1 ${
                   category.id === "data-engineering" ? "md:col-span-2 lg:col-span-3" : ""
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-portfolio-primary/25 bg-portfolio-primary/15 text-portfolio-lavender transition-all duration-200 group-hover:border-portfolio-primary/50 group-hover:bg-portfolio-primary/20 group-hover:shadow-[0_0_20px_-6px_rgba(214,62,56,0.55)]">
                     <HeaderIcon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-portfolio-text">
+                    <h3 className="font-heading text-lg font-bold text-portfolio-text transition-colors duration-200 group-hover:text-white">
                       {category.title}
                     </h3>
                   </div>
@@ -161,7 +161,7 @@ export function SkillsSection() {
                   {category.items.map((skill) => (
                     <div
                       key={skill.name}
-                      className="inline-flex items-center gap-2 rounded-xl border border-portfolio-border bg-portfolio-bg/65 px-3 py-2 text-xs font-medium text-portfolio-text transition hover:border-portfolio-lavender/50"
+                      className="inline-flex items-center gap-2 rounded-xl border border-portfolio-border bg-portfolio-bg/70 px-3 py-2 text-xs font-medium text-portfolio-text transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/55 hover:bg-portfolio-primary/10 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.35)]"
                     >
                       <TechIcon iconKey={skill.iconKey} />
                       <span>{skill.name}</span>

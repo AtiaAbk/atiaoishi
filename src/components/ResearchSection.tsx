@@ -35,7 +35,7 @@ export function ResearchSection() {
   return (
     <section
       id="research"
-      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/35 py-20 sm:py-24"
+      className="relative py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -48,14 +48,15 @@ export function ResearchSection() {
           {SUMMARY_STATS.map((stat, idx) => (
             <motion.div
               key={stat.label}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.38,
-                delay: prefersReducedMotion ? 0 : idx * 0.06,
+                duration: 0.45,
+                delay: prefersReducedMotion ? 0 : idx * 0.07,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className="surface-card rounded-2xl p-5"
+              className="surface-card rounded-2xl p-5 hover:-translate-y-1"
             >
               <p className="font-heading text-3xl font-extrabold text-portfolio-text">
                 {stat.value}
@@ -75,14 +76,15 @@ export function ResearchSection() {
             return (
               <motion.article
                 key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 0.42,
-                  delay: prefersReducedMotion ? 0 : idx * 0.08,
+                  duration: 0.48,
+                  delay: prefersReducedMotion ? 0 : idx * 0.09,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                className="surface-card group flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-1 sm:p-7"
               >
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-3">

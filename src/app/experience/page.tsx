@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-portfolio-bg text-portfolio-text">
+    <div className="ambient-subpage-bg flex min-h-screen flex-col text-portfolio-text">
       <main className="flex-1 pt-20">
         <ExperienceSection />
         <CertificatesSection />

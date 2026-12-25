@@ -17,7 +17,11 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-portfolio-border bg-[#080C18] py-12">
+    <footer className="relative border-t border-white/[0.06] bg-[#121415] py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-portfolio-primary/40 to-transparent"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
@@ -47,7 +51,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub (@AtiaAbk)"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.5)]"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -56,7 +60,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn (Atia Sanjida)"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.5)]"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -65,7 +69,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Twitter / X (@AtiaOishe)"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.5)]"
             >
               <AtSign className="h-4 w-4" />
             </a>
@@ -74,14 +78,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Discord (atia_abk)"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.5)]"
             >
               <MessageSquare className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${PROFILE_DATA.email}`}
               aria-label="Email Atia Sanjida"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition hover:border-portfolio-lavender hover:text-portfolio-text"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.5)]"
             >
               <Mail className="h-4 w-4" />
             </a>

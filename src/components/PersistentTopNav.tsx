@@ -19,9 +19,17 @@ export function PersistentTopNav() {
   const pathname = usePathname() || "/";
   const currentPath = normalizePath(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
+  }, [currentPath]);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [currentPath]);
 
   const isHome = currentPath === "/";
@@ -31,10 +39,10 @@ export function PersistentTopNav() {
 
   return (
     <header
-      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-colors duration-500 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
-        isSubpage
-          ? "bg-[#141718]/80 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
-          : "bg-transparent"
+      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
+        isSubpage && isScrolled
+          ? "bg-[#141718]/85 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+          : "bg-transparent shadow-none"
       }`}
     >
       <nav

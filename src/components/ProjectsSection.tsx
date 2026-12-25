@@ -59,7 +59,7 @@ export function ProjectsSection({ liveRepos }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="relative border-t border-portfolio-border/60 bg-portfolio-secondary/25 py-20 sm:py-24"
+      className="relative py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

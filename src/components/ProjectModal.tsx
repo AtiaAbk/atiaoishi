@@ -65,7 +65,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060913]/85 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
         >
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
