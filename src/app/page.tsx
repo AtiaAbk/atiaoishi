@@ -27,7 +27,7 @@ export default function PortfolioHomePage() {
   }, [router]);
 
   return (
-    <div className="min-h-[100svh] bg-[#1d2024] text-white">
+    <div className="min-h-[100svh] bg-[#1e1e20] text-white">
       <Navbar variant="hero" />
       <main>
         <HeroSection />

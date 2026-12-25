@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowRight, Download, Menu, X } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 export const NAV_ITEMS = [
@@ -31,29 +31,32 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
         initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-3.5 pt-4 sm:px-10 sm:pt-7 lg:px-16"
+        className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-3.5 pt-4 sm:px-10 sm:pt-6 lg:px-14"
       >
         <nav aria-label="Primary Navigation" className="flex items-center justify-between gap-2">
-          {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "tia" */}
+          {/* Brand Wordmark: Beveled A Logo + uppercase condensed "TIA" */}
           <Link
             href="/"
             aria-label="Atia Sanjida Oishi — Home"
-            className="group inline-flex shrink-0 items-baseline focus:outline-none"
+            className="group inline-flex shrink-0 items-center focus:outline-none"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="A"
               width={714}
               height={686}
-              className="h-[1.35rem] w-auto translate-y-[2.5px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
+              className="h-[1.35rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2rem]"
             />
-            <span className="ml-[3px] font-sans text-[1.12rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:ml-[6px] sm:text-[1.82rem]">
+            <span
+              className="ml-[3px] text-[1.25rem] font-extrabold uppercase leading-none tracking-[0.02em] text-white transition-colors duration-200 group-hover:text-[#e05248] sm:ml-[5px] sm:text-[1.7rem]"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
               tia
             </span>
           </Link>
 
-          {/* Always-Visible Single-Line Right-Aligned Menu Across All Screen Sizes */}
-          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-5 lg:gap-7 xl:gap-8">
+          {/* Always-Visible Single-Line Menu Links Across All Screen Sizes */}
+          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-5 lg:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
@@ -61,19 +64,18 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative whitespace-nowrap pb-1 text-[9.5px] font-semibold tracking-[0.01em] transition-all duration-200 active:scale-95 active:text-[#e03e56] sm:text-[13px] lg:text-[14px] ${
+                  className={`group relative whitespace-nowrap pb-1 text-[9px] font-semibold uppercase tracking-[0.04em] transition-all duration-200 active:scale-95 active:text-[#e05248] sm:text-[12px] lg:text-[12.5px] lg:tracking-[0.08em] ${
                     isActive
-                      ? "text-[#e03e56] drop-shadow-[0_0_10px_rgba(224,62,86,0.45)]"
-                      : "text-[#c5cbd3] hover:-translate-y-0.5 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                      ? "text-[#e05248] drop-shadow-[0_0_10px_rgba(224,82,72,0.45)]"
+                      : "text-[#c8ccd2] hover:-translate-y-0.5 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                   }`}
                 >
                   <span>{item.label}</span>
-                  {/* Distinct indicator: persistent maroon glow on active/clicked, soft white expand on hover */}
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full transition-all duration-200 sm:h-[2px] ${
                       isActive
-                        ? "scale-x-100 bg-gradient-to-r from-[#961f33] via-[#e03e56] to-[#961f33] opacity-100 shadow-[0_0_8px_rgba(224,62,86,0.8)]"
+                        ? "scale-x-100 bg-gradient-to-r from-[#b82832] via-[#e05248] to-[#b82832] opacity-100 shadow-[0_0_8px_rgba(224,82,72,0.75)]"
                         : "scale-x-0 bg-white/80 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
                     }`}
                   />
@@ -81,6 +83,19 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               );
             })}
           </div>
+
+          {/* Reference Split CTA Button ("→ | LET'S TALK") on Desktop */}
+          <Link
+            href="/contact"
+            className="group hidden shrink-0 items-stretch overflow-hidden border border-white/25 bg-[#1e1e20]/80 transition duration-200 hover:border-[#d63e38] lg:inline-flex"
+          >
+            <span className="flex items-center justify-center bg-[#d63e38] px-3 py-2 text-white transition-colors duration-200 group-hover:bg-[#e05248]">
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
+            <span className="flex items-center px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
+              Let&apos;s Talk
+            </span>
+          </Link>
         </nav>
       </motion.header>
     );
