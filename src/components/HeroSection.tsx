@@ -106,32 +106,26 @@ export function HeroSection() {
               alt="Atia Sanjida"
               width={1125}
               height={2000}
-              className="h-full w-full select-none object-cover object-[50%_28%] brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+              className="h-full w-full select-none object-cover object-[50%_24%] brightness-[0.84] contrast-[1.06] saturate-[0.82]"
               style={{
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 42%, black 65%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.12) 14%, rgba(0,0,0,0.52) 32%, rgba(0,0,0,0.92) 54%, black 72%)",
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 42%, black 65%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.12) 14%, rgba(0,0,0,0.52) 32%, rgba(0,0,0,0.92) 54%, black 72%)",
               }}
             />
 
-            {/* Soft Left Blend into Dark Charcoal Plexus */}
+            {/* Soft Edge Vignette (transparent at left edge so plexus canvas never clips) */}
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to right, rgba(20, 23, 27, 1) 0%, rgba(20, 23, 27, 0.78) 18%, rgba(20, 23, 27, 0.25) 42%, rgba(20, 23, 27, 0.08) 72%, rgba(16, 19, 23, 0.42) 100%)",
-              }}
-            />
-
-            {/* Soft Top & Bottom Edge Vignette + Subtle Maroon Atmospheric Tint */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to bottom, rgba(18, 21, 25, 0.78) 0%, rgba(18, 21, 25, 0.12) 22%, rgba(18, 21, 25, 0.04) 68%, rgba(17, 20, 24, 0.92) 100%)",
+                  "linear-gradient(to bottom, rgba(18, 21, 25, 0.72) 0%, rgba(18, 21, 25, 0.08) 22%, rgba(18, 21, 25, 0.02) 70%, rgba(17, 20, 24, 0.88) 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 22%, black 50%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 22%, black 50%)",
               }}
             />
             <div
@@ -139,7 +133,11 @@ export function HeroSection() {
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(65% 58% at 62% 48%, rgba(142, 29, 47, 0.10) 0%, rgba(16, 19, 23, 0.35) 100%)",
+                  "radial-gradient(65% 58% at 62% 48%, rgba(142, 29, 47, 0.08) 0%, rgba(16, 19, 23, 0.32) 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 20%, black 48%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 20%, black 48%)",
               }}
             />
           </div>
