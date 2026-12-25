@@ -181,4 +181,19 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
   );
   assert.ok(profileSrc.includes("@atia_abk"), "Missing @atia_abk handle");
   assert.ok(profileSrc.includes("Student / Rajshahi / Bangladesh"), "Missing Student / Rajshahi / Bangladesh subtitle line");
+
+  // Fixed 1120x885 desktop layout dimensions and uniform proportional scaling
+  for (const dimToken of [
+    "BASE_CARD_WIDTH = 1120",
+    "BASE_CARD_HEIGHT = 885",
+    "md:w-[96px]",
+    "md:h-[822px]",
+    "md:w-[451px]",
+    "md:h-[885px]",
+    "md:w-[573px]",
+    "(vw - 64) / BASE_CARD_WIDTH",
+    "(vh - 48) / BASE_CARD_HEIGHT",
+  ]) {
+    assert.ok(aboutComponentSrc.includes(dimToken), `About page missing 1120x885 layout token: ${dimToken}`);
+  }
 });
