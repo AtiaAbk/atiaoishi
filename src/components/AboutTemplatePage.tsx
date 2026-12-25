@@ -172,13 +172,14 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
-  const { isDesktop, scale, vw } = viewportState;
+  const { isDesktop, scale, sideMargin, vw } = viewportState;
   const fixedSideWidth = 180;
   const showSideNameLetters = isDesktop;
   // Smoothly fade out side letters as viewport narrows from 1440px down to 1310px (no shrink or crop)
   const sideLettersOpacity = isDesktop
     ? Math.max(0, Math.min(1, (vw - 1310) / (1440 - 1310)))
     : 0;
+  const sideCenterOffset = sideMargin / 2;
   const leftLetterSize = 144;
   const rightLetterSize = 78;
 
@@ -282,8 +283,12 @@ export function AboutTemplatePage() {
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-[calc(50%-680px)] top-1/2 z-0 flex -translate-y-1/2 flex-col items-center gap-[32px] transition-opacity duration-200 ease-out select-none"
-            style={{ width: `${fixedSideWidth}px`, opacity: sideLettersOpacity }}
+            className="pointer-events-none fixed top-1/2 z-0 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[32px] transition-opacity duration-200 ease-out select-none"
+            style={{
+              left: `${sideCenterOffset}px`,
+              width: `${fixedSideWidth}px`,
+              opacity: sideLettersOpacity,
+            }}
           >
             {LEFT_NAME_LETTERS.map((letter, idx) => (
               <div key={`left-${idx}`} className="shrink-0">
@@ -298,8 +303,12 @@ export function AboutTemplatePage() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-[calc(50%-680px)] top-1/2 z-0 flex -translate-y-1/2 flex-col items-center gap-[24px] pt-[12px] transition-opacity duration-200 ease-out select-none"
-            style={{ width: `${fixedSideWidth}px`, opacity: sideLettersOpacity }}
+            className="pointer-events-none fixed top-1/2 z-0 flex translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[24px] pt-[12px] transition-opacity duration-200 ease-out select-none"
+            style={{
+              right: `${sideCenterOffset}px`,
+              width: `${fixedSideWidth}px`,
+              opacity: sideLettersOpacity,
+            }}
           >
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
               <div key={`right-${idx}`} className="shrink-0">
