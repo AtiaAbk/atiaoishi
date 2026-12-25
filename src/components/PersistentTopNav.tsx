@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { TOP_MENU_ITEMS } from "@/components/Navbar";
 
@@ -20,6 +21,13 @@ export function PersistentTopNav() {
   const currentPath = normalizePath(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setMobileOpen(false);
@@ -42,7 +50,7 @@ export function PersistentTopNav() {
       className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
         isSubpage
           ? isScrolled
-            ? "bg-[#141718]/88 backdrop-blur-md"
+            ? "bg-[#111314]/88 shadow-[0_16px_38px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl"
             : "bg-[#141718]/45 backdrop-blur-sm"
           : "bg-transparent"
       }`}
@@ -58,6 +66,14 @@ export function PersistentTopNav() {
             : "via-white/[0.08] opacity-0"
         }`}
       />
+      {/* Smooth spring-driven crimson reading-progress bar on scrollable subpages */}
+      {isSubpage && (
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-[#d63e38]/70 via-[#e85c3f] to-[#ff7a59] shadow-[0_0_10px_rgba(232,92,63,0.65)]"
+        />
+      )}
       <nav
         aria-label="Primary Navigation"
         className="flex h-9 w-full items-center justify-between sm:h-[16px]"

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp, AtSign, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
@@ -16,6 +16,7 @@ const SOCIAL_ITEMS = [
 
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
+  const [sigKey, setSigKey] = useState(0);
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -26,14 +27,20 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/[0.06] bg-[#121415] py-10">
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-[#131517] to-[#0e1011] py-10">
+      {/* Subtle top crimson-ember hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-portfolio-primary/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-portfolio-primary/55 to-transparent"
+      />
+      {/* Delicate ambient radial glow drifting beneath the top hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[36rem] -translate-x-1/2 rounded-full bg-portfolio-primary/[0.08] blur-3xl"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Main minimal row: Logo + quote on left, Signature on right */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Main minimal row: Logo + 1-line quote on left, Interactive Calligraphic Signature on right */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Link
@@ -67,51 +74,74 @@ export function Footer() {
             </p>
           </div>
 
-          <svg
-            viewBox="0 0 280 76"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
+          {/* Clickable signature subtly replays the calligraphic ink animation */}
+          <button
+            type="button"
+            onClick={() => setSigKey((k) => k + 1)}
+            title="Replay signature animation"
             aria-label="Atia Sanjida signature"
-            className="h-11 w-auto text-[#e5e8ec] sm:h-12"
+            className="group cursor-pointer self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:self-auto"
           >
-            <motion.path
-              d="M16 56 C24 30, 34 14, 41 12 C46 11, 44 48, 49 54 C53 58, 63 36, 70 28 C76 21, 78 44, 83 49 C88 53, 98 31, 105 26 C111 22, 110 47, 116 50 C122 52, 132 34, 140 31 C146 29, 146 46, 152 47 C160 49, 174 22, 192 18 C206 15, 200 32, 186 35 C173 38, 178 52, 196 49 C212 46, 224 33, 236 32 C246 31, 252 42, 264 38"
-              stroke="currentColor"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.25 }}
-              whileInView={{ pathLength: 1, opacity: 0.9 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.path
-              d="M28 63 C82 58, 148 54, 214 55 C232 55.2, 246 57, 258 58"
-              stroke="#d63e38"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-              whileInView={{ pathLength: 1, opacity: 0.85 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.circle
-              cx="106"
-              cy="17"
-              r="2.1"
-              fill="#e85c3f"
-              initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.25, delay: 0.8 }}
-            />
-          </svg>
+            <svg
+              key={sigKey}
+              viewBox="0 0 260 72"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-12 w-auto text-[#eef0f3] drop-shadow-[0_0_12px_rgba(214,62,56,0.22)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[54px]"
+            >
+              {/* Graceful calligraphic "Atia" ink stroke */}
+              <motion.path
+                d="M14 54 C24 22, 34 10, 41 9 C47 8, 43 44, 49 52 C54 58, 66 28, 74 16 C79 8, 76 44, 83 50 C88 55, 100 32, 106 27 C110 24, 109 47, 115 50 C121 53, 134 32, 144 30 C150 29, 144 48, 152 50 C162 52, 184 26, 206 24 C224 22, 232 34, 244 31"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
+                whileInView={{ pathLength: 1, opacity: 0.94 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* A-crossbar swoosh */}
+              <motion.path
+                d="M22 39 C38 35, 58 31, 86 30"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.72 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.55, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* Crimson ink underline flourish */}
+              <motion.path
+                d="M24 61 C78 55, 146 51, 224 54 C236 54.5, 244 55.5, 250 56"
+                stroke="#d63e38"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.9 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.85, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* Ember dot */}
+              <motion.circle
+                cx="108"
+                cy="18"
+                r="2.2"
+                fill="#e85c3f"
+                initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.28, delay: 1.05 }}
+              />
+            </svg>
+          </button>
         </div>
 
         {/* Bottom hairline bar */}
-        <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-white/[0.05] pt-5 sm:flex-row sm:items-center">
-          <p className="font-mono text-[11px] text-portfolio-muted/80">
+        <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-center">
+          <p className="font-mono text-[11px] tracking-[0.02em] text-portfolio-muted/80">
             © {year} Atia Sanjida
           </p>
 
@@ -123,7 +153,7 @@ export function Footer() {
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
                 aria-label={label}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-[#171a1b] text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/65 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.09] bg-[#16191a] text-portfolio-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:bg-portfolio-primary/10 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.55)]"
               >
                 <Icon className="h-3.5 w-3.5" />
               </a>
@@ -134,10 +164,10 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-portfolio-muted uppercase transition-colors duration-200 hover:text-white"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-[#16191a]/80 px-3 py-1 font-mono text-[10.5px] tracking-[0.08em] text-portfolio-muted uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/60 hover:text-white hover:shadow-[0_6px_18px_-6px_rgba(214,62,56,0.45)]"
           >
             <span>Top</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-portfolio-lavender" />
+            <ArrowUp className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-portfolio-lavender" />
           </button>
         </div>
       </div>
