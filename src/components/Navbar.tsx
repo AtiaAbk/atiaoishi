@@ -61,11 +61,22 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`whitespace-nowrap text-[9.5px] font-semibold tracking-[0.01em] transition-colors duration-200 sm:text-[13px] lg:text-[14px] ${
-                    isActive ? "text-white" : "text-[#d0d4da] hover:text-[#d0344e]"
+                  className={`group relative whitespace-nowrap pb-1 text-[9.5px] font-semibold tracking-[0.01em] transition-all duration-200 active:scale-95 active:text-[#e03e56] sm:text-[13px] lg:text-[14px] ${
+                    isActive
+                      ? "text-[#e03e56] drop-shadow-[0_0_10px_rgba(224,62,86,0.45)]"
+                      : "text-[#c5cbd3] hover:-translate-y-0.5 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {/* Distinct indicator: persistent maroon glow on active/clicked, soft white expand on hover */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full transition-all duration-200 sm:h-[2px] ${
+                      isActive
+                        ? "scale-x-100 bg-gradient-to-r from-[#961f33] via-[#e03e56] to-[#961f33] opacity-100 shadow-[0_0_8px_rgba(224,62,86,0.8)]"
+                        : "scale-x-0 bg-white/80 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
+                    }`}
+                  />
                 </Link>
               );
             })}
