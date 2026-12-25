@@ -7,60 +7,45 @@ import {
   Briefcase,
   CloudDownload,
   Cpu,
+  FlaskConical,
+  FolderKanban,
   GraduationCap,
+  Home,
   Lightbulb,
   Mail,
-  Monitor,
   ShieldCheck,
   Trophy,
   User,
 } from "lucide-react";
+import { NAV_ITEMS } from "@/components/Navbar";
 import { PROFILE_DATA } from "@/data/profile";
 
-interface SidebarNavItem {
-  id: string;
-  label: string;
-  tooltip: string;
-  href: string;
-  active?: boolean;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-}
+type LucideIconComponent = React.ComponentType<{
+  className?: string;
+  strokeWidth?: number;
+}>;
 
-const SIDEBAR_ITEMS: SidebarNavItem[] = [
+const NAV_ICON_MAP: Record<string, LucideIconComponent> = {
+  "/": Home,
+  "/about": User,
+  "/skills": Lightbulb,
+  "/projects": FolderKanban,
+  "/research": FlaskConical,
+  "/experience": Briefcase,
+  "/contact": Mail,
+};
+
+const SIDEBAR_MENU_ITEMS = [
+  ...NAV_ITEMS.map((item) => ({
+    label: item.label,
+    href: item.href,
+    active: item.href === "/about",
+    icon: NAV_ICON_MAP[item.href] ?? Home,
+  })),
   {
-    id: "about",
-    label: "About",
-    tooltip: "About",
-    href: "/about",
-    active: true,
-    icon: User,
-  },
-  {
-    id: "services",
-    label: "Services",
-    tooltip: "Services (Projects)",
-    href: "/projects",
-    icon: Monitor,
-  },
-  {
-    id: "what-can-i-do",
-    label: "What Can I Do",
-    tooltip: "What Can I Do (Skills)",
-    href: "/skills",
-    icon: Lightbulb,
-  },
-  {
-    id: "jobs",
-    label: "Jobs",
-    tooltip: "Jobs (Experience)",
-    href: "/experience",
-    icon: Briefcase,
-  },
-  {
-    id: "achievements",
     label: "Achievements",
-    tooltip: "Achievements (Research)",
     href: "/research",
+    active: false,
     icon: Trophy,
   },
 ];
@@ -216,24 +201,24 @@ export function AboutTemplatePage() {
 
       {/* Full-Width 3-Column Resume Card Composite (100% viewport width, no side margins) */}
       <div className="relative z-10 flex w-full flex-col md:flex-row md:items-stretch">
-        {/* A. Narrow Left Sidebar (Sticky horizontal bar below 768px; vertical left strip on >=768px) */}
+        {/* A. Narrow Left Sidebar using website menu items (no scroll) */}
         <aside
           aria-label="About page sidebar navigation"
-          className="order-3 sticky bottom-0 z-[1] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-[1] md:w-[76px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-6"
+          className="order-3 sticky bottom-0 z-[1] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-[1] md:w-[76px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-5"
         >
-          {/* Top: Website's existing logo (large enough to read, links back to Home) */}
+          {/* Top: Website's existing logo */}
           <Link
             href="/"
             aria-label="Home — Atia Sanjida Oishi"
             title="Home"
-            className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+            className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="Atia Sanjida Oishi Logo"
               width={940}
               height={991}
-              className="h-9 w-9 object-contain md:h-11 md:w-11"
+              className="h-7 w-7 object-contain md:h-10 md:w-10"
             />
             <span
               role="tooltip"
@@ -243,32 +228,32 @@ export function AboutTemplatePage() {
             </span>
           </Link>
 
-          {/* Middle: 5 Thin Line Icons stacked vertically on desktop, horizontal bar below 768px */}
+          {/* Middle: Website menu items in exact navbar order + Achievements */}
           <nav
             aria-label="Section links"
-            className="flex items-center gap-3.5 sm:gap-5 md:flex-col md:gap-5"
+            className="flex items-center gap-1 sm:gap-2.5 md:flex-col md:gap-2.5"
           >
-            {SIDEBAR_ITEMS.map((item) => {
+            {SIDEBAR_MENU_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
-                  key={item.id}
+                  key={item.label}
                   href={item.href}
                   aria-label={item.label}
                   aria-current={item.active ? "page" : undefined}
-                  title={item.tooltip}
-                  className={`group relative flex h-9 w-9 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] ${
+                  title={item.label}
+                  className={`group relative flex h-8 w-8 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-8 md:w-8 ${
                     item.active
                       ? "text-[#d62223]"
                       : "text-[#6e7375] hover:text-[#61B9E8] active:text-[#d62223]"
                   }`}
                 >
-                  <Icon className="h-[19px] w-[19px]" strokeWidth={1.5} />
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
                   <span
                     role="tooltip"
                     className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded border border-[#2e3233] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-0 md:-translate-y-1/2"
                   >
-                    {item.tooltip}
+                    {item.label}
                   </span>
                 </Link>
               );
@@ -281,9 +266,9 @@ export function AboutTemplatePage() {
             download="Atia_Sanjida_CV.pdf"
             aria-label="Download CV"
             title="Download CV"
-            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
+            className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-9 md:w-9"
           >
-            <CloudDownload className="h-[24px] w-[24px]" strokeWidth={1.45} />
+            <CloudDownload className="h-[22px] w-[22px]" strokeWidth={1.45} />
             <span
               role="tooltip"
               className="pointer-events-none absolute -top-9 right-0 z-30 whitespace-nowrap rounded border border-[#2e3233] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-y-1/2"
@@ -293,47 +278,42 @@ export function AboutTemplatePage() {
           </a>
         </aside>
 
-        {/* B. Photo Card — Raised above sidebar & content panel (z-[2], 24px overlap) */}
+        {/* B. Photo Card — position: relative; overflow: hidden; bg-[#171a1b]; raised z-[2] */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group order-1 relative z-[2] flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-shadow duration-300 md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)] md:hover:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45),0_0_28px_rgba(97,185,232,0.22)] lg:w-[410px] xl:w-[450px]"
+          className="group order-1 relative z-[2] flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-shadow duration-300 sm:min-h-[500px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)] md:hover:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45),0_0_28px_rgba(97,185,232,0.22)] lg:w-[410px] xl:w-[450px]"
         >
-          {/* Full-bleed Portrait Container fading seamlessly into #171a1b */}
+          {/* Full-bleed Photo filling entire card (inset-0 w-full h-full object-cover object-top) */}
+          <img
+            src={PROFILE_DATA.portraitCutoutPng}
+            alt="Atia Sanjida"
+            width={840}
+            height={1050}
+            className="absolute inset-0 z-0 h-full w-full object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_24px_rgba(97,185,232,0.42)]"
+          />
+
+          {/* Subtle Blue Light Highlight on Hover */}
           <div
-            className="absolute inset-0 overflow-hidden"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             style={{
               background:
-                "radial-gradient(circle at 50% 34%, #272b2d 0%, #141718 58%, #0c0e0f 100%)",
+                "radial-gradient(circle at 50% 36%, rgba(97, 185, 232, 0.28) 0%, rgba(116, 104, 232, 0.14) 46%, rgba(23, 26, 27, 0) 76%)",
             }}
-          >
-            {/* Blue Light Highlight on Portrait Hover */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              style={{
-                background:
-                  "radial-gradient(circle at 50% 36%, rgba(97, 185, 232, 0.34) 0%, rgba(116, 104, 232, 0.16) 46%, rgba(23, 26, 27, 0) 76%)",
-              }}
-            />
-            <img
-              src={PROFILE_DATA.portraitCutoutPng}
-              alt="Atia Sanjida"
-              width={840}
-              height={1050}
-              className="relative z-10 h-[88%] w-full object-cover object-[50%_10%] transition-all duration-500 ease-out group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_24px_rgba(97,185,232,0.42)]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20"
-              style={{
-                background:
-                  "linear-gradient(to bottom, transparent 60%, #171a1b 100%)",
-              }}
-            />
-          </div>
+          />
 
-          {/* Name, Red Handle & Social Icons Panel (#171a1b) */}
-          <div className="relative z-30 px-6 pt-8 pb-7 text-center">
+          {/* Smooth Black Fade Overlay into #171a1b */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent 50%, rgba(23,26,27,0.6) 68%, #171a1b 86%)",
+            }}
+          />
+
+          {/* Name, Red Handle & Social Icons above overlay (z-[2]) */}
+          <div className="relative z-[2] px-6 pt-8 pb-7 text-center">
             <h2 className="text-[30px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[34px]">
               {PROFILE_DATA.name}
             </h2>
@@ -387,7 +367,7 @@ export function AboutTemplatePage() {
           </div>
         </section>
 
-        {/* C. Right Content Panel (#1c1f20) — Stacked SECOND below 768px */}
+        {/* C. Right Content Panel (#1c1f20) */}
         <main className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-10 md:py-7 lg:px-14 lg:py-9">
           {/* 1. Heading (capital A) */}
           <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[46px]">
@@ -410,7 +390,11 @@ export function AboutTemplatePage() {
               href={`mailto:${PROFILE_DATA.email}`}
               className="group inline-flex items-center gap-2 rounded text-[13px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
             >
-              <Mail className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223]" strokeWidth={1.6} aria-hidden="true" />
+              <Mail
+                className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223]"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
               <span>{PROFILE_DATA.email}</span>
             </a>
           </div>
