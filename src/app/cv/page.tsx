@@ -92,11 +92,18 @@ export default function CvViewerPage() {
             Preparing dated CV ({dateLabel})...
           </div>
         ) : (
-          <iframe
-            src={pdfUrl}
-            title="Atia Sanjida — Curriculum Vitae"
-            className="h-full w-full border-0"
-          />
+          <object
+            data={pdfUrl}
+            type="application/pdf"
+            aria-label="Atia Sanjida — Curriculum Vitae"
+            className="h-full w-full"
+          >
+            <iframe
+              src={PROFILE_DATA.cvUrl}
+              title="Atia Sanjida — Curriculum Vitae"
+              className="h-full w-full border-0"
+            />
+          </object>
         )}
       </div>
     </div>
