@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PersistentTopNav } from "@/components/PersistentTopNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-portfolio-bg font-sans text-portfolio-text selection:bg-portfolio-primary/35 selection:text-white">
+        <PersistentTopNav />
         {children}
       </body>
     </html>

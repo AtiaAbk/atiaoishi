@@ -2,7 +2,6 @@
 
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 
 const HASH_ROUTES: Record<string, string> = {
@@ -28,7 +27,6 @@ export default function PortfolioHomePage() {
 
   return (
     <div className="min-h-[100svh] bg-[#1e1e20] text-white">
-      <Navbar variant="hero" />
       <main>
         <HeroSection />
       </main>

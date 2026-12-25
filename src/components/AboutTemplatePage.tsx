@@ -15,13 +15,11 @@ import {
   Home,
   Lightbulb,
   Mail,
-  Menu,
   ShieldCheck,
   Trophy,
   User,
-  X,
 } from "lucide-react";
-import { NAV_ITEMS, TOP_MENU_ITEMS } from "@/components/Navbar";
+import { NAV_ITEMS } from "@/components/Navbar";
 import { MechanicalStencilLetter, type StencilChar } from "@/components/MechanicalStencilLetter";
 import { PROFILE_DATA } from "@/data/profile";
 
@@ -130,7 +128,6 @@ export function AboutTemplatePage() {
   const prefersReducedMotion = useReducedMotion();
   const { aboutPage } = PROFILE_DATA;
   const smoothEase = [0.22, 1, 0.36, 1] as const;
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
     scale: number;
@@ -190,74 +187,6 @@ export function AboutTemplatePage() {
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
-      {/* Classic transparent uppercase right-aligned developer portfolio menu; collapses into toggle button on mobile (< 640px) */}
-      <nav
-        aria-label="Primary Navigation"
-        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex flex-col px-3 py-3 sm:flex-row sm:items-center sm:justify-end sm:gap-6 sm:px-5 sm:py-4 md:gap-7 md:px-10 md:py-5 lg:gap-8 lg:px-14"
-      >
-        {/* Mobile toggle button (< 640px) */}
-        <div className="flex w-full items-center justify-end sm:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1c1f20]/90 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d62223] hover:text-[#d62223]"
-          >
-            {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
-          </button>
-        </div>
-
-        {/* Mobile dropdown drawer (< 640px) */}
-        {mobileMenuOpen && (
-          <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#2e3233] bg-[#1c1f20]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md sm:hidden">
-            {TOP_MENU_ITEMS.map((item) => {
-              const isActive = item.href === "/about";
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
-                    isActive
-                      ? "bg-[#d62223]/15 text-[#e12728]"
-                      : "text-[#8e9294] hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Desktop & Tablet single-line menu (>= 640px) */}
-        <div className="hidden items-center justify-end gap-6 whitespace-nowrap sm:flex md:gap-7 lg:gap-8">
-          {TOP_MENU_ITEMS.map((item) => {
-            const isActive = item.href === "/about";
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`text-[12.5px] uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:text-white focus-visible:outline-none ${
-                  isActive
-                    ? "text-[#b5b9bb] hover:text-white"
-                    : "text-[#565a5c] hover:text-white"
-                }`}
-                style={{
-                  fontFamily: '"Inter", "Roboto", sans-serif',
-                  fontWeight: 500,
-                  lineHeight: "16px",
-                }}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
       {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
       <svg
         aria-hidden="true"
