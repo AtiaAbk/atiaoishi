@@ -371,7 +371,7 @@ export function AboutTemplatePage() {
             }}
           />
 
-          {/* Layer 1: Full-resolution 1598x2000 original portrait */}
+          {/* Layer 1: Full-resolution 1598x2000 original portrait (raised 9% inside card for balanced headroom; black fade untouched) */}
           <Image
             src={PROFILE_DATA.portraitCutoutPng}
             alt="Atia Sanjida"
@@ -380,7 +380,7 @@ export function AboutTemplatePage() {
             quality={95}
             sizes="(min-width: 768px) 451px, 100vw"
             priority
-            className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
+            className="absolute inset-x-0 -top-[9%] z-[1] h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
           />
 
           {/* Layer 2: Seamless Bottom Fade (on top), Side Edge Fades & Studio Vignette all converging to #0b0d0e */}
