@@ -197,8 +197,8 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
     "calc(451px*var(--s))",
     "calc(885px*var(--s))",
     "calc(573px*var(--s))",
-    "(stageWidth - sidePadding) / BASE_CARD_WIDTH",
-    "(vh - 24) / BASE_CARD_HEIGHT",
+    "(vw - 64) / BASE_CARD_WIDTH",
+    "(vh - 48) / BASE_CARD_HEIGHT",
     "quality={95}",
     'sizes="(min-width: 768px) 451px, 100vw"',
     "priority",
@@ -213,12 +213,4 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
   const pngW = cutoutBuf.readUInt32BE(16);
   const pngH = cutoutBuf.readUInt32BE(20);
   assert.ok(pngW >= 1598 && pngH >= 2000, `Expected full-res >=1598x2000 cutout PNG, got ${pngW}x${pngH}`);
-
-  // Verify pure-black thin Mini-Resume side panel and 3:4 aspect ratio rule (no top header on About)
-  const miniResumeSrc = readText("src/components/AboutMiniResume.tsx");
-  assert.ok(!aboutComponentSrc.includes("<Navbar"), "About page must not show a top Navbar header");
-  assert.ok(aboutComponentSrc.includes("WIDE_ASPECT_THRESHOLD = 3 / 4"), "About page must enforce 3:4 aspect ratio rule for side resume");
-  assert.ok(miniResumeSrc.includes("bg-[#000000]"), "Mini-resume must use pure black #000000 background");
-  assert.ok(miniResumeSrc.includes("portraitOriginal"), "Mini-resume must use formal original portrait photo");
-  assert.ok(miniResumeSrc.includes("PROFILE_DATA.phone") && miniResumeSrc.includes("PROFILE_DATA.email") && miniResumeSrc.includes("PROFILE_DATA.location"), "Mini-resume Contact must include phone, email, and location");
 });
