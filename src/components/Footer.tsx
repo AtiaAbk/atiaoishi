@@ -74,7 +74,7 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Clickable signature subtly replays the calligraphic ink animation */}
+          {/* Real handwritten signature with smooth left-to-right ink write animation (click to replay) */}
           <button
             type="button"
             onClick={() => setSigKey((k) => k + 1)}
@@ -82,60 +82,26 @@ export function Footer() {
             aria-label="Atia Sanjida signature"
             className="group cursor-pointer self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:self-auto"
           >
-            <svg
+            <motion.div
               key={sigKey}
-              viewBox="0 0 260 72"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="h-12 w-auto text-[#eef0f3] drop-shadow-[0_0_12px_rgba(214,62,56,0.22)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[54px]"
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { clipPath: "inset(0 100% 0 0)", opacity: 0.25 }
+              }
+              whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
             >
-              {/* Graceful calligraphic "Atia" ink stroke */}
-              <motion.path
-                d="M14 54 C24 22, 34 10, 41 9 C47 8, 43 44, 49 52 C54 58, 66 28, 74 16 C79 8, 76 44, 83 50 C88 55, 100 32, 106 27 C110 24, 109 47, 115 50 C121 53, 134 32, 144 30 C150 29, 144 48, 152 50 C162 52, 184 26, 206 24 C224 22, 232 34, 244 31"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
-                whileInView={{ pathLength: 1, opacity: 0.94 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              <img
+                src="/images/atia-signature-white.png"
+                alt="Atia Sanjida signature"
+                width={1054}
+                height={851}
+                className="h-14 w-auto object-contain opacity-95 drop-shadow-[0_0_14px_rgba(214,62,56,0.28)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-16"
               />
-              {/* A-crossbar swoosh */}
-              <motion.path
-                d="M22 39 C38 35, 58 31, 86 30"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.72 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.55, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {/* Crimson ink underline flourish */}
-              <motion.path
-                d="M24 61 C78 55, 146 51, 224 54 C236 54.5, 244 55.5, 250 56"
-                stroke="#d63e38"
-                strokeWidth="1.65"
-                strokeLinecap="round"
-                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.9 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.85, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {/* Ember dot */}
-              <motion.circle
-                cx="108"
-                cy="18"
-                r="2.2"
-                fill="#e85c3f"
-                initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.28, delay: 1.05 }}
-              />
-            </svg>
+            </motion.div>
           </button>
         </div>
 
