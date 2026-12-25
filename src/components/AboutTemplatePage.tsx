@@ -268,13 +268,12 @@ export function AboutTemplatePage() {
           {/* A. Sidebar: 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
           <aside
             aria-label="About page sidebar navigation"
-            className="order-3 sticky bottom-0 z-[1] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-[1] md:h-[822px] md:w-[96px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-9"
+            className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-auto md:h-[822px] md:w-[96px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-9 md:backdrop-blur-none"
           >
             {/* Top: Website's existing logo */}
             <Link
               href="/"
               aria-label="Home — Atia Sanjida Oishi"
-              title="Home"
               className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
             >
               <img
@@ -286,8 +285,12 @@ export function AboutTemplatePage() {
               />
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded border border-[#2e3233] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-0 md:-translate-y-1/2"
+                className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
               >
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                />
                 Home
               </span>
             </Link>
@@ -305,7 +308,6 @@ export function AboutTemplatePage() {
                     href={item.href}
                     aria-label={item.label}
                     aria-current={item.active ? "page" : undefined}
-                    title={item.label}
                     className={`group relative flex h-8 w-8 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-10 md:w-10 ${
                       item.active
                         ? "text-[#d62223]"
@@ -318,8 +320,15 @@ export function AboutTemplatePage() {
                     />
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded border border-[#2e3233] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-0 md:-translate-y-1/2"
+                      className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
                     >
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                      />
+                      {item.active ? (
+                        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
+                      ) : null}
                       {item.label}
                     </span>
                   </Link>
@@ -332,7 +341,6 @@ export function AboutTemplatePage() {
               href={PROFILE_DATA.cvUrl}
               download="Atia_Sanjida_CV.pdf"
               aria-label="Download CV"
-              title="Download CV"
               className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-all duration-150 hover:scale-110 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:h-11 md:w-11"
             >
               <CloudDownload
@@ -341,17 +349,21 @@ export function AboutTemplatePage() {
               />
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 right-0 z-30 whitespace-nowrap rounded border border-[#2e3233] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-y-1/2"
+                className="pointer-events-none absolute -top-10 right-0 z-50 flex items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-x-1 md:-translate-y-1/2 md:group-hover:translate-x-0 md:group-focus-visible:translate-x-0"
               >
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                />
                 Download CV
               </span>
             </a>
           </aside>
 
-          {/* B. Photo Card: 451px wide x 885px tall on desktop, studio black fade, no hover effects */}
+          {/* B. Photo Card: 451px wide x 885px tall on desktop, studio black fade, smooth zoom-in on hover only */}
           <section
             aria-label="Atia Sanjida Portrait and Social Links"
-            className="order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.04] sm:min-h-[520px] md:order-2 md:h-[885px] md:min-h-0 md:w-[451px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)]"
+            className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.04] sm:min-h-[520px] md:order-2 md:h-[885px] md:min-h-0 md:w-[451px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)]"
           >
             {/* Layer 0: Deep Low-Key Studio Backdrop behind cutout portrait */}
             <div
@@ -363,13 +375,13 @@ export function AboutTemplatePage() {
               }}
             />
 
-            {/* Layer 1: Full-bleed Portrait filling entire card to the bottom (inset: 0; height: 100%; object-fit: cover) */}
+            {/* Layer 1: Full-bleed Portrait filling entire card to the bottom (smooth zoom-in on hover, no glow/color shift) */}
             <img
               src={PROFILE_DATA.portraitCutoutPng}
               alt="Atia Sanjida"
               width={960}
               height={1202}
-              className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%]"
+              className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out will-change-transform group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
             />
 
             {/* Layer 2: Studio Perimeter Vignette + Smooth Multi-Stop Bottom Black Fade into #171a1b */}
