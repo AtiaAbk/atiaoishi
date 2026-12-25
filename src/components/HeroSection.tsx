@@ -68,14 +68,14 @@ export function HeroSection() {
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
               <span className="block whitespace-nowrap">
-                <span className="text-white">Systems</span>{" "}
-                <span className="text-[#5a5c60]">That</span>
+                <span className="text-white">Building</span>{" "}
+                <span className="text-[#5a5c60]">Systems</span>
               </span>
               <span className="block whitespace-nowrap text-[#5a5c60]">
-                Defend Networks
+                That Think
               </span>
               <span className="block whitespace-nowrap text-[#5a5c60]">
-                And Scale AI
+                And Defend.
               </span>
             </motion.h1>
           </div>
