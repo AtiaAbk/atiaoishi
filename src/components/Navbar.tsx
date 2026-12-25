@@ -34,23 +34,20 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
         className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-3.5 pt-4 sm:px-10 sm:pt-6 lg:px-14"
       >
         <nav aria-label="Primary Navigation" className="flex items-center justify-between gap-2">
-          {/* Brand Wordmark: Beveled A Logo + uppercase condensed "TIA" */}
+          {/* Brand Wordmark: Beveled Crimson-Ring A Logo + "tia" (restored previous wordmark) */}
           <Link
             href="/"
             aria-label="Atia Sanjida Oishi — Home"
-            className="group inline-flex shrink-0 items-center focus:outline-none"
+            className="group inline-flex shrink-0 items-baseline focus:outline-none"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="A"
               width={714}
               height={686}
-              className="h-[1.15rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2rem]"
+              className="h-[1.2rem] w-auto translate-y-[2.5px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
             />
-            <span
-              className="ml-[2px] text-[1.08rem] font-extrabold uppercase leading-none tracking-[0.02em] text-white transition-colors duration-200 group-hover:text-[#e05248] sm:ml-[5px] sm:text-[1.7rem]"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-            >
+            <span className="ml-[3px] font-sans text-[1.08rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:ml-[6px] sm:text-[1.82rem]">
               tia
             </span>
           </Link>
