@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Download, Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 export const NAV_ITEMS = [
@@ -80,19 +80,6 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               );
             })}
           </div>
-
-          {/* Reference Split CTA Button ("→ | LET'S TALK") on Desktop */}
-          <Link
-            href="/contact"
-            className="group hidden shrink-0 items-stretch overflow-hidden border border-white/25 bg-[#1e1e20]/80 transition duration-200 hover:border-[#d63e38] lg:inline-flex"
-          >
-            <span className="flex items-center justify-center bg-[#d63e38] px-3 py-2 text-white transition-colors duration-200 group-hover:bg-[#e05248]">
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </span>
-            <span className="flex items-center px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
-              Let&apos;s Talk
-            </span>
-          </Link>
         </nav>
       </motion.header>
     );
