@@ -29,7 +29,7 @@ const DESKTOP_BREAKPOINT = 768;
 const WIDE_ASPECT_THRESHOLD = 3 / 4;
 
 function computeDockedResumeWidth(vw: number): number {
-  return Math.max(248, Math.min(340, Math.round(vw * 0.22)));
+  return Math.max(270, Math.min(380, Math.round(vw * 0.256)));
 }
 
 type LucideIconComponent = React.ComponentType<{
