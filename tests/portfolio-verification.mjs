@@ -197,7 +197,7 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
     "calc(451px*var(--s))",
     "calc(885px*var(--s))",
     "calc(573px*var(--s))",
-    "(vw - 56) / baseWidth",
+    "(stageWidth - 48) / BASE_CARD_WIDTH",
     "(vh - NAVBAR_HEIGHT - 36) / BASE_CARD_HEIGHT",
     "quality={95}",
     'sizes="(min-width: 768px) 451px, 100vw"',

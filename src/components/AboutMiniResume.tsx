@@ -79,90 +79,56 @@ const MINI_RESUME_EXPERIENCE = [
 ];
 
 interface AboutMiniResumeProps {
-  mode: "side" | "drawer";
-  scale?: number;
+  mode: "docked" | "drawer";
   onClose: () => void;
 }
 
-export function AboutMiniResume({
-  mode,
-  scale = 1,
-  onClose,
-}: AboutMiniResumeProps) {
-  const isSide = mode === "side";
-
-  const px = (n: number) => (isSide ? `calc(${n}px * var(--s))` : `${n}px`);
+export function AboutMiniResume({ mode, onClose }: AboutMiniResumeProps) {
+  const isDocked = mode === "docked";
 
   return (
     <aside
       aria-label="Quick Resume Snapshot"
       className={
-        isSide
-          ? "relative z-[2] flex h-[calc(822px*var(--s))] w-[calc(396px*var(--s))] shrink-0 flex-col justify-between overflow-hidden border border-[#2e3233] bg-[#1c1f20]"
-          : "relative flex h-full max-h-[100dvh] w-full max-w-[400px] flex-col justify-between overflow-y-auto border-l border-[#2e3233] bg-[#1c1f20] shadow-[0_0_50px_rgba(0,0,0,0.65)]"
+        isDocked
+          ? "relative z-20 flex h-full w-full flex-col justify-between overflow-y-auto border-l border-[#2e3233] bg-[#141718] shadow-[-18px_0_45px_rgba(0,0,0,0.45)]"
+          : "relative flex h-full max-h-[100dvh] w-full max-w-[400px] flex-col justify-between overflow-y-auto border-l border-[#2e3233] bg-[#141718] shadow-[0_0_50px_rgba(0,0,0,0.7)]"
       }
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-        boxShadow: isSide
-          ? `0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.48)`
-          : undefined,
       }}
     >
-      {/* Top Formal Header Band (inspired by clean circular-portrait resume layout) */}
-      <div className="relative overflow-hidden border-b border-[#2e3233] bg-[#171a1b]">
-        {/* Subtle decorative curved corner band matching the theme */}
+      {/* Top Formal Header Band — fills top of the right blackspace column */}
+      <div className="relative shrink-0 overflow-hidden border-b border-[#262a2c] bg-[#111314]">
+        {/* Subtle decorative curved red accent echoing demo templates */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 rounded-full bg-[#d62223]/[0.14]"
-          style={{ width: px(150), height: px(150) }}
+          className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#d62223]/[0.14]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-full bg-[#d62223]"
-          style={{ width: px(3) }}
+          className="pointer-events-none absolute top-0 left-0 h-full w-[3px] bg-[#d62223]"
         />
 
-        {/* Collapse / Close Button */}
+        {/* Minimize / Close Button */}
         <button
           type="button"
           onClick={onClose}
-          aria-label={isSide ? "Minimize resume panel" : "Close resume panel"}
-          title={isSide ? "Minimize resume" : "Close"}
-          className="absolute z-10 flex items-center justify-center rounded text-[#8e9294] transition-colors duration-150 hover:bg-[#25292b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-          style={{
-            top: px(12),
-            right: px(12),
-            width: px(28),
-            height: px(28),
-          }}
+          aria-label={isDocked ? "Minimize resume panel" : "Close resume panel"}
+          title={isDocked ? "Minimize resume" : "Close"}
+          className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded text-[#8e9294] transition-colors duration-150 hover:bg-[#222628] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
         >
-          {isSide ? (
-            <PanelRightClose
-              style={{ width: px(15), height: px(15) }}
-              strokeWidth={1.7}
-            />
+          {isDocked ? (
+            <PanelRightClose className="h-4 w-4" strokeWidth={1.7} />
           ) : (
-            <X style={{ width: px(17), height: px(17) }} strokeWidth={1.8} />
+            <X className="h-4 w-4" strokeWidth={1.8} />
           )}
         </button>
 
         {/* Circular Formal White-Background Photo + Name */}
-        <div
-          className="relative flex items-center"
-          style={{
-            padding: `${px(22)} ${px(22)} ${px(18)}`,
-            gap: px(16),
-          }}
-        >
-          <div
-            className="relative shrink-0 overflow-hidden rounded-full bg-[#e9e9e6]"
-            style={{
-              width: px(86),
-              height: px(86),
-              boxShadow: `0 0 0 ${px(2)} rgba(235,235,232,0.82), 0 ${px(6)} ${px(18)} rgba(0,0,0,0.45)`,
-            }}
-          >
+        <div className="relative flex items-center gap-4 px-5 pt-5 pb-4 xl:px-6 xl:pt-6">
+          <div className="relative h-[78px] w-[78px] shrink-0 overflow-hidden rounded-full bg-[#e9e9e6] shadow-[0_6px_18px_rgba(0,0,0,0.48)] ring-2 ring-[#ebeae7]/85 xl:h-[90px] xl:w-[90px]">
             <Image
               src={PROFILE_DATA.portraitOriginal}
               alt="Atia Sanjida formal portrait"
@@ -175,133 +141,62 @@ export function AboutMiniResume({
             />
           </div>
 
-          <div className="min-w-0 pr-5">
-            <h2
-              className="truncate font-bold tracking-[-0.02em] text-white"
-              style={{ fontSize: px(23), lineHeight: px(27) }}
-            >
+          <div className="min-w-0 pr-6">
+            <h2 className="truncate text-[21px] font-bold leading-tight tracking-[-0.02em] text-white xl:text-[24px]">
               {PROFILE_DATA.name}
             </h2>
-            <p
-              className="font-medium text-[#d62223]"
-              style={{
-                fontSize: px(11.5),
-                lineHeight: px(16),
-                marginTop: px(3),
-              }}
-            >
+            <p className="mt-1 text-[11.5px] font-medium leading-snug text-[#d62223] xl:text-[12.5px]">
               Co-Founder, Foxbat Intelligence
             </p>
-            <p
-              className="text-[#8e9294]"
-              style={{
-                fontSize: px(11),
-                lineHeight: px(15),
-                marginTop: px(2),
-              }}
-            >
+            <p className="mt-0.5 text-[11px] leading-snug text-[#8e9294] xl:text-[11.5px]">
               B.Sc. in ICE · BAUET
             </p>
           </div>
         </div>
 
         {/* Contact Block: ONLY Phone, Email, Location */}
-        <div
-          className="border-t border-[#262a2c] bg-[#141718]/75"
-          style={{
-            padding: `${px(10)} ${px(22)}`,
-            display: "flex",
-            flexDirection: "column",
-            gap: px(5),
-          }}
-        >
+        <div className="flex flex-col gap-1.5 border-t border-[#222628] bg-[#0e1011]/80 px-5 py-3 xl:px-6">
           <a
             href={`tel:${PROFILE_DATA.phone.replace(/[^+\d]/g, "")}`}
-            className="inline-flex items-center text-[#c7cbcd] transition-colors hover:text-white"
-            style={{ fontSize: px(11.5), lineHeight: px(16), gap: px(8) }}
+            className="inline-flex items-center gap-2.5 text-[12px] leading-snug text-[#cfd3d5] transition-colors hover:text-white"
           >
-            <Phone
-              className="shrink-0 text-[#d62223]"
-              style={{ width: px(12), height: px(12) }}
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
+            <Phone className="h-3.5 w-3.5 shrink-0 text-[#d62223]" strokeWidth={1.8} aria-hidden="true" />
             <span>{PROFILE_DATA.phone}</span>
           </a>
           <a
             href={`mailto:${PROFILE_DATA.email}`}
-            className="inline-flex items-center text-[#c7cbcd] transition-colors hover:text-white"
-            style={{ fontSize: px(11.5), lineHeight: px(16), gap: px(8) }}
+            className="inline-flex items-center gap-2.5 text-[12px] leading-snug text-[#cfd3d5] transition-colors hover:text-white"
           >
-            <Mail
-              className="shrink-0 text-[#d62223]"
-              style={{ width: px(12), height: px(12) }}
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[#d62223]" strokeWidth={1.8} aria-hidden="true" />
             <span className="truncate">{PROFILE_DATA.email}</span>
           </a>
-          <div
-            className="inline-flex items-center text-[#a6aaac]"
-            style={{ fontSize: px(11.5), lineHeight: px(16), gap: px(8) }}
-          >
-            <MapPin
-              className="shrink-0 text-[#d62223]"
-              style={{ width: px(12), height: px(12) }}
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
+          <div className="inline-flex items-center gap-2.5 text-[12px] leading-snug text-[#a6aaac]">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d62223]" strokeWidth={1.8} aria-hidden="true" />
             <span>{PROFILE_DATA.location}</span>
           </div>
         </div>
       </div>
 
-      {/* Main Compact Resume Body: What I Can Do, Skills, Experience */}
-      <div
-        className="flex flex-1 flex-col justify-between"
-        style={{ padding: `${px(18)} ${px(22)}`, gap: px(14) }}
-      >
+      {/* Main Resume Body: What I Can Do, Skills, Experience */}
+      <div className="flex flex-1 flex-col justify-between gap-4 px-5 py-4 xl:gap-5 xl:px-6 xl:py-5">
         {/* 1. What I Can Do */}
         <section aria-label="What I can do">
-          <div
-            className="flex items-center"
-            style={{ gap: px(8), marginBottom: px(9) }}
-          >
-            <span
-              className="inline-block rounded-full bg-[#d62223]"
-              style={{ width: px(6), height: px(6) }}
-            />
-            <h3
-              className="font-bold uppercase tracking-[0.1em] text-white"
-              style={{ fontSize: px(11.5), lineHeight: px(15) }}
-            >
+          <div className="mb-2.5 flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-white xl:text-[11.5px]">
               What I Can Do
             </h3>
-            <span className="h-[1px] flex-1 bg-[#2e3233]" />
+            <span className="h-[1px] flex-1 bg-[#262a2c]" />
           </div>
 
-          <ul
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: px(7),
-            }}
-          >
+          <ul className="flex flex-col gap-2">
             {CAPABILITIES.map((cap) => (
-              <li
-                key={cap.title}
-                className="flex items-start"
-                style={{ gap: px(8) }}
-              >
+              <li key={cap.title} className="flex items-start gap-2">
                 <span
                   aria-hidden="true"
-                  className="mt-[0.42em] inline-block shrink-0 rounded-full bg-[#d62223]/80"
-                  style={{ width: px(4), height: px(4) }}
+                  className="mt-[6px] inline-block h-1 w-1 shrink-0 rounded-full bg-[#d62223]/85"
                 />
-                <p
-                  className="text-[#9fa3a5]"
-                  style={{ fontSize: px(11.5), lineHeight: px(15.5) }}
-                >
+                <p className="text-[11.5px] leading-[1.45] text-[#9fa3a5] xl:text-[12px]">
                   <strong className="font-semibold text-[#eceeef]">
                     {cap.title}:
                   </strong>{" "}
@@ -312,38 +207,21 @@ export function AboutMiniResume({
           </ul>
         </section>
 
-        {/* 2. Skills (Clean Chips — No Fake Proficiency Bars) */}
+        {/* 2. Skills (Clean Minimal Chips — No Fake Proficiency Bars) */}
         <section aria-label="Core skills">
-          <div
-            className="flex items-center"
-            style={{ gap: px(8), marginBottom: px(9) }}
-          >
-            <span
-              className="inline-block rounded-full bg-[#d62223]"
-              style={{ width: px(6), height: px(6) }}
-            />
-            <h3
-              className="font-bold uppercase tracking-[0.1em] text-white"
-              style={{ fontSize: px(11.5), lineHeight: px(15) }}
-            >
+          <div className="mb-2.5 flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-white xl:text-[11.5px]">
               Skills
             </h3>
-            <span className="h-[1px] flex-1 bg-[#2e3233]" />
+            <span className="h-[1px] flex-1 bg-[#262a2c]" />
           </div>
 
-          <div
-            className="flex flex-wrap"
-            style={{ gap: px(5) }}
-          >
+          <div className="flex flex-wrap gap-1.5">
             {MINI_RESUME_SKILLS.map((skill) => (
               <span
                 key={skill}
-                className="rounded border border-[#2e3233] bg-[#16191a] font-medium text-[#d2d5d7]"
-                style={{
-                  padding: `${px(2.5)} ${px(7)}`,
-                  fontSize: px(10.5),
-                  lineHeight: px(14),
-                }}
+                className="rounded border border-[#2a2e30] bg-[#1a1d1e] px-2 py-0.5 text-[10.5px] font-medium leading-[1.4] text-[#d2d5d7] xl:px-2.5 xl:py-1 xl:text-[11px]"
               >
                 {skill}
               </span>
@@ -353,76 +231,33 @@ export function AboutMiniResume({
 
         {/* 3. Experience Timeline */}
         <section aria-label="Experience">
-          <div
-            className="flex items-center"
-            style={{ gap: px(8), marginBottom: px(9) }}
-          >
-            <span
-              className="inline-block rounded-full bg-[#d62223]"
-              style={{ width: px(6), height: px(6) }}
-            />
-            <h3
-              className="font-bold uppercase tracking-[0.1em] text-white"
-              style={{ fontSize: px(11.5), lineHeight: px(15) }}
-            >
+          <div className="mb-2.5 flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-white xl:text-[11.5px]">
               Experience
             </h3>
-            <span className="h-[1px] flex-1 bg-[#2e3233]" />
+            <span className="h-[1px] flex-1 bg-[#262a2c]" />
           </div>
 
-          <div
-            className="relative border-l border-[#2e3233]"
-            style={{
-              marginLeft: px(3),
-              paddingLeft: px(14),
-              display: "flex",
-              flexDirection: "column",
-              gap: px(11),
-            }}
-          >
+          <div className="relative ml-1 flex flex-col gap-3 border-l border-[#2a2e30] pl-3.5 xl:gap-3.5">
             {MINI_RESUME_EXPERIENCE.map((item) => (
               <div key={item.org} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute rounded-full bg-[#d62223]"
-                  style={{
-                    width: px(7),
-                    height: px(7),
-                    left: isSide ? "calc(-18px * var(--s))" : "-18px",
-                    top: px(4.5),
-                  }}
+                  className="absolute -left-[18px] top-[5px] h-[7px] w-[7px] rounded-full bg-[#d62223]"
                 />
-                <div
-                  className="flex items-baseline justify-between"
-                  style={{ gap: px(8) }}
-                >
-                  <p
-                    className="font-bold text-white"
-                    style={{ fontSize: px(12), lineHeight: px(16) }}
-                  >
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="text-[12px] font-bold leading-snug text-white xl:text-[12.5px]">
                     {item.role}
                   </p>
-                  <span
-                    className="shrink-0 font-medium text-[#d62223]"
-                    style={{ fontSize: px(10), lineHeight: px(14) }}
-                  >
+                  <span className="shrink-0 text-[10px] font-medium text-[#d62223] xl:text-[10.5px]">
                     {item.period}
                   </span>
                 </div>
-                <p
-                  className="font-medium text-[#c7cbcd]"
-                  style={{ fontSize: px(10.8), lineHeight: px(14) }}
-                >
+                <p className="text-[11px] font-medium leading-snug text-[#c7cbcd] xl:text-[11.5px]">
                   {item.org}
                 </p>
-                <p
-                  className="text-[#8e9294]"
-                  style={{
-                    fontSize: px(10.6),
-                    lineHeight: px(14.5),
-                    marginTop: px(2),
-                  }}
-                >
+                <p className="mt-0.5 text-[10.8px] leading-[1.42] text-[#8e9294] xl:text-[11.2px]">
                   {item.summary}
                 </p>
               </div>
@@ -432,26 +267,13 @@ export function AboutMiniResume({
       </div>
 
       {/* Bottom Compact Action Bar */}
-      <div
-        className="border-t border-[#2e3233] bg-[#171a1b]"
-        style={{ padding: `${px(12)} ${px(22)}` }}
-      >
+      <div className="shrink-0 border-t border-[#262a2c] bg-[#111314] px-5 py-3 xl:px-6 xl:py-3.5">
         <a
           href={PROFILE_DATA.cvUrl}
           download="Atia_Sanjida_CV.pdf"
-          className="flex w-full items-center justify-center rounded border border-[#d62223]/70 bg-[#d62223]/15 font-medium text-white transition-colors duration-150 hover:bg-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-          style={{
-            gap: px(7),
-            padding: `${px(7)} ${px(12)}`,
-            fontSize: px(12),
-            lineHeight: px(16),
-          }}
+          className="flex w-full items-center justify-center gap-2 rounded border border-[#d62223]/75 bg-[#d62223]/15 px-3 py-2 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
         >
-          <Download
-            style={{ width: px(13), height: px(13) }}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
+          <Download className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
           <span>Download Full CV</span>
         </a>
       </div>

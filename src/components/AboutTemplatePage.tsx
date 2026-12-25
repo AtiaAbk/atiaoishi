@@ -25,11 +25,13 @@ import { PROFILE_DATA } from "@/data/profile";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
-const BASE_RESUME_WIDTH = 396;
-const BASE_RESUME_GAP = 28;
 const NAVBAR_HEIGHT = 56;
 const DESKTOP_BREAKPOINT = 768;
 const WIDE_ASPECT_THRESHOLD = 3 / 4;
+
+function computeDockedResumeWidth(vw: number): number {
+  return Math.max(296, Math.min(440, Math.round(vw * 0.244)));
+}
 
 type LucideIconComponent = React.ComponentType<{
   className?: string;
@@ -120,11 +122,9 @@ function RedditBrandIcon({ className }: { className?: string }) {
   );
 }
 
-function computeDesktopScale(vw: number, vh: number, includeResume: boolean): number {
-  const baseWidth = includeResume
-    ? BASE_CARD_WIDTH + BASE_RESUME_GAP + BASE_RESUME_WIDTH
-    : BASE_CARD_WIDTH;
-  const widthScale = (vw - 56) / baseWidth;
+function computeDesktopScale(vw: number, vh: number, dockedResumeWidth: number): number {
+  const stageWidth = vw - dockedResumeWidth;
+  const widthScale = (stageWidth - 48) / BASE_CARD_WIDTH;
   const heightScale = (vh - NAVBAR_HEIGHT - 36) / BASE_CARD_HEIGHT;
   return Math.max(0.2, Math.min(1, widthScale, heightScale));
 }
@@ -134,10 +134,12 @@ export function AboutTemplatePage() {
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
     isWideAspect: boolean;
+    dockedResumeWidth: number;
     scale: number;
   }>({
     isDesktop: false,
     isWideAspect: false,
+    dockedResumeWidth: 0,
     scale: 1,
   });
   const [resumeMinimized, setResumeMinimized] = useState(false);
@@ -150,6 +152,7 @@ export function AboutTemplatePage() {
       const isDesktop = vw >= DESKTOP_BREAKPOINT;
       const isWideAspect = vw / Math.max(1, vh) > WIDE_ASPECT_THRESHOLD;
       const showSide = isDesktop && isWideAspect && !resumeMinimized;
+      const dockedResumeWidth = showSide ? computeDockedResumeWidth(vw) : 0;
 
       if (isWideAspect) {
         setResumeDrawerOpen(false);
@@ -158,7 +161,8 @@ export function AboutTemplatePage() {
       setViewportState({
         isDesktop,
         isWideAspect,
-        scale: isDesktop ? computeDesktopScale(vw, vh, showSide) : 1,
+        dockedResumeWidth,
+        scale: isDesktop ? computeDesktopScale(vw, vh, dockedResumeWidth) : 1,
       });
     };
 
@@ -167,7 +171,7 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, [resumeMinimized]);
 
-  const { isDesktop, isWideAspect, scale } = viewportState;
+  const { isDesktop, isWideAspect, dockedResumeWidth, scale } = viewportState;
   const showSideResume = isDesktop && isWideAspect && !resumeMinimized;
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
@@ -177,7 +181,7 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-[56px] text-white md:h-screen md:overflow-hidden md:pt-[56px]"
+      className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#282828] pt-[56px] text-white md:h-screen md:flex-row md:overflow-hidden"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -267,13 +271,10 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Stage Wrapper: Centers About Card (+ Side Mini-Resume when screen ratio > 3:4) */}
+      {/* Left Stage (~75.6% when side resume is open): Keeps original About card centered at its exact proportions */}
       <div
-        className="relative z-10 flex w-full flex-col md:w-auto md:flex-row md:items-center md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
-        style={{
-          ...scaleVarStyle,
-          gap: showSideResume ? `calc(${BASE_RESUME_GAP}px * var(--s))` : undefined,
-        }}
+        className="relative z-10 flex w-full flex-1 items-center justify-center md:h-full md:min-w-0 md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
+        style={scaleVarStyle}
       >
         {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
         <div className="relative flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center">
@@ -560,16 +561,20 @@ export function AboutTemplatePage() {
           </div>
         </main>
         </div>
+      </div>
 
-        {/* D. Compact Professional Mini-Resume Panel (auto-shown side-by-side when viewport ratio > 3:4) */}
-        {showSideResume && (
+      {/* Right Full-Height Docked Mini-Resume Column (~24.4% blackspace slot when screen ratio > 3:4) */}
+      {showSideResume && (
+        <div
+          className="relative z-20 shrink-0 md:h-full"
+          style={{ width: `${dockedResumeWidth}px` }}
+        >
           <AboutMiniResume
-            mode="side"
-            scale={scale}
+            mode="docked"
             onClose={() => setResumeMinimized(true)}
           />
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Minimized Resume Toggle Button (shown when viewport ratio <= 3:4 or manually minimized) */}
       {!showSideResume && (
