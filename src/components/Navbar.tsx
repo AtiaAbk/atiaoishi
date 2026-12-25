@@ -45,9 +45,9 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               alt="A"
               width={714}
               height={686}
-              className="h-[1.25rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.05rem]"
+              className="h-[1.65rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.05rem]"
             />
-            <span className="ml-[3px] font-sans text-[1.12rem] font-extrabold uppercase leading-none tracking-[0.02em] sm:ml-[5px] sm:text-[1.72rem]">
+            <span className="ml-[4px] font-sans text-[1.4rem] font-extrabold uppercase leading-none tracking-[0.02em] sm:ml-[5px] sm:text-[1.72rem]">
               <span className="bg-gradient-to-b from-white via-[#d4d8de] to-[#7b818a] bg-clip-text text-transparent transition-opacity duration-200 group-hover:opacity-90">
                 T
               </span>
@@ -60,8 +60,8 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
             </span>
           </Link>
 
-          {/* Always-Visible Single-Line Menu Links Matching About Page Position */}
-          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-6 md:gap-7 lg:gap-8">
+          {/* Desktop / Tablet Single-Line Right-Aligned Menu Links (matching About page position) */}
+          <div className="hidden shrink-0 items-center justify-end md:flex md:gap-7 lg:gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
               return (
@@ -69,7 +69,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap pb-1 text-[8px] font-medium uppercase tracking-[0.01em] transition-colors duration-200 sm:text-[12.5px] sm:tracking-[0.08em] ${
+                  className={`relative whitespace-nowrap pb-1 text-[12.5px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
                     isActive
                       ? "text-[#e85c3f]"
                       : "text-[#c8ccd2] hover:text-white"
@@ -83,14 +83,51 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)] sm:h-[2px]"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#d63e38] via-[#e8643c] to-[#d63e38] shadow-[0_0_8px_rgba(232,100,60,0.75)]"
                     />
                   )}
                 </Link>
               );
             })}
           </div>
+
+          {/* Mobile Menu Toggle Button (< 768px) */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#1a1a1c]/85 text-white backdrop-blur-md transition-colors duration-200 hover:border-[#d63e38] hover:text-[#e85c3f] md:hidden"
+          >
+            {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+          </button>
         </nav>
+
+        {/* Mobile Dropdown Menu Drawer (< 768px) */}
+        {mobileOpen && (
+          <div className="mt-3 rounded-2xl border border-white/10 bg-[#1a1a1c]/95 p-3 shadow-[0_20px_45px_rgba(0,0,0,0.65)] backdrop-blur-md md:hidden">
+            <div className="grid grid-cols-2 gap-1.5">
+              {NAV_ITEMS.map((item) => {
+                const isActive = currentPath === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[#d63e38]/15 text-[#e85c3f]"
+                        : "text-[#c8ccd2] hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </motion.header>
     );
   }
