@@ -251,7 +251,7 @@ export function AboutTemplatePage() {
 
       {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
       <div
-        className="relative z-10 flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center"
+        className="relative z-10 flex w-full flex-col md:h-[calc(885px*var(--s))] md:w-[calc(1120px*var(--s))] md:flex-row md:items-center md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
         style={scaleVarStyle}
       >
         {/* A. Sidebar: Base 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
@@ -352,7 +352,7 @@ export function AboutTemplatePage() {
         {/* B. Photo Card: Base 451px wide x 885px tall on desktop, native 1598x2000 original portrait */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[calc(885px*var(--s))] md:min-h-0 md:w-[calc(451px*var(--s))] md:shrink-0"
+          className="group/photo order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:min-h-[520px] md:order-2 md:h-[calc(885px*var(--s))] md:min-h-0 md:w-[calc(451px*var(--s))] md:shrink-0"
           style={
             isDesktop
               ? {
@@ -383,44 +383,58 @@ export function AboutTemplatePage() {
             className="absolute inset-0 z-[1] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
           />
 
-          {/* Layer 2: Full-Edge Studio Vignette + Side Edge Fades + Solid Bottom Fade into #171a1b */}
+          {/* Layer 2: Seamless Bottom Fade (on top), Side Edge Fades & Studio Vignette all converging to #0b0d0e */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-[2px] z-[2]"
             style={{
               background: [
-                "linear-gradient(to right, rgba(17,19,20,0.85) 0%, rgba(17,19,20,0.28) 9%, rgba(17,19,20,0) 22%, rgba(17,19,20,0) 76%, rgba(17,19,20,0.38) 89%, #141617 100%)",
+                "linear-gradient(to bottom, rgba(11,13,14,0) 44%, rgba(11,13,14,0.34) 55%, rgba(11,13,14,0.74) 65%, rgba(11,13,14,0.94) 75%, #0b0d0e 82%, #0b0d0e 100%)",
+                "linear-gradient(to right, rgba(11,13,14,0.88) 0%, rgba(11,13,14,0.28) 9%, rgba(11,13,14,0) 22%, rgba(11,13,14,0) 76%, rgba(11,13,14,0.38) 89%, #0b0d0e 100%)",
                 "radial-gradient(ellipse 78% 68% at 50% 34%, rgba(10,12,13,0) 42%, rgba(10,12,13,0.48) 74%, #0b0d0e 100%)",
-                "linear-gradient(to bottom, rgba(23,26,27,0) 44%, rgba(23,26,27,0.38) 55%, rgba(23,26,27,0.78) 65%, rgba(23,26,27,0.96) 75%, #171a1b 82%, #171a1b 100%)",
               ].join(", "),
             }}
           />
-          {/* Solid bottom seal preventing any 1px subpixel image bleed across zoom/DPR levels */}
+          {/* Color-matched bottom seal (#0b0d0e == gradient bottom) eliminating any 1px subpixel image bleed */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-[2px] -bottom-[2px] z-[2] h-[16px] bg-[#171a1b]"
+            className="pointer-events-none absolute -inset-x-[2px] -bottom-[2px] z-[2] h-[14px] bg-[#0b0d0e] md:h-[calc(14px*var(--s))]"
           />
 
-          {/* Layer 3: Name, Red Handle & Social Icons above dark gradient */}
-          <div className="relative z-[3] px-6 pt-10 pb-10 text-center md:px-[calc(24px*var(--s))] md:pt-[calc(40px*var(--s))] md:pb-[calc(48px*var(--s))]">
-            <h2 className="text-[32px] font-bold leading-tight tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-[calc(40px*var(--s))]">
+          {/* Layer 3: Name, Red Handle & Social Icons above dark gradient — fully proportional to --s */}
+          <div className="relative z-[3] px-6 pt-7 pb-10 text-center text-[16px] leading-[24px] md:px-[calc(28px*var(--s))] md:pt-[calc(28px*var(--s))] md:pb-[calc(40px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
+            <h2
+              className="text-[36px] font-bold leading-[1.1] tracking-[-0.015em] text-white md:text-[calc(46px*var(--s))] md:leading-[calc(50px*var(--s))]"
+              style={{
+                textShadow: isDesktop
+                  ? `0 ${2 * scale}px ${12 * scale}px rgba(0,0,0,0.75)`
+                  : "0 2px 12px rgba(0,0,0,0.75)",
+              }}
+            >
               {PROFILE_DATA.name}
             </h2>
-            <p className="mt-2 text-[14px] font-medium tracking-[0.02em] text-[#e12728] drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] md:mt-[calc(8px*var(--s))] md:text-[calc(16px*var(--s))]">
+            <p
+              className="mt-2 text-[14.5px] font-medium leading-[20px] tracking-[0.02em] text-[#e12728] md:mt-[calc(8px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(22px*var(--s))]"
+              style={{
+                textShadow: isDesktop
+                  ? `0 ${1 * scale}px ${8 * scale}px rgba(0,0,0,0.65)`
+                  : "0 1px 8px rgba(0,0,0,0.65)",
+              }}
+            >
               {aboutPage.handle}
             </p>
 
             {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (red hover) */}
-            <div className="mt-5 flex items-center justify-center gap-6 md:mt-[calc(20px*var(--s))] md:gap-[calc(24px*var(--s))]">
+            <div className="mt-4 flex items-center justify-center gap-5 md:mt-[calc(18px*var(--s))] md:gap-[calc(22px*var(--s))]">
               <a
                 href={PROFILE_DATA.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:rounded-[calc(4px*var(--s))] md:p-[calc(2px*var(--s))]"
               >
-                <LinkedInIcon className="h-[16px] w-[16px] md:h-[calc(18px*var(--s))] md:w-[calc(18px*var(--s))]" />
+                <LinkedInIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.github}
@@ -428,9 +442,9 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:rounded-[calc(4px*var(--s))] md:p-[calc(2px*var(--s))]"
               >
-                <GitHubBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
+                <GitHubBrandIcon className="h-[18px] w-[18px] md:h-[calc(20px*var(--s))] md:w-[calc(20px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.facebook}
@@ -438,9 +452,9 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:rounded-[calc(4px*var(--s))] md:p-[calc(2px*var(--s))]"
               >
-                <FacebookBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
+                <FacebookBrandIcon className="h-[18px] w-[18px] md:h-[calc(20px*var(--s))] md:w-[calc(20px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.reddit}
@@ -448,28 +462,37 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Reddit"
                 title="Reddit"
-                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:p-[calc(4px*var(--s))]"
+                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] md:rounded-[calc(4px*var(--s))] md:p-[calc(2px*var(--s))]"
               >
-                <RedditBrandIcon className="h-[17px] w-[17px] md:h-[calc(19px*var(--s))] md:w-[calc(19px*var(--s))]" />
+                <RedditBrandIcon className="h-[18px] w-[18px] md:h-[calc(20px*var(--s))] md:w-[calc(20px*var(--s))]" />
               </a>
             </div>
           </div>
         </section>
 
         {/* C. Right Content Panel: Base 573px wide x 822px tall on desktop */}
-        <main className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:h-[calc(822px*var(--s))] md:w-[calc(573px*var(--s))] md:flex-none md:px-[calc(56px*var(--s))] md:py-[calc(48px*var(--s))]">
+        <main
+          className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:h-[calc(822px*var(--s))] md:w-[calc(573px*var(--s))] md:flex-none md:px-[calc(56px*var(--s))] md:py-[calc(48px*var(--s))]"
+          style={
+            isDesktop
+              ? {
+                  boxShadow: `0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.45)`,
+                }
+              : undefined
+          }
+        >
           {/* 1. Heading (capital A) */}
-          <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[calc(52px*var(--s))]">
+          <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[calc(52px*var(--s))] md:leading-[calc(55px*var(--s))]">
             About me
           </h1>
 
           {/* 2. Red italic line separated by slashes */}
-          <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))]">
+          <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
             {aboutPage.subtitleLine}
           </p>
 
           {/* 3. Exact Biography Paragraph */}
-          <p className="mt-6 text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[1.76]">
+          <p className="mt-6 text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(26.4px*var(--s))]">
             {aboutPage.paragraph}
           </p>
 
@@ -477,7 +500,7 @@ export function AboutTemplatePage() {
           <div className="mt-5 md:mt-[calc(20px*var(--s))]">
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:gap-[calc(10px*var(--s))] md:text-[calc(15px*var(--s))]"
+              className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:gap-[calc(10px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(22px*var(--s))]"
             >
               <Mail
                 className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223] md:h-[calc(18px*var(--s))] md:w-[calc(18px*var(--s))]"
@@ -502,10 +525,10 @@ export function AboutTemplatePage() {
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white md:mt-[calc(12px*var(--s))] md:text-[calc(19px*var(--s))]">
+                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white md:mt-[calc(12px*var(--s))] md:text-[calc(19px*var(--s))] md:leading-[calc(26px*var(--s))]">
                     {card.title}
                   </h2>
-                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] md:mt-[calc(6px*var(--s))] md:text-[calc(14px*var(--s))]">
+                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] md:mt-[calc(6px*var(--s))] md:text-[calc(14px*var(--s))] md:leading-[calc(22px*var(--s))]">
                     {card.text}
                   </p>
                 </div>

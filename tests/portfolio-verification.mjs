@@ -155,7 +155,7 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
   // Required palette, typography, and absence of template placeholder strings
   for (const token of [
     "#1c1f20",
-    "#171a1b",
+    "#0b0d0e",
     "#d62223",
     "#282828",
     "#2e3233",
