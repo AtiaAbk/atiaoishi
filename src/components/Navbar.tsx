@@ -72,10 +72,10 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap pb-1 text-[12.5px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
+                  className={`relative whitespace-nowrap pb-1 text-[12.5px] font-medium uppercase tracking-[0.08em] transition-all duration-200 ${
                     isActive
                       ? "text-[#e85c3f]"
-                      : "text-[#c8ccd2] hover:text-white"
+                      : "text-[#6d7279] hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                   }`}
                   style={{
                     fontFamily: '"Inter", "Roboto", sans-serif',
@@ -121,7 +121,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
                     className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
                       isActive
                         ? "bg-[#d63e38]/15 text-[#e85c3f]"
-                        : "text-[#c8ccd2] hover:bg-white/5 hover:text-white"
+                        : "text-[#787d85] hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     {item.label}
