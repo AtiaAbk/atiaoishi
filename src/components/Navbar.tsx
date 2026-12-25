@@ -17,13 +17,91 @@ export const NAV_ITEMS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }) {
   const prefersReducedMotion = useReducedMotion();
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const normalizePath = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
   const currentPath = normalizePath(pathname);
+
+  if (variant === "hero") {
+    return (
+      <motion.header
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[1440px] px-6 pt-5 sm:px-10 sm:pt-7 lg:px-16"
+      >
+        <nav aria-label="Primary Navigation" className="flex items-center justify-between">
+          {/* Bold Maroon Wordmark */}
+          <Link
+            href="/"
+            aria-label="Atia Sanjida Oishi — Home"
+            className="font-sans text-[1.65rem] font-extrabold tracking-tight text-[#b3263d] transition-colors duration-200 hover:text-[#d0344e] focus:outline-none sm:text-[1.85rem]"
+          >
+            Atia
+          </Link>
+
+          {/* Clean Transparent Right-Aligned Menu */}
+          <div className="hidden items-center gap-7 lg:flex xl:gap-8">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentPath === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-[14px] font-semibold tracking-[0.01em] transition-colors duration-200 ${
+                    isActive ? "text-white" : "text-[#d0d4da] hover:text-[#d0344e]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#1b1e21]/80 text-white backdrop-blur-sm transition hover:border-[#b3263d]/70 lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </nav>
+
+        {/* Responsive Mobile Drawer */}
+        {mobileOpen && (
+          <div className="mt-3 rounded-2xl border border-white/10 bg-[#1a1d20]/95 p-4 shadow-2xl backdrop-blur-md lg:hidden">
+            <div className="grid grid-cols-2 gap-1.5">
+              {NAV_ITEMS.map((item) => {
+                const isActive = currentPath === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                      isActive
+                        ? "bg-[#8e1d2f]/25 text-white"
+                        : "text-[#c7cbd1] hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </motion.header>
+    );
+  }
 
   return (
     <motion.header
