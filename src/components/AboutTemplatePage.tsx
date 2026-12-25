@@ -28,13 +28,14 @@ const LEFT_NAME_LETTERS = ["A", "T", "I", "A"] as const;
 const RIGHT_NAME_LETTERS = ["S", "A", "N", "J", "I", "D", "A"] as const;
 
 const EMBOSSED_LETTER_STYLE: React.CSSProperties = {
-  fontFamily: '"Roboto", sans-serif',
-  color: "#2d2d2d",
-  textShadow: [
-    "-1px -1px 0px rgba(255, 255, 255, 0.08)",
-    "1px 1px 0px rgba(18, 18, 18, 0.95)",
-    "3px 4px 8px rgba(0, 0, 0, 0.52)",
-  ].join(", "),
+  fontFamily: 'var(--font-manrope), "Manrope", "Roboto", sans-serif',
+  fontWeight: 800,
+  backgroundImage: "linear-gradient(155deg, #3c3c3c 0%, #282828 52%, #1b1b1b 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+  WebkitTextFillColor: "transparent",
+  filter: "drop-shadow(-1px -1px 0px rgba(255,255,255,0.06)) drop-shadow(2px 4px 6px rgba(10,10,10,0.68))",
 };
 
 type LucideIconComponent = React.ComponentType<{
@@ -186,16 +187,16 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-10 text-white md:h-screen md:overflow-hidden md:pt-6"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-12 text-white md:h-screen md:overflow-hidden md:pt-8"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
-      {/* Ultra-minimal fully transparent top text-only menu: right-aligned, single line, small, no red underline */}
+      {/* Classic transparent uppercase right-aligned developer portfolio menu (matching reference proportions) */}
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-4 whitespace-nowrap px-5 py-3 md:gap-5 md:px-7"
+        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-4 whitespace-nowrap px-5 py-4 sm:gap-6 md:gap-7 md:px-10 md:py-5 lg:gap-8 lg:px-14"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === "/about";
@@ -204,12 +205,18 @@ export function AboutTemplatePage() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`font-medium tracking-[0.04em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
+              className={`uppercase transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
                 isActive
                   ? "text-white"
-                  : "text-[#8e9294] hover:text-white"
+                  : "text-[#9a9e9f] hover:text-white"
               }`}
-              style={{ fontSize: "11px", lineHeight: "14px" }}
+              style={{
+                fontFamily: '"Inter", "Roboto", sans-serif',
+                fontSize: "12.5px",
+                fontWeight: 500,
+                letterSpacing: "0.08em",
+                lineHeight: "16px",
+              }}
             >
               {item.label}
             </Link>
@@ -298,18 +305,18 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Desktop-only embossed vertical background name letters: ATIA (bigger, sharp) / SANJIDA (smaller, balanced) */}
+      {/* Desktop-only embossed vertical background name letters fused with background layer */}
       {showSideNameLetters && (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-between py-[9vh] select-none"
+            className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[9vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
             {LEFT_NAME_LETTERS.map((letter, idx) => (
               <span
                 key={`left-${idx}`}
-                className="font-bold leading-none"
+                className="leading-none"
                 style={{
                   ...EMBOSSED_LETTER_STYLE,
                   fontSize: `${leftLetterSize}px`,
@@ -322,13 +329,13 @@ export function AboutTemplatePage() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-between pt-[10vh] pb-[9vh] select-none"
+            className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[11vh] pb-[9vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
               <span
                 key={`right-${idx}`}
-                className="font-bold leading-none"
+                className="leading-none"
                 style={{
                   ...EMBOSSED_LETTER_STYLE,
                   fontSize: `${rightLetterSize}px`,
