@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp, Facebook, Github, Linkedin, Mail } from "lucide-react";
@@ -24,7 +24,6 @@ const SOCIAL_ITEMS = [
 
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
-  const [sigKey, setSigKey] = useState(0);
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -82,114 +81,18 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Real signature PNG revealed via exact pen-order SVG mask: A -> t -> i -> a -> dot -> swoosh */}
-          <button
-            type="button"
-            onClick={() => setSigKey((k) => k + 1)}
-            title="Replay signature animation"
-            aria-label="Atia Sanjida signature"
-            className="group cursor-pointer self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:self-auto"
-          >
-            <svg
-              key={sigKey}
-              viewBox="0 0 1054 851"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="h-14 w-auto drop-shadow-[0_0_14px_rgba(214,62,56,0.28)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-16"
-            >
-              <defs>
-                <mask id={`atia-sig-mask-${sigKey}`} maskUnits="userSpaceOnUse">
-                  {/* 1. 'A' — left curl -> bottom belly -> tall peak -> right diagonal -> crossbar */}
-                  <motion.path
-                    d="M84 455 C12 490, 12 630, 88 690 C156 742, 232 612, 236 420 C240 240, 224 115, 220 96 C265 135, 375 280, 488 492 C448 485, 325 438, 225 385"
-                    stroke="white"
-                    strokeWidth={68}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.72, delay: 0.05, ease: [0.32, 0.08, 0.24, 1] }}
-                  />
-                  {/* 2. 't' — tall stem down-right + sweeping crossbar */}
-                  <motion.path
-                    d="M342 26 C400 95, 490 250, 560 412"
-                    stroke="white"
-                    strokeWidth={62}
-                    strokeLinecap="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.34, delay: 0.74, ease: [0.3, 0, 0.25, 1] }}
-                  />
-                  <motion.path
-                    d="M448 318 C515 245, 580 165, 646 112"
-                    stroke="white"
-                    strokeWidth={58}
-                    strokeLinecap="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.24, delay: 1.04, ease: [0.3, 0, 0.25, 1] }}
-                  />
-                  {/* 3. 'i' — stem curving down-right toward 'a' */}
-                  <motion.path
-                    d="M615 100 C660 185, 725 268, 815 245"
-                    stroke="white"
-                    strokeWidth={84}
-                    strokeLinecap="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.24, delay: 1.24, ease: [0.3, 0, 0.25, 1] }}
-                  />
-                  {/* 4. 'a' — bowl loop + right flick tail */}
-                  <motion.path
-                    d="M810 215 C765 145, 775 48, 845 45 C915 42, 955 128, 925 205 C900 262, 832 248, 810 215 M925 182 C965 162, 1000 135, 1028 112"
-                    stroke="white"
-                    strokeWidth={110}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.42, delay: 1.44, ease: [0.3, 0.05, 0.25, 1] }}
-                  />
-                  {/* 5. 'i' dot */}
-                  <motion.circle
-                    cx={570}
-                    cy={66}
-                    r={42}
-                    fill="white"
-                    initial={prefersReducedMotion ? false : { scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.14, delay: 1.84 }}
-                  />
-                  {/* 6. Final slanted underline swoosh (bottom-left up to top-right) */}
-                  <motion.path
-                    d="M240 838 C420 660, 700 380, 1046 102"
-                    stroke="white"
-                    strokeWidth={80}
-                    strokeLinecap="round"
-                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.44, delay: 1.94, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </mask>
-              </defs>
-              <image
-                href="/images/atia-signature-white.png"
-                x="0"
-                y="0"
-                width="1054"
-                height="851"
-                mask={`url(#atia-sig-mask-${sigKey})`}
-              />
-            </svg>
-          </button>
+          {/* Exact original handwritten signature PNG (zero masking or distortion) */}
+          <motion.img
+            src="/images/atia-signature-white.png"
+            alt="Atia Sanjida signature"
+            width={1054}
+            height={851}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+            whileInView={{ opacity: 0.94, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="h-16 w-auto self-start object-contain drop-shadow-[0_0_12px_rgba(214,62,56,0.22)] transition-transform duration-300 hover:scale-[1.03] sm:h-[72px] sm:self-auto"
+          />
         </div>
 
         {/* Bottom hairline bar */}
