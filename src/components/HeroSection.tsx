@@ -23,17 +23,21 @@ export function HeroSection() {
       />
 
       {/* Luminous Circular Backdrop Orb Framed Dead-Center Behind Head/Upper Profile */}
-      <motion.div
+      <div
         aria-hidden="true"
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.65, ease: "easeOut" }}
-        className="pointer-events-none absolute left-1/2 top-[39%] z-[1] h-[250px] w-[250px] -translate-x-1/2 rounded-full sm:top-[28%] sm:h-[380px] sm:w-[380px] lg:left-[59%] lg:top-[8%] lg:h-[540px] lg:w-[540px] xl:h-[600px] xl:w-[600px]"
-        style={{
-          background:
-            "linear-gradient(135deg, #d84b3e 0%, #a82430 34%, rgba(58, 30, 34, 0.52) 66%, rgba(30, 30, 32, 0) 88%)",
-        }}
-      />
+        className="pointer-events-none absolute left-1/2 top-[39%] z-[1] -translate-x-1/2 sm:top-[28%] lg:left-[59%] lg:top-[8%]"
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px] lg:h-[540px] lg:w-[540px] xl:h-[600px] xl:w-[600px]"
+          style={{
+            background:
+              "linear-gradient(135deg, #d84b3e 0%, #a82430 34%, rgba(58, 30, 34, 0.52) 66%, rgba(30, 30, 32, 0) 88%)",
+          }}
+        />
+      </div>
 
       {/* Main Content Stage */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pt-16 sm:px-10 sm:pt-24 lg:px-14 lg:pt-28">
