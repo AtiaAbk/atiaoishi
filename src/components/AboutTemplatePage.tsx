@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import {
   BrainCircuit,
   Briefcase,
@@ -124,7 +125,9 @@ function computeDesktopScale(vw: number, vh: number): number {
 }
 
 export function AboutTemplatePage() {
+  const prefersReducedMotion = useReducedMotion();
   const { aboutPage } = PROFILE_DATA;
+  const smoothEase = [0.22, 1, 0.36, 1] as const;
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
     scale: number;
@@ -481,7 +484,12 @@ export function AboutTemplatePage() {
           />
 
           {/* Layer 3: Name, Red Handle & Social Icons above dark gradient — fully proportional to --s */}
-          <div className="relative z-[3] px-6 pt-7 pb-10 text-center text-[16px] leading-[24px] md:px-[calc(28px*var(--s))] md:pt-[calc(28px*var(--s))] md:pb-[calc(40px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: smoothEase }}
+            className="relative z-[3] px-6 pt-7 pb-10 text-center text-[16px] leading-[24px] md:px-[calc(28px*var(--s))] md:pt-[calc(28px*var(--s))] md:pb-[calc(40px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
+          >
             <h2
               className="text-[36px] font-bold leading-[1.1] tracking-[-0.015em] text-white md:text-[calc(46px*var(--s))] md:leading-[calc(50px*var(--s))]"
               style={{
@@ -546,7 +554,7 @@ export function AboutTemplatePage() {
                 <RedditBrandIcon className="h-[18px] w-[18px] md:h-[calc(20px*var(--s))] md:w-[calc(20px*var(--s))]" />
               </a>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* C. Right Content Panel: Base 573px wide x 822px tall on desktop */}
@@ -561,22 +569,42 @@ export function AboutTemplatePage() {
           }
         >
           {/* 1. Heading (capital A) */}
-          <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[calc(52px*var(--s))] md:leading-[calc(55px*var(--s))]">
+          <motion.h1
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.05, ease: smoothEase }}
+            className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] md:text-[calc(52px*var(--s))] md:leading-[calc(55px*var(--s))]"
+          >
             About me
-          </h1>
+          </motion.h1>
 
           {/* 2. Red line separated by slashes (normal upright font) */}
-          <p className="mt-3 text-[14.5px] not-italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.38, delay: 0.12, ease: smoothEase }}
+            className="mt-3 text-[14.5px] not-italic tracking-[0.01em] text-[#d62223] md:mt-[calc(12px*var(--s))] md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
+          >
             {aboutPage.subtitleLine}
-          </p>
+          </motion.p>
 
           {/* 3. Exact Biography Paragraph (justified alignment) */}
-          <p className="mt-6 text-justify text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(26.4px*var(--s))]">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, delay: 0.18, ease: smoothEase }}
+            className="mt-6 text-justify text-[13.5px] leading-[1.74] text-[#8e9294] md:mt-[calc(24px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(26.4px*var(--s))]"
+          >
             {aboutPage.paragraph}
-          </p>
+          </motion.p>
 
           {/* 4. Directly below: red envelope icon + mailto link */}
-          <div className="mt-5 md:mt-[calc(20px*var(--s))]">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.24, ease: smoothEase }}
+            className="mt-5 md:mt-[calc(20px*var(--s))]"
+          >
             <a
               href={`mailto:${PROFILE_DATA.email}`}
               className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] md:gap-[calc(10px*var(--s))] md:text-[calc(15px*var(--s))] md:leading-[calc(22px*var(--s))]"
@@ -588,29 +616,44 @@ export function AboutTemplatePage() {
               />
               <span>{PROFILE_DATA.email}</span>
             </a>
-          </div>
+          </motion.div>
 
           {/* 5. Thin Divider (#2e3233) */}
-          <hr className="my-7 h-[1px] w-full border-0 bg-[#2e3233] md:my-[calc(28px*var(--s))]" />
+          <motion.hr
+            initial={prefersReducedMotion ? false : { opacity: 0, scaleX: 0.92 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.45, delay: 0.28, ease: smoothEase }}
+            className="my-7 h-[1px] w-full origin-left border-0 bg-[#2e3233] md:my-[calc(28px*var(--s))]"
+          />
 
           {/* 6. 2x2 Grid of 4 cards in template "my services" style (1 col below 768px) */}
           <div className="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2 md:gap-x-[calc(32px*var(--s))] md:gap-y-[calc(28px*var(--s))]">
-            {FOCUS_CARDS.map((card) => {
+            {FOCUS_CARDS.map((card, idx) => {
               const Icon = card.icon;
               return (
-                <div key={card.id}>
+                <motion.div
+                  key={card.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.38,
+                    delay: 0.32 + idx * 0.06,
+                    ease: smoothEase,
+                  }}
+                  className="group"
+                >
                   <Icon
-                    className="h-6 w-6 text-[#d62223] md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
+                    className="h-6 w-6 text-[#d62223] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 md:h-[calc(28px*var(--s))] md:w-[calc(28px*var(--s))]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white md:mt-[calc(12px*var(--s))] md:text-[calc(19px*var(--s))] md:leading-[calc(26px*var(--s))]">
+                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white transition-colors duration-200 group-hover:text-white md:mt-[calc(12px*var(--s))] md:text-[calc(19px*var(--s))] md:leading-[calc(26px*var(--s))]">
                     {card.title}
                   </h2>
-                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] md:mt-[calc(6px*var(--s))] md:text-[calc(14px*var(--s))] md:leading-[calc(22px*var(--s))]">
+                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] transition-colors duration-200 group-hover:text-[#a8acae] md:mt-[calc(6px*var(--s))] md:text-[calc(14px*var(--s))] md:leading-[calc(22px*var(--s))]">
                     {card.text}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
