@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp, Facebook, Github, Linkedin, Mail } from "lucide-react";
@@ -24,6 +24,7 @@ const SOCIAL_ITEMS = [
 
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
+  const [sigKey, setSigKey] = useState(0);
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -81,18 +82,93 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Exact original handwritten signature PNG (zero masking or distortion) */}
-          <motion.img
-            src="/images/atia-signature-white.png"
-            alt="Atia Sanjida signature"
-            width={1054}
-            height={851}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-            whileInView={{ opacity: 0.94, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="h-16 w-auto self-start object-contain drop-shadow-[0_0_12px_rgba(214,62,56,0.22)] transition-transform duration-300 hover:scale-[1.03] sm:h-[72px] sm:self-auto"
-          />
+          {/* Smooth sequential calligraphic signature matched to theme + caption (click to replay) */}
+          <button
+            type="button"
+            onClick={() => setSigKey((k) => k + 1)}
+            title="Replay signature"
+            aria-label="Atia Sanjida signature"
+            className="group flex cursor-pointer flex-col items-start self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:items-end sm:self-auto"
+          >
+            <svg
+              key={sigKey}
+              viewBox="0 0 280 78"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-14 w-auto drop-shadow-[0_0_12px_rgba(214,62,56,0.25)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-16"
+            >
+              <defs>
+                <linearGradient id="atiaFooterSigInk" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                  <stop offset="58%" stopColor="#d4d8de" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#e85c3f" stopOpacity="0.9" />
+                </linearGradient>
+                <linearGradient id="atiaFooterSigLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#d63e38" stopOpacity="0.9" />
+                  <stop offset="65%" stopColor="#e85c3f" stopOpacity="0.75" />
+                  <stop offset="100%" stopColor="#d63e38" stopOpacity="0.1" />
+                </linearGradient>
+              </defs>
+
+              {/* 1. Single continuous flowing calligraphic stroke */}
+              <motion.path
+                d="M18 54 C28 18, 41 10, 46 10 C51 10, 47 46, 54 53 C61 60, 74 28, 84 16 C90 9, 86 44, 93 50 C100 56, 114 31, 121 26 C126 22, 123 47, 130 50 C137 53, 152 30, 164 28 C172 27, 163 48, 173 50 C185 52, 210 24, 232 23 C248 22, 256 35, 266 31"
+                stroke="url(#atiaFooterSigInk)"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
+                whileInView={{ pathLength: 1, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 1.45, ease: [0.3, 0.04, 0.25, 1] }}
+              />
+              {/* 2. Graceful 'A' & 't' crossbar swoosh */}
+              <motion.path
+                d="M28 38 C52 33, 76 29, 108 28"
+                stroke="#d4d8de"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.78 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.36, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* 3. Theme crimson-ember underline flourish */}
+              <motion.path
+                d="M24 64 C84 57, 162 54, 256 59"
+                stroke="url(#atiaFooterSigLine)"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.92 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.75, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* 4. Accent ember 'i' dot */}
+              <motion.circle
+                cx="123"
+                cy="16"
+                r="2.4"
+                fill="#e85c3f"
+                initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.25, delay: 1.55, ease: "easeOut" }}
+              />
+            </svg>
+
+            <motion.span
+              key={`cap-${sigKey}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
+              whileInView={{ opacity: 0.85, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: 1.7 }}
+              className="mt-0.5 font-mono text-[9.5px] tracking-[0.22em] text-portfolio-muted/80 uppercase"
+            >
+              Atia Sanjida · Rajshahi, BD
+            </motion.span>
+          </button>
         </div>
 
         {/* Bottom hairline bar */}
