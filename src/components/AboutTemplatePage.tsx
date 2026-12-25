@@ -200,11 +200,11 @@ export function AboutTemplatePage() {
             className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
           >
             <img
-              src="/images/atia-logo-header.png"
+              src="/images/atia-logo-mark.png"
               alt="Atia Sanjida Oishi Logo"
-              width={1500}
-              height={403}
-              className="h-auto w-[46px] object-contain md:w-[56px]"
+              width={760}
+              height={760}
+              className="h-8 w-8 object-contain md:h-9 md:w-9"
             />
             <span
               role="tooltip"
