@@ -102,13 +102,13 @@ export function HeroSection() {
             }}
           />
 
-          <div className="relative flex w-full max-w-[390px] items-end justify-center sm:max-w-[460px] lg:max-w-[590px] xl:max-w-[650px]">
+          <div className="relative flex w-full max-w-[390px] items-end justify-center sm:max-w-[440px] lg:max-w-[540px] xl:max-w-[600px]">
             <img
-              src="/images/profile/atia-hero-studio-cutout.png"
+              src="/images/profile/atia-hero-maroon-cutout.png"
               alt="Atia Sanjida"
-              width={719}
-              height={766}
-              className="relative z-10 h-auto max-h-[56svh] w-auto select-none object-contain object-bottom drop-shadow-[0_14px_38px_rgba(0,0,0,0.45)] sm:max-h-[62svh] lg:max-h-[80svh]"
+              width={949}
+              height={1404}
+              className="relative z-10 h-auto max-h-[62svh] w-auto select-none object-contain object-bottom drop-shadow-[0_14px_38px_rgba(0,0,0,0.45)] sm:max-h-[68svh] lg:max-h-[88svh]"
             />
           </div>
 
