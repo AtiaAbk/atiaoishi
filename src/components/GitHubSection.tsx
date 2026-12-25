@@ -191,7 +191,7 @@ export function GitHubSection({ github }: GitHubSectionProps) {
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
-              <div className="mt-3 overflow-hidden rounded-xl border border-portfolio-border bg-[#0B1020] p-2">
+              <div className="mt-3 overflow-hidden rounded-xl border border-portfolio-border bg-portfolio-secondary p-2">
                 <img
                   src="/images/github/contribution-graph.svg"
                   alt="AtiaAbk recent GitHub contribution activity graph"

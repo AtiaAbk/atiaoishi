@@ -198,23 +198,23 @@ function ProjectCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-transparent to-transparent opacity-80" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-portfolio-secondary/85 via-transparent to-transparent opacity-80" />
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full border border-portfolio-border/80 bg-[#0B1020]/85 px-3 py-1 text-[11px] font-semibold text-portfolio-lavender backdrop-blur-sm">
+          <span className="rounded-full border border-portfolio-border/80 bg-portfolio-secondary/85 px-3 py-1 text-[11px] font-semibold text-portfolio-lavender backdrop-blur-sm">
             {project.category}
           </span>
 
           <div className="flex items-center gap-1.5">
             {project.isTeamProject && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-portfolio-sky/40 bg-[#0B1020]/90 px-2.5 py-1 text-[11px] font-semibold text-portfolio-sky backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full border border-portfolio-sky/40 bg-portfolio-secondary/90 px-2.5 py-1 text-[11px] font-semibold text-portfolio-sky backdrop-blur-sm">
                 <Users className="h-3 w-3" />
                 Team Project
               </span>
             )}
             {project.gallery.length > 1 && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-portfolio-border bg-[#0B1020]/85 px-2.5 py-1 text-[11px] font-medium text-portfolio-text backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full border border-portfolio-border bg-portfolio-secondary/85 px-2.5 py-1 text-[11px] font-medium text-portfolio-text backdrop-blur-sm">
                 <Images className="h-3 w-3 text-portfolio-lavender" />
                 {project.gallery.length}
               </span>

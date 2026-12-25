@@ -129,7 +129,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           )
                         }
                         aria-label="Previous screenshot"
-                        className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-portfolio-border bg-[#0B1020]/85 text-portfolio-text transition hover:border-portfolio-primary"
+                        className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary/85 text-portfolio-text transition hover:border-portfolio-primary"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -141,7 +141,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           )
                         }
                         aria-label="Next screenshot"
-                        className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-portfolio-border bg-[#0B1020]/85 text-portfolio-text transition hover:border-portfolio-primary"
+                        className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-secondary/85 text-portfolio-text transition hover:border-portfolio-primary"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>

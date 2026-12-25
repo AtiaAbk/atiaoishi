@@ -33,7 +33,7 @@ export function PersistentTopNav() {
     <header
       className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-colors duration-500 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
         isSubpage
-          ? "bg-[#0d0f12]/75 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+          ? "bg-[#141718]/80 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
           : "bg-transparent"
       }`}
     >

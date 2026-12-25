@@ -12,15 +12,15 @@ const config: Config = {
     extend: {
       colors: {
         portfolio: {
-          bg: "#0B1020",
-          secondary: "#11182A",
-          card: "#182238",
-          border: "#29354B",
-          primary: "#7468E8",
-          lavender: "#8B91E8",
-          sky: "#61B9E8",
-          text: "#F3F5FC",
-          muted: "#A1AABE",
+          bg: "#181a1b",
+          secondary: "#141718",
+          card: "#1c1f20",
+          border: "#2e3233",
+          primary: "#d63e38",
+          lavender: "#e85c3f",
+          sky: "#b5b9bb",
+          text: "#F4F5F6",
+          muted: "#9DA3A8",
         },
       },
       fontFamily: {
@@ -29,8 +29,8 @@ const config: Config = {
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        card: "0 14px 36px -12px rgba(5, 9, 22, 0.65)",
-        accent: "0 10px 30px -6px rgba(116, 104, 232, 0.42)",
+        card: "0 18px 42px -12px rgba(0, 0, 0, 0.72)",
+        accent: "0 10px 30px -6px rgba(214, 62, 56, 0.38)",
       },
     },
   },

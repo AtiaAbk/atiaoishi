@@ -390,7 +390,7 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-portfolio-primary via-[#6C77EA] to-portfolio-sky px-6 py-3 text-sm font-semibold text-white shadow-accent transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-portfolio-primary via-[#df4e3b] to-portfolio-lavender px-6 py-3 text-sm font-semibold text-white shadow-accent transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
                 >
                   <Send className="h-4 w-4" />
                   <span>Compose Email</span>
@@ -415,7 +415,7 @@ export function ContactSection() {
           className="surface-card mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7"
         >
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <div className="shrink-0 rounded-2xl border border-portfolio-primary/35 bg-white p-2.5 shadow-[0_8px_28px_-8px_rgba(116,104,232,0.45)]">
+            <div className="shrink-0 rounded-2xl border border-portfolio-primary/35 bg-white p-2.5 shadow-[0_8px_28px_-8px_rgba(214,62,56,0.42)]">
               <img
                 src="/images/atia-about-qr.png"
                 alt="QR code linking directly to Atia Sanjida About Me section"
