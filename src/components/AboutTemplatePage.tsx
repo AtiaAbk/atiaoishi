@@ -22,6 +22,7 @@ import {
 import { NAV_ITEMS } from "@/components/Navbar";
 import { MechanicalStencilLetter, type StencilChar } from "@/components/MechanicalStencilLetter";
 import { PROFILE_DATA } from "@/data/profile";
+import { openAndDownloadDatedCv } from "@/lib/cv/datedCv";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
@@ -389,19 +390,17 @@ export function AboutTemplatePage() {
             })}
           </nav>
 
-          {/* Bottom: Red Cloud Download & View CV Icon */}
+          {/* Bottom: Red Cloud Download & View CV Icon (auto-stamps today's date in Declaration) */}
           <a
             href={PROFILE_DATA.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => {
-              const downloadLink = document.createElement("a");
-              downloadLink.href = PROFILE_DATA.cvUrl;
-              downloadLink.download = "Atia_Sanjida_CV.pdf";
-              downloadLink.style.display = "none";
-              document.body.appendChild(downloadLink);
-              downloadLink.click();
-              document.body.removeChild(downloadLink);
+            onClick={(e) => {
+              e.preventDefault();
+              void openAndDownloadDatedCv(PROFILE_DATA.cvUrl, "Atia_Sanjida_CV.pdf", {
+                openInNewTab: true,
+                download: true,
+              });
             }}
             aria-label="Download & View CV"
             className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"
