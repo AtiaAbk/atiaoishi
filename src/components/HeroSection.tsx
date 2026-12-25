@@ -56,7 +56,7 @@ export function HeroSection() {
                 className="inline-block h-2 w-2 bg-[#d63e38]"
               />
               <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:text-[12px]">
-                Systems, Security &amp; Applied AI
+                SYSTEMS ENGINEERING &middot; CYBERSECURITY &middot; AI/ML
               </span>
             </motion.div>
 
