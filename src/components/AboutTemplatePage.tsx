@@ -129,7 +129,7 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-[#282828] px-0 py-0 text-white md:py-10 lg:py-12"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] px-0 py-0 text-white md:py-10 lg:py-12"
       style={{ fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
     >
       {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
@@ -219,7 +219,7 @@ export function AboutTemplatePage() {
         {/* A. Narrow Left Sidebar (Sticky horizontal bar below 768px; vertical left strip on >=768px) */}
         <aside
           aria-label="About page sidebar navigation"
-          className="order-3 sticky bottom-0 z-30 flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:w-[76px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-6"
+          className="order-3 sticky bottom-0 z-[1] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:z-[1] md:w-[76px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-6"
         >
           {/* Top: Website's existing logo (large enough to read, links back to Home) */}
           <Link
@@ -293,10 +293,10 @@ export function AboutTemplatePage() {
           </a>
         </aside>
 
-        {/* B. Photo Card — Stacked FIRST below 768px; slightly taller & overlapping top/bottom on desktop */}
+        {/* B. Photo Card — Raised above sidebar & content panel (z-[2], 24px overlap) */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group order-1 relative z-20 flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_24px_60px_rgba(0,0,0,0.72)] transition-shadow duration-300 hover:shadow-[0_24px_70px_rgba(97,185,232,0.24)] sm:min-h-[500px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 lg:w-[410px] xl:w-[450px]"
+          className="group order-1 relative z-[2] flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-shadow duration-300 md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)] md:hover:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45),0_0_28px_rgba(97,185,232,0.22)] lg:w-[410px] xl:w-[450px]"
         >
           {/* Full-bleed Portrait Container fading seamlessly into #171a1b */}
           <div
@@ -324,10 +324,10 @@ export function AboutTemplatePage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[56%]"
+              className="pointer-events-none absolute inset-0 z-20"
               style={{
                 background:
-                  "linear-gradient(to bottom, rgba(23, 26, 27, 0) 0%, rgba(23, 26, 27, 0.58) 42%, rgba(23, 26, 27, 0.94) 68%, #171a1b 84%)",
+                  "linear-gradient(to bottom, transparent 60%, #171a1b 100%)",
               }}
             />
           </div>
@@ -388,7 +388,7 @@ export function AboutTemplatePage() {
         </section>
 
         {/* C. Right Content Panel (#1c1f20) — Stacked SECOND below 768px */}
-        <main className="order-2 flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-10 md:py-7 lg:px-14 lg:py-9">
+        <main className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-10 md:py-7 lg:px-14 lg:py-9">
           {/* 1. Heading (capital A) */}
           <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[46px]">
             About me
