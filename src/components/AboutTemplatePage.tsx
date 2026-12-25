@@ -19,18 +19,17 @@ import {
   Trophy,
   User,
 } from "lucide-react";
-import { NAV_ITEMS, Navbar } from "@/components/Navbar";
+import { NAV_ITEMS } from "@/components/Navbar";
 import { AboutMiniResume } from "@/components/AboutMiniResume";
 import { PROFILE_DATA } from "@/data/profile";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
-const NAVBAR_HEIGHT = 56;
 const DESKTOP_BREAKPOINT = 768;
 const WIDE_ASPECT_THRESHOLD = 3 / 4;
 
 function computeDockedResumeWidth(vw: number): number {
-  return Math.max(296, Math.min(440, Math.round(vw * 0.244)));
+  return Math.max(248, Math.min(340, Math.round(vw * 0.22)));
 }
 
 type LucideIconComponent = React.ComponentType<{
@@ -126,7 +125,7 @@ function computeDesktopScale(vw: number, vh: number, dockedResumeWidth: number):
   const stageWidth = vw - dockedResumeWidth;
   const sidePadding = dockedResumeWidth > 0 ? 24 : 48;
   const widthScale = (stageWidth - sidePadding) / BASE_CARD_WIDTH;
-  const heightScale = (vh - NAVBAR_HEIGHT - 24) / BASE_CARD_HEIGHT;
+  const heightScale = (vh - 24) / BASE_CARD_HEIGHT;
   return Math.max(0.2, Math.min(1, widthScale, heightScale));
 }
 
@@ -182,14 +181,12 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#282828] pt-[56px] text-white md:h-screen md:flex-row md:overflow-hidden"
+      className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#282828] text-white md:h-screen md:flex-row md:overflow-hidden"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
-      {/* Theme-matched top website menubar */}
-      <Navbar variant="about" />
       {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
       <svg
         aria-hidden="true"
