@@ -187,10 +187,10 @@ export function AboutTemplatePage() {
 
       {/* Centered 3-Column Resume Card Composite */}
       <div className="relative z-10 flex w-full max-w-[1060px] flex-col md:my-7 md:flex-row md:items-stretch">
-        {/* A. Narrow Left Sidebar (Horizontal icon bar below 768px; vertical left strip on >=768px) */}
+        {/* A. Narrow Left Sidebar (Sticky horizontal icon bar below 768px; vertical left strip on >=768px) */}
         <aside
           aria-label="About page sidebar navigation"
-          className="order-3 flex w-full items-center justify-between border-t border-[#252829] bg-[#1c1f20] px-4 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] md:order-1 md:w-[74px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:px-0 md:py-7"
+          className="order-3 sticky bottom-0 z-30 flex w-full items-center justify-between border-t border-[#252829] bg-[#1c1f20]/95 px-4 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm md:static md:order-1 md:w-[74px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:bg-[#1c1f20] md:px-0 md:py-7"
         >
           {/* Top: Website's existing logo (links back to Home) */}
           <Link
@@ -252,9 +252,9 @@ export function AboutTemplatePage() {
             download="Atia_Sanjida_CV.pdf"
             aria-label="Download CV"
             title="Download CV"
-            className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded text-[#d62223] transition-transform duration-150 hover:scale-110 hover:text-[#ef2f30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded text-[#d62223] transition-transform duration-150 hover:scale-110 hover:text-[#ef2f30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
           >
-            <CloudDownload className="h-[23px] w-[23px]" strokeWidth={1.5} />
+            <CloudDownload className="h-[26px] w-[26px]" strokeWidth={1.4} />
             <span
               role="tooltip"
               className="pointer-events-none absolute -top-9 right-0 z-30 whitespace-nowrap rounded border border-[#252829] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-y-1/2"
@@ -267,14 +267,14 @@ export function AboutTemplatePage() {
         {/* B. Photo Card — Stacked FIRST below 768px; slightly taller & overlapping top/bottom on desktop */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="order-1 relative z-20 flex w-full flex-col justify-between overflow-hidden bg-[#171a1b] shadow-[0_24px_60px_rgba(0,0,0,0.68)] md:order-2 md:-my-7 md:w-[345px] md:shrink-0 lg:w-[395px]"
+          className="order-1 relative z-20 flex min-h-[510px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_26px_65px_rgba(0,0,0,0.72)] sm:min-h-[550px] md:order-2 md:-my-8 md:min-h-[596px] md:w-[355px] md:shrink-0 lg:w-[405px]"
         >
-          {/* Portrait Container with dark studio backdrop & soft fade into #171a1b */}
+          {/* Full-bleed Portrait Container with dark studio backdrop */}
           <div
-            className="relative h-[390px] w-full overflow-hidden sm:h-[430px] md:h-[455px]"
+            className="absolute inset-0 overflow-hidden"
             style={{
               background:
-                "radial-gradient(circle at 50% 34%, #262a2c 0%, #141718 58%, #0c0e0f 100%)",
+                "radial-gradient(circle at 50% 34%, #272b2d 0%, #141718 58%, #0c0e0f 100%)",
             }}
           >
             <img
@@ -282,22 +282,22 @@ export function AboutTemplatePage() {
               alt="Atia Sanjida"
               width={840}
               height={1050}
-              className="h-full w-full object-cover object-[50%_14%]"
+              className="h-[88%] w-full object-cover object-[50%_10%]"
             />
             {/* Soft seamless fade into #171a1b name panel */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-36"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%]"
               style={{
                 background:
-                  "linear-gradient(to bottom, rgba(23, 26, 27, 0) 0%, rgba(23, 26, 27, 0.68) 56%, #171a1b 100%)",
+                  "linear-gradient(to bottom, rgba(23, 26, 27, 0) 0%, rgba(23, 26, 27, 0.55) 44%, rgba(23, 26, 27, 0.94) 72%, #171a1b 88%)",
               }}
             />
           </div>
 
-          {/* Name & Social Icons Panel (#171a1b) — No title under name */}
-          <div className="relative z-10 bg-[#171a1b] px-6 pt-1 pb-8 text-center">
-            <h2 className="text-[30px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[34px]">
+          {/* Name & Social Icons Panel (#171a1b fade zone) — No title under name */}
+          <div className="relative z-10 px-6 pt-8 pb-9 text-center">
+            <h2 className="text-[32px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[36px]">
               {PROFILE_DATA.name}
             </h2>
 
@@ -348,14 +348,14 @@ export function AboutTemplatePage() {
         </section>
 
         {/* C. Right Content Panel (#1c1f20) — Stacked SECOND below 768px */}
-        <main className="order-2 flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-9 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-10 md:py-11 lg:px-12 lg:py-12">
+        <main className="order-2 flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-9 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-11 md:py-11 lg:px-14 lg:py-12">
           {/* 1. Heading */}
-          <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-[46px] lg:text-[50px]">
+          <h1 className="text-[42px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[48px] lg:text-[54px]">
             about me
           </h1>
 
           {/* 2. Red italic line: Age / Location */}
-          <p className="mt-3.5 text-[14px] italic tracking-[0.01em] text-[#d62223] sm:text-[15px]">
+          <p className="mt-3 text-[14.5px] italic tracking-[0.01em] text-[#d62223] sm:text-[15px]">
             {hasAge ? (
               <>
                 <span>{aboutPage.age}</span>
@@ -373,7 +373,7 @@ export function AboutTemplatePage() {
           </p>
 
           {/* 4. Thin Divider (#252829) */}
-          <hr className="my-7 border-0 border-t border-[#252829]" />
+          <hr className="my-7 h-[1.5px] w-full border-0 bg-[#252829]" />
 
           {/* 5. Two Columns: "my university" & "contact" */}
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8">
