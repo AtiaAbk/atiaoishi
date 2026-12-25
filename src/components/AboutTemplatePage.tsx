@@ -124,8 +124,9 @@ function RedditBrandIcon({ className }: { className?: string }) {
 
 function computeDesktopScale(vw: number, vh: number, dockedResumeWidth: number): number {
   const stageWidth = vw - dockedResumeWidth;
-  const widthScale = (stageWidth - 48) / BASE_CARD_WIDTH;
-  const heightScale = (vh - NAVBAR_HEIGHT - 36) / BASE_CARD_HEIGHT;
+  const sidePadding = dockedResumeWidth > 0 ? 24 : 48;
+  const widthScale = (stageWidth - sidePadding) / BASE_CARD_WIDTH;
+  const heightScale = (vh - NAVBAR_HEIGHT - 24) / BASE_CARD_HEIGHT;
   return Math.max(0.2, Math.min(1, widthScale, heightScale));
 }
 
@@ -271,9 +272,11 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Left Stage (~75.6% when side resume is open): Keeps original About card centered at its exact proportions */}
+      {/* Left Stage (~75.6% when side resume is open): Attaches About card flush against the right black Resume column */}
       <div
-        className="relative z-10 flex w-full flex-1 items-center justify-center md:h-full md:min-w-0 md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))]"
+        className={`relative z-10 flex w-full flex-1 items-center justify-center md:h-full md:min-w-0 md:text-[calc(16px*var(--s))] md:leading-[calc(24px*var(--s))] ${
+          showSideResume ? "md:justify-end" : "md:justify-center"
+        }`}
         style={scaleVarStyle}
       >
         {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
@@ -500,7 +503,9 @@ export function AboutTemplatePage() {
           style={
             isDesktop
               ? {
-                  boxShadow: `0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.45)`,
+                  boxShadow: showSideResume
+                    ? "none"
+                    : `0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.45)`,
                 }
               : undefined
           }

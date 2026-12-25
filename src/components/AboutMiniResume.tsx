@@ -91,7 +91,7 @@ export function AboutMiniResume({ mode, onClose }: AboutMiniResumeProps) {
       aria-label="Quick Resume Snapshot"
       className={
         isDocked
-          ? "relative z-20 flex h-full w-full flex-col justify-between overflow-y-auto border-l border-[#2e3233] bg-[#141718] shadow-[-18px_0_45px_rgba(0,0,0,0.45)]"
+          ? "relative z-20 flex h-full w-full flex-col justify-between overflow-y-auto bg-[#141718] shadow-none"
           : "relative flex h-full max-h-[100dvh] w-full max-w-[400px] flex-col justify-between overflow-y-auto border-l border-[#2e3233] bg-[#141718] shadow-[0_0_50px_rgba(0,0,0,0.7)]"
       }
       style={{
