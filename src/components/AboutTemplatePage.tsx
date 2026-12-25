@@ -19,25 +19,14 @@ import {
   User,
 } from "lucide-react";
 import { NAV_ITEMS } from "@/components/Navbar";
+import { MechanicalStencilLetter, type StencilChar } from "@/components/MechanicalStencilLetter";
 import { PROFILE_DATA } from "@/data/profile";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
 const DESKTOP_BREAKPOINT = 768;
-const LEFT_NAME_LETTERS = ["A", "T", "I", "A"] as const;
-const RIGHT_NAME_LETTERS = ["S", "A", "N", "J", "I", "D", "A"] as const;
-
-const EMBOSSED_LETTER_STYLE: React.CSSProperties = {
-  fontFamily: 'var(--font-jetbrains-mono), "JetBrains Mono", var(--font-manrope), monospace',
-  fontWeight: 600,
-  backgroundImage: "linear-gradient(155deg, #424242 0%, #2a2a2a 48%, #181818 100%)",
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  color: "transparent",
-  WebkitTextFillColor: "transparent",
-  WebkitTextStroke: "1px rgba(255, 255, 255, 0.075)",
-  filter: "drop-shadow(-1px -1px 0px rgba(255,255,255,0.055)) drop-shadow(3px 5px 7px rgba(8,8,8,0.72))",
-};
+const LEFT_NAME_LETTERS: readonly StencilChar[] = ["A", "T", "I", "A"];
+const RIGHT_NAME_LETTERS: readonly StencilChar[] = ["S", "A", "N", "J", "I", "D", "A"];
 
 type LucideIconComponent = React.ComponentType<{
   className?: string;
@@ -333,15 +322,11 @@ export function AboutTemplatePage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-3 h-[1px] w-2 bg-white/[0.06]"
                 />
-                <span
-                  className="relative leading-none"
-                  style={{
-                    ...EMBOSSED_LETTER_STYLE,
-                    fontSize: `${leftLetterSize}px`,
-                  }}
-                >
-                  {letter}
-                </span>
+                <MechanicalStencilLetter
+                  char={letter}
+                  size={leftLetterSize}
+                  gradId={`stencilLeft-${idx}`}
+                />
               </div>
             ))}
           </div>
@@ -369,15 +354,11 @@ export function AboutTemplatePage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-2.5 h-[1px] w-1.5 bg-white/[0.06]"
                 />
-                <span
-                  className="relative leading-none"
-                  style={{
-                    ...EMBOSSED_LETTER_STYLE,
-                    fontSize: `${rightLetterSize}px`,
-                  }}
-                >
-                  {letter}
-                </span>
+                <MechanicalStencilLetter
+                  char={letter}
+                  size={rightLetterSize}
+                  gradId={`stencilRight-${idx}`}
+                />
               </div>
             ))}
           </div>
