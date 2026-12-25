@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/skills";
 import { SectionHeader } from "@/components/SectionHeader";
+import { FloatingServicesButton } from "@/components/FloatingServicesButton";
 
 function TechIcon({ iconKey }: { iconKey: string }) {
   const cls = "h-4 w-4 shrink-0 text-portfolio-lavender";
@@ -123,10 +124,13 @@ export function SkillsSection() {
       className="relative pt-8 pb-16 sm:pt-10 sm:pb-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Skills"
-          title="Technical Skills"
-        />
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <SectionHeader
+            eyebrow="Skills"
+            title="Technical Skills"
+          />
+          <FloatingServicesButton />
+        </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category, idx) => {

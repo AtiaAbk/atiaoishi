@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import { SkillsSection } from "@/components/SkillsSection";
-import { FloatingServicesButton } from "@/components/FloatingServicesButton";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -14,7 +13,6 @@ export default function SkillsPage() {
       <main className="flex-1 pt-20">
         <SkillsSection />
       </main>
-      <FloatingServicesButton />
       <Footer />
     </div>
   );
