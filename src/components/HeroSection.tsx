@@ -37,7 +37,7 @@ export function HeroSection() {
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-24 sm:px-10 sm:pt-28 lg:flex-row lg:items-end lg:px-16 lg:pt-20">
         {/* Left Hero Typography & Pill CTAs */}
-        <div className="my-auto flex max-w-[580px] flex-col items-center text-center lg:mb-auto lg:mt-auto lg:items-start lg:pb-10 lg:text-left">
+        <div className="relative z-20 my-auto flex max-w-[580px] flex-col items-center text-center lg:mb-auto lg:mt-auto lg:items-start lg:pb-10 lg:text-left">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -93,44 +93,56 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Hero Portrait — Studio-Lit Seamless Maroon-Dress Cutout */}
+        {/* Right Hero Portrait — Full Original Photo Feathered via Gradient into Plexus Backdrop */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
-          className="relative mt-8 flex w-full shrink-0 items-end justify-center self-end lg:mt-0 lg:w-[46%] xl:w-[48%]"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
+          className="pointer-events-none relative mt-8 flex w-full shrink-0 items-end justify-center overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:w-[58%] xl:w-[56%]"
         >
-          {/* Studio rim backlight behind head & shoulders */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-14 left-1/2 h-[72%] w-[78%] -translate-x-1/2 rounded-full opacity-55 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(ellipse at 52% 42%, rgba(128, 134, 144, 0.24) 0%, rgba(142, 29, 47, 0.16) 44%, rgba(20, 23, 27, 0) 74%)",
-            }}
-          />
-
-          {/* Soft grounded shadow behind portrait falling into the dark backdrop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-8 left-[58%] h-[68%] w-[52%] -translate-x-1/2 rounded-full bg-black/50 blur-3xl"
-          />
-
-          <div className="relative flex w-full max-w-[390px] items-end justify-center sm:max-w-[440px] lg:max-w-[540px] xl:max-w-[600px]">
+          <div className="relative h-[58svh] w-full max-w-[460px] overflow-hidden sm:h-[64svh] lg:h-full lg:max-w-none">
             <img
-              src="/images/profile/atia-hero-maroon-cutout.png"
+              src="/images/profile/atia-hero-arch-full.jpg"
               alt="Atia Sanjida"
-              width={949}
-              height={1404}
-              className="relative z-10 h-auto max-h-[62svh] w-auto select-none object-contain object-bottom brightness-[0.92] contrast-[1.06] saturate-[0.95] drop-shadow-[16px_14px_34px_rgba(0,0,0,0.68)] sm:max-h-[68svh] lg:max-h-[88svh]"
+              width={1125}
+              height={2000}
+              className="h-full w-full select-none object-cover object-[50%_28%] brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 42%, black 65%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 42%, black 65%)",
+              }}
+            />
+
+            {/* Soft Left Blend into Dark Charcoal Plexus */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(20, 23, 27, 1) 0%, rgba(20, 23, 27, 0.78) 18%, rgba(20, 23, 27, 0.25) 42%, rgba(20, 23, 27, 0.08) 72%, rgba(16, 19, 23, 0.42) 100%)",
+              }}
+            />
+
+            {/* Soft Top & Bottom Edge Vignette + Subtle Maroon Atmospheric Tint */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(18, 21, 25, 0.78) 0%, rgba(18, 21, 25, 0.12) 22%, rgba(18, 21, 25, 0.04) 68%, rgba(17, 20, 24, 0.92) 100%)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(65% 58% at 62% 48%, rgba(142, 29, 47, 0.10) 0%, rgba(16, 19, 23, 0.35) 100%)",
+              }}
             />
           </div>
-
-          {/* Soft bottom edge fade into dark background */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#13161a] via-[#13161a]/55 to-transparent"
-          />
         </motion.div>
       </div>
     </section>
