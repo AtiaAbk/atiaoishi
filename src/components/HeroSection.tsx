@@ -13,13 +13,21 @@ export function HeroSection() {
       id="home"
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#1d2024]"
     >
-      {/* Subtle Studio Charcoal Depth Gradient */}
+      {/* Studio Key-Light & Deep Charcoal Vignette (matching reference lighting contrast) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(60% 75% at 72% 48%, rgba(44, 48, 54, 0.85) 0%, rgba(29, 32, 36, 0.96) 62%, rgba(21, 24, 27, 1) 100%)",
+            "radial-gradient(46% 68% at 72% 46%, rgba(62, 66, 74, 0.72) 0%, rgba(42, 46, 52, 0.65) 38%, rgba(24, 27, 31, 0.94) 72%, rgba(16, 19, 23, 1) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "linear-gradient(105deg, rgba(14, 17, 21, 0.72) 0%, rgba(18, 21, 26, 0.38) 42%, rgba(255, 255, 255, 0) 70%, rgba(14, 17, 21, 0.45) 100%)",
         }}
       />
 
@@ -85,21 +93,27 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Hero Portrait — Seamless Maroon-Dress Cutout Flush to Bottom */}
+        {/* Right Hero Portrait — Studio-Lit Seamless Maroon-Dress Cutout */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
           className="relative mt-8 flex w-full shrink-0 items-end justify-center self-end lg:mt-0 lg:w-[46%] xl:w-[48%]"
         >
-          {/* Very soft subtle maroon rim glow behind portrait */}
+          {/* Studio rim backlight behind head & shoulders */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 left-1/2 h-[65%] w-[65%] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+            className="pointer-events-none absolute bottom-14 left-1/2 h-[72%] w-[78%] -translate-x-1/2 rounded-full opacity-55 blur-3xl"
             style={{
               background:
-                "radial-gradient(circle, rgba(142, 29, 47, 0.38) 0%, rgba(29, 32, 36, 0) 70%)",
+                "radial-gradient(ellipse at 52% 42%, rgba(128, 134, 144, 0.24) 0%, rgba(142, 29, 47, 0.16) 44%, rgba(20, 23, 27, 0) 74%)",
             }}
+          />
+
+          {/* Soft grounded shadow behind portrait falling into the dark backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-8 left-[58%] h-[68%] w-[52%] -translate-x-1/2 rounded-full bg-black/50 blur-3xl"
           />
 
           <div className="relative flex w-full max-w-[390px] items-end justify-center sm:max-w-[440px] lg:max-w-[540px] xl:max-w-[600px]">
@@ -108,14 +122,14 @@ export function HeroSection() {
               alt="Atia Sanjida"
               width={949}
               height={1404}
-              className="relative z-10 h-auto max-h-[62svh] w-auto select-none object-contain object-bottom drop-shadow-[0_14px_38px_rgba(0,0,0,0.45)] sm:max-h-[68svh] lg:max-h-[88svh]"
+              className="relative z-10 h-auto max-h-[62svh] w-auto select-none object-contain object-bottom brightness-[0.92] contrast-[1.06] saturate-[0.95] drop-shadow-[16px_14px_34px_rgba(0,0,0,0.68)] sm:max-h-[68svh] lg:max-h-[88svh]"
             />
           </div>
 
           {/* Soft bottom edge fade into dark background */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#191c1f] via-[#191c1f]/45 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#13161a] via-[#13161a]/55 to-transparent"
           />
         </motion.div>
       </div>
