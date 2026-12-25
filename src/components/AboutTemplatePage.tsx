@@ -29,13 +29,11 @@ const RIGHT_NAME_LETTERS = ["S", "A", "N", "J", "I", "D", "A"] as const;
 
 const EMBOSSED_LETTER_STYLE: React.CSSProperties = {
   fontFamily: '"Roboto", sans-serif',
-  color: "#2b2b2b",
+  color: "#2d2d2d",
   textShadow: [
-    "-1px -1px 1px rgba(46, 46, 46, 0.95)",
-    "-2px -2px 4px rgba(255, 255, 255, 0.065)",
-    "1px 1px 1px rgba(27, 27, 27, 0.95)",
-    "3px 4px 6px rgba(18, 18, 18, 0.85)",
-    "6px 10px 18px rgba(0, 0, 0, 0.52)",
+    "-1px -1px 0px rgba(255, 255, 255, 0.08)",
+    "1px 1px 0px rgba(18, 18, 18, 0.95)",
+    "3px 4px 8px rgba(0, 0, 0, 0.52)",
   ].join(", "),
 };
 
@@ -140,10 +138,12 @@ export function AboutTemplatePage() {
     isDesktop: boolean;
     scale: number;
     sideMargin: number;
+    vh: number;
   }>({
     isDesktop: false,
     scale: 1,
     sideMargin: 0,
+    vh: 900,
   });
 
   useEffect(() => {
@@ -157,12 +157,14 @@ export function AboutTemplatePage() {
           isDesktop: true,
           scale,
           sideMargin,
+          vh,
         });
       } else {
         setViewportState({
           isDesktop: false,
           scale: 1,
           sideMargin: 0,
+          vh,
         });
       }
     };
@@ -172,8 +174,10 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
-  const { isDesktop, scale, sideMargin } = viewportState;
+  const { isDesktop, scale, sideMargin, vh } = viewportState;
   const showSideNameLetters = isDesktop && sideMargin >= 110;
+  const leftLetterSize = Math.round(Math.min(168, sideMargin * 0.62, vh * 0.165));
+  const rightLetterSize = Math.round(Math.min(82, sideMargin * 0.34, vh * 0.088));
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
   const scaleVarStyle = {
@@ -188,10 +192,10 @@ export function AboutTemplatePage() {
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
-      {/* Ultra-minimal fully transparent top text-only menu */}
+      {/* Ultra-minimal fully transparent top text-only menu: right-aligned, single line, small, no red underline */}
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-3 px-4 py-3 sm:gap-6 md:gap-8 md:py-3.5"
+        className="pointer-events-auto fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-4 whitespace-nowrap px-5 py-3 md:gap-5 md:px-7"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === "/about";
@@ -200,19 +204,14 @@ export function AboutTemplatePage() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`relative text-[10.5px] font-medium tracking-[0.06em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d62223] sm:text-[12px] md:text-[12.5px] ${
+              className={`font-medium tracking-[0.04em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
                 isActive
                   ? "text-white"
                   : "text-[#8e9294] hover:text-white"
               }`}
+              style={{ fontSize: "11px", lineHeight: "14px" }}
             >
               {item.label}
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-1 mx-auto h-[1.5px] w-full bg-[#d62223]"
-                />
-              )}
             </Link>
           );
         })}
@@ -299,49 +298,45 @@ export function AboutTemplatePage() {
         </g>
       </svg>
 
-      {/* Desktop-only embossed vertical background name letters: ATIA (left) / SANJIDA (right) */}
+      {/* Desktop-only embossed vertical background name letters: ATIA (bigger, sharp) / SANJIDA (smaller, balanced) */}
       {showSideNameLetters && (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-center select-none"
+            className="pointer-events-none fixed left-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-between py-[9vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
-            <div className="flex flex-col items-center gap-[4.5vh]">
-              {LEFT_NAME_LETTERS.map((letter, idx) => (
-                <span
-                  key={`left-${idx}`}
-                  className="font-bold leading-none"
-                  style={{
-                    ...EMBOSSED_LETTER_STYLE,
-                    fontSize: `${Math.min(112, Math.max(58, Math.round(sideMargin * 0.44)))}px`,
-                  }}
-                >
-                  {letter}
-                </span>
-              ))}
-            </div>
+            {LEFT_NAME_LETTERS.map((letter, idx) => (
+              <span
+                key={`left-${idx}`}
+                className="font-bold leading-none"
+                style={{
+                  ...EMBOSSED_LETTER_STYLE,
+                  fontSize: `${leftLetterSize}px`,
+                }}
+              >
+                {letter}
+              </span>
+            ))}
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed right-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-center select-none"
+            className="pointer-events-none fixed right-0 top-0 bottom-0 z-[1] flex flex-col items-center justify-between pt-[10vh] pb-[9vh] select-none"
             style={{ width: `${sideMargin}px` }}
           >
-            <div className="flex flex-col items-center gap-[2vh]">
-              {RIGHT_NAME_LETTERS.map((letter, idx) => (
-                <span
-                  key={`right-${idx}`}
-                  className="font-bold leading-none"
-                  style={{
-                    ...EMBOSSED_LETTER_STYLE,
-                    fontSize: `${Math.min(92, Math.max(46, Math.round(sideMargin * 0.36)))}px`,
-                  }}
-                >
-                  {letter}
-                </span>
-              ))}
-            </div>
+            {RIGHT_NAME_LETTERS.map((letter, idx) => (
+              <span
+                key={`right-${idx}`}
+                className="font-bold leading-none"
+                style={{
+                  ...EMBOSSED_LETTER_STYLE,
+                  fontSize: `${rightLetterSize}px`,
+                }}
+              >
+                {letter}
+              </span>
+            ))}
           </div>
         </>
       )}
