@@ -22,7 +22,7 @@ import {
 import { NAV_ITEMS } from "@/components/Navbar";
 import { MechanicalStencilLetter, type StencilChar } from "@/components/MechanicalStencilLetter";
 import { PROFILE_DATA } from "@/data/profile";
-import { openAndDownloadDatedCv } from "@/lib/cv/datedCv";
+import { generateDatedCvBlob } from "@/lib/cv/datedCv";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
@@ -129,6 +129,7 @@ export function AboutTemplatePage() {
   const prefersReducedMotion = useReducedMotion();
   const { aboutPage } = PROFILE_DATA;
   const smoothEase = [0.22, 1, 0.36, 1] as const;
+  const [datedCvUrl, setDatedCvUrl] = useState<string | null>(null);
   const [viewportState, setViewportState] = useState<{
     isDesktop: boolean;
     scale: number;
@@ -171,6 +172,27 @@ export function AboutTemplatePage() {
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
+  }, []);
+
+  // Pre-generate today's dated CV PDF blob URL so native view + download both work reliably
+  useEffect(() => {
+    let active = true;
+    let objectUrl: string | null = null;
+    generateDatedCvBlob(PROFILE_DATA.cvUrl)
+      .then((blob) => {
+        if (!active) return;
+        objectUrl = URL.createObjectURL(blob);
+        setDatedCvUrl(objectUrl);
+      })
+      .catch(() => {
+        // Fallback smoothly to static CV PDF URL
+      });
+    return () => {
+      active = false;
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
   }, []);
 
   const { isDesktop, scale, sideMargin, vw } = viewportState;
@@ -390,17 +412,19 @@ export function AboutTemplatePage() {
             })}
           </nav>
 
-          {/* Bottom: Red Cloud Download & View CV Icon (auto-stamps today's date in Declaration) */}
+          {/* Bottom: Red Cloud Download & View CV Icon (pre-dated blob URL for native view + download) */}
           <a
-            href={PROFILE_DATA.cvUrl}
+            href={datedCvUrl ?? PROFILE_DATA.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => {
-              e.preventDefault();
-              void openAndDownloadDatedCv(PROFILE_DATA.cvUrl, "Atia_Sanjida_CV.pdf", {
-                openInNewTab: true,
-                download: true,
-              });
+            onClick={() => {
+              const downloadLink = document.createElement("a");
+              downloadLink.href = datedCvUrl ?? PROFILE_DATA.cvUrl;
+              downloadLink.download = "Atia_Sanjida_CV.pdf";
+              downloadLink.style.display = "none";
+              document.body.appendChild(downloadLink);
+              downloadLink.click();
+              document.body.removeChild(downloadLink);
             }}
             aria-label="Download & View CV"
             className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"
