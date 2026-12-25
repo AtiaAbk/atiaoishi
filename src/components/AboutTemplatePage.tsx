@@ -1,0 +1,425 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import {
+  Briefcase,
+  CloudDownload,
+  GraduationCap,
+  Lightbulb,
+  Mail,
+  Monitor,
+  Trophy,
+  User,
+} from "lucide-react";
+import { PROFILE_DATA } from "@/data/profile";
+
+interface SidebarNavItem {
+  id: string;
+  label: string;
+  tooltip: string;
+  href: string;
+  active?: boolean;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+}
+
+const SIDEBAR_ITEMS: SidebarNavItem[] = [
+  {
+    id: "about",
+    label: "About",
+    tooltip: "About",
+    href: "/about",
+    active: true,
+    icon: User,
+  },
+  {
+    id: "services",
+    label: "Services",
+    tooltip: "Services (Projects)",
+    href: "/projects",
+    icon: Monitor,
+  },
+  {
+    id: "what-can-i-do",
+    label: "What Can I Do",
+    tooltip: "What Can I Do (Skills)",
+    href: "/skills",
+    icon: Lightbulb,
+  },
+  {
+    id: "jobs",
+    label: "Jobs",
+    tooltip: "Jobs (Experience)",
+    href: "/experience",
+    icon: Briefcase,
+  },
+  {
+    id: "achievements",
+    label: "Achievements",
+    tooltip: "Achievements (Research)",
+    href: "/research",
+    icon: Trophy,
+  },
+];
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7.5 0h3.83v1.98h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V23h-4v-7.49c0-1.79-.03-4.09-2.49-4.09-2.5 0-2.88 1.95-2.88 3.96V23h-4V8.5z" />
+    </svg>
+  );
+}
+
+function GitHubBrandIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+    </svg>
+  );
+}
+
+function FacebookBrandIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.71 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5z" />
+    </svg>
+  );
+}
+
+function RedditBrandIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M22 11.78c0-1.24-1-2.25-2.24-2.25-.6 0-1.15.24-1.55.63-1.53-1.09-3.63-1.8-5.97-1.89l1.02-4.78 3.31.71c.04.86.75 1.55 1.62 1.55.9 0 1.63-.73 1.63-1.63S19.09 2.5 18.19 2.5c-.64 0-1.19.37-1.46.91l-3.7-.79a.56.56 0 0 0-.66.43l-1.14 5.34c-2.39.07-4.54.78-6.1 1.88a2.23 2.23 0 0 0-1.56-.63C2.33 9.64 1.33 10.65 1.33 11.89c0 .91.54 1.69 1.32 2.04-.04.24-.06.48-.06.73 0 3.72 4.34 6.74 9.69 6.74s9.69-3.02 9.69-6.74c0-.25-.02-.5-.06-.74.66-.38 1.09-1.1 1.09-1.94zM7.85 13.39c0-.9.73-1.63 1.63-1.63s1.63.73 1.63 1.63-.73 1.63-1.63 1.63-1.63-.73-1.63-1.63zm8.89 4.31c-1.11 1.11-3.23 1.19-4.46 1.19-1.23 0-3.36-.09-4.46-1.19a.48.48 0 0 1 .68-.68c.7.7 2.21.96 3.78.96 1.57 0 3.07-.26 3.78-.96a.48.48 0 0 1 .68.68zm-.26-2.68c-.9 0-1.63-.73-1.63-1.63s.73-1.63 1.63-1.63 1.63.73 1.63 1.63-.73 1.63-1.63 1.63z" />
+    </svg>
+  );
+}
+
+export function AboutTemplatePage() {
+  const { aboutPage } = PROFILE_DATA;
+  const hasAge = aboutPage.age.trim().length > 0;
+
+  return (
+    <div
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-[#282828] px-4 py-8 text-white sm:px-6 md:px-10 md:py-16"
+      style={{ fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
+    >
+      {/* Subtle Flowing Diagonal Wave Lines SVG Background matching TEMPLATE */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 960"
+        preserveAspectRatio="none"
+        className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+        fill="none"
+      >
+        <defs>
+          <radialGradient id="renuvoVignette" cx="50%" cy="50%" r="72%">
+            <stop offset="0%" stopColor="#2e2e2e" stopOpacity="0.45" />
+            <stop offset="65%" stopColor="#282828" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#1b1b1b" stopOpacity="0.72" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1440" height="960" fill="url(#renuvoVignette)" />
+
+        {/* Upper diagonal flowing contour wave ribbons */}
+        <g>
+          <path
+            d="M -120 -30 C 180 70, 420 190, 760 285 C 1060 368, 1260 445, 1560 540"
+            stroke="rgba(255,255,255,0.035)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M -120 10 C 195 112, 440 228, 780 322 C 1080 404, 1275 480, 1560 578"
+            stroke="rgba(255,255,255,0.07)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M -120 42 C 210 145, 455 256, 795 350 C 1095 432, 1290 508, 1560 605"
+            stroke="rgba(0,0,0,0.28)"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M -120 78 C 225 182, 475 292, 815 385 C 1110 466, 1305 542, 1560 638"
+            stroke="rgba(255,255,255,0.04)"
+            strokeWidth="1.1"
+          />
+          <path
+            d="M 140 -60 C 420 55, 685 168, 1010 262 C 1230 326, 1390 388, 1580 462"
+            stroke="rgba(255,255,255,0.05)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M 380 -70 C 660 45, 920 155, 1210 245 C 1365 294, 1475 342, 1600 398"
+            stroke="rgba(255,255,255,0.03)"
+            strokeWidth="1.1"
+          />
+        </g>
+
+        {/* Lower diagonal flowing wave ribbons */}
+        <g>
+          <path
+            d="M -140 590 C 110 688, 360 778, 690 832 C 985 880, 1235 918, 1560 975"
+            stroke="rgba(255,255,255,0.035)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M -140 640 C 100 742, 345 832, 665 884 C 960 932, 1215 964, 1540 1010"
+            stroke="rgba(255,255,255,0.085)"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M -140 668 C 95 772, 340 858, 655 910 C 950 958, 1205 988, 1540 1035"
+            stroke="rgba(0,0,0,0.34)"
+            strokeWidth="3"
+          />
+          <path
+            d="M -140 706 C 85 810, 325 894, 635 944 C 930 990, 1185 1015, 1520 1060"
+            stroke="rgba(255,255,255,0.05)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M -100 775 C 120 865, 345 935, 620 978"
+            stroke="rgba(255,255,255,0.065)"
+            strokeWidth="1.3"
+          />
+        </g>
+      </svg>
+
+      {/* Centered 3-Column Resume Card Composite */}
+      <div className="relative z-10 flex w-full max-w-[1060px] flex-col md:my-7 md:flex-row md:items-stretch">
+        {/* A. Narrow Left Sidebar (Horizontal icon bar below 768px; vertical left strip on >=768px) */}
+        <aside
+          aria-label="About page sidebar navigation"
+          className="order-3 flex w-full items-center justify-between border-t border-[#252829] bg-[#1c1f20] px-4 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] md:order-1 md:w-[74px] md:shrink-0 md:flex-col md:border-t-0 md:border-r md:px-0 md:py-7"
+        >
+          {/* Top: Website's existing logo (links back to Home) */}
+          <Link
+            href="/"
+            aria-label="Home — Atia Sanjida Oishi"
+            title="Home"
+            className="group relative flex shrink-0 items-center justify-center rounded p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+          >
+            <img
+              src="/images/atia-logo-header.png"
+              alt="Atia Sanjida Oishi Logo"
+              width={1500}
+              height={403}
+              className="h-auto w-[46px] object-contain md:w-[56px]"
+            />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded border border-[#252829] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-0 md:-translate-y-1/2"
+            >
+              Home
+            </span>
+          </Link>
+
+          {/* Middle: 5 Thin Line Icons stacked vertically on desktop, row on <768px */}
+          <nav
+            aria-label="Section links"
+            className="flex items-center gap-3.5 sm:gap-5 md:flex-col md:gap-6"
+          >
+            {SIDEBAR_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  aria-label={item.label}
+                  aria-current={item.active ? "page" : undefined}
+                  title={item.tooltip}
+                  className={`group relative flex h-9 w-9 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] ${
+                    item.active
+                      ? "text-[#d62223]"
+                      : "text-[#6e7375] hover:text-[#d62223]"
+                  }`}
+                >
+                  <Icon className="h-[20px] w-[20px]" strokeWidth={1.5} />
+                  <span
+                    role="tooltip"
+                    className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded border border-[#252829] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:left-full md:ml-3 md:-translate-x-0 md:-translate-y-1/2"
+                  >
+                    {item.tooltip}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Bottom: Red Cloud Download CV Icon */}
+          <a
+            href={PROFILE_DATA.cvUrl}
+            download="Atia_Sanjida_CV.pdf"
+            aria-label="Download CV"
+            title="Download CV"
+            className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded text-[#d62223] transition-transform duration-150 hover:scale-110 hover:text-[#ef2f30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+          >
+            <CloudDownload className="h-[23px] w-[23px]" strokeWidth={1.5} />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute -top-9 right-0 z-30 whitespace-nowrap rounded border border-[#252829] bg-[#121415] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:top-1/2 md:right-auto md:left-full md:ml-3 md:-translate-y-1/2"
+            >
+              Download CV
+            </span>
+          </a>
+        </aside>
+
+        {/* B. Photo Card — Stacked FIRST below 768px; slightly taller & overlapping top/bottom on desktop */}
+        <section
+          aria-label="Atia Sanjida Portrait and Social Links"
+          className="order-1 relative z-20 flex w-full flex-col justify-between overflow-hidden bg-[#171a1b] shadow-[0_24px_60px_rgba(0,0,0,0.68)] md:order-2 md:-my-7 md:w-[345px] md:shrink-0 lg:w-[395px]"
+        >
+          {/* Portrait Container with dark studio backdrop & soft fade into #171a1b */}
+          <div
+            className="relative h-[390px] w-full overflow-hidden sm:h-[430px] md:h-[455px]"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 34%, #262a2c 0%, #141718 58%, #0c0e0f 100%)",
+            }}
+          >
+            <img
+              src={PROFILE_DATA.portraitCutoutPng}
+              alt="Atia Sanjida"
+              width={840}
+              height={1050}
+              className="h-full w-full object-cover object-[50%_14%]"
+            />
+            {/* Soft seamless fade into #171a1b name panel */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-36"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(23, 26, 27, 0) 0%, rgba(23, 26, 27, 0.68) 56%, #171a1b 100%)",
+              }}
+            />
+          </div>
+
+          {/* Name & Social Icons Panel (#171a1b) — No title under name */}
+          <div className="relative z-10 bg-[#171a1b] px-6 pt-1 pb-8 text-center">
+            <h2 className="text-[30px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[34px]">
+              {PROFILE_DATA.name}
+            </h2>
+
+            {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit */}
+            <div className="mt-4 flex items-center justify-center gap-5">
+              <a
+                href={PROFILE_DATA.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+              >
+                <LinkedInIcon className="h-[15px] w-[15px]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+              >
+                <GitHubBrandIcon className="h-[16px] w-[16px]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+              >
+                <FacebookBrandIcon className="h-[16px] w-[16px]" />
+              </a>
+              <a
+                href={PROFILE_DATA.socials.reddit}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Reddit"
+                title="Reddit"
+                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+              >
+                <RedditBrandIcon className="h-[16px] w-[16px]" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* C. Right Content Panel (#1c1f20) — Stacked SECOND below 768px */}
+        <main className="order-2 flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-9 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-9 md:order-3 md:px-10 md:py-11 lg:px-12 lg:py-12">
+          {/* 1. Heading */}
+          <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-[46px] lg:text-[50px]">
+            about me
+          </h1>
+
+          {/* 2. Red italic line: Age / Location (only these two, no "Freelance") */}
+          <p className="mt-3.5 text-[14px] italic tracking-[0.01em] text-[#d62223] sm:text-[15px]">
+            {hasAge ? (
+              <>
+                <span>{aboutPage.age}</span>
+                <span className="mx-2.5 not-italic text-[#6e7375]">/</span>
+                <span>{aboutPage.location}</span>
+              </>
+            ) : (
+              <span>{aboutPage.location}</span>
+            )}
+          </p>
+
+          {/* 3. Exact Biography Paragraph */}
+          <p className="mt-5 text-[13.5px] leading-[1.78] text-[#8e9294] lg:text-[14px]">
+            {aboutPage.paragraph}
+          </p>
+
+          {/* 4. Thin Divider (#252829) */}
+          <hr className="my-7 border-0 border-t border-[#252829]" />
+
+          {/* 5. Two Columns: "my university" & "contact" */}
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8">
+            {/* Column 1: Graduation cap icon, "my university" */}
+            <div>
+              <GraduationCap
+                className="h-7 w-7 text-[#d62223]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <h2 className="mt-3.5 text-[18px] font-bold leading-snug text-white">
+                my university
+              </h2>
+              <p className="mt-2 text-[13px] leading-[1.68] text-[#8e9294]">
+                {aboutPage.university}
+              </p>
+              <p className="mt-1 text-[13px] leading-[1.68] text-[#8e9294]">
+                {aboutPage.department}
+              </p>
+            </div>
+
+            {/* Column 2: Envelope icon, "contact" */}
+            <div>
+              <Mail
+                className="h-7 w-7 text-[#d62223]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <h2 className="mt-3.5 text-[18px] font-bold leading-snug text-white">
+                contact
+              </h2>
+              <p className="mt-2 text-[13px] leading-[1.68] text-[#8e9294]">
+                <a
+                  href={`mailto:${PROFILE_DATA.email}`}
+                  className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
+                >
+                  {PROFILE_DATA.email}
+                </a>
+              </p>
+              <p className="mt-1 text-[13px] leading-[1.68] text-[#8e9294]">
+                {aboutPage.location}
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

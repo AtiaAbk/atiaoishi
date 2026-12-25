@@ -118,4 +118,13 @@ export const PROFILE_DATA = {
     { language: "Bangla", speaking: "Native", writing: "Native" },
     { language: "English", speaking: "Fluent", writing: "Fluent" },
   ],
+  aboutPage: {
+    age: "",
+    location: "Rajshahi, Bangladesh",
+    university:
+      "Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore",
+    department: "Information and Communication Engineering (ICE), 16th batch",
+    paragraph:
+      "I'm Atia Sanjida, a student of Information and Communication Engineering at Bangladesh Army University of Engineering & Technology (BAUET). My interests are Linux, Ubuntu Server, networking, DevOps and cybersecurity. I enjoy building projects and documenting what I learn on GitHub.",
+  },
 } as const;
