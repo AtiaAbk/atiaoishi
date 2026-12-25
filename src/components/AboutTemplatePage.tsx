@@ -418,13 +418,17 @@ export function AboutTemplatePage() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              const downloadLink = document.createElement("a");
-              downloadLink.href = datedCvUrl ?? PROFILE_DATA.cvUrl;
-              downloadLink.download = "Atia_Sanjida_CV.pdf";
-              downloadLink.style.display = "none";
-              document.body.appendChild(downloadLink);
-              downloadLink.click();
-              document.body.removeChild(downloadLink);
+              const targetUrl = datedCvUrl ?? PROFILE_DATA.cvUrl;
+              // Defer download slightly so native view tab opens first
+              window.setTimeout(() => {
+                const downloadLink = document.createElement("a");
+                downloadLink.href = targetUrl;
+                downloadLink.download = "Atia_Sanjida_CV.pdf";
+                downloadLink.style.display = "none";
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+              }, 120);
             }}
             aria-label="Download & View CV"
             className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"
