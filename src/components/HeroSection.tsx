@@ -93,13 +93,13 @@ export function HeroSection() {
           className="relative mt-6 flex w-full shrink-0 items-end justify-center self-end lg:mt-0 lg:w-[46%] lg:justify-end xl:w-[48%]"
         >
           {/* Soft grounded studio shadow behind blazer */}
-          <div className="relative flex w-full max-w-[360px] items-end justify-center sm:max-w-[440px] lg:max-w-[590px] xl:max-w-[650px]">
+          <div className="relative flex w-full max-w-[360px] items-end justify-center sm:max-w-[440px] lg:max-w-[620px] xl:max-w-[760px]">
             <img
               src="/images/profile/atia-hero-blazer-cutout.png"
               alt="Atia Sanjida"
               width={909}
               height={955}
-              className="relative z-10 h-auto max-h-[50svh] w-auto select-none object-contain object-bottom drop-shadow-[14px_12px_28px_rgba(0,0,0,0.45)] sm:max-h-[56svh] lg:max-h-[82svh]"
+              className="relative z-10 h-auto max-h-[50svh] w-auto select-none object-contain object-bottom drop-shadow-[14px_12px_28px_rgba(0,0,0,0.45)] sm:max-h-[56svh] lg:max-h-[78svh]"
             />
           </div>
         </motion.div>
