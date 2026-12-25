@@ -171,10 +171,11 @@ export function AboutTemplatePage() {
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
-  const { isDesktop, scale, sideMargin, vh } = viewportState;
-  const showSideNameLetters = isDesktop && sideMargin >= 110;
-  const leftLetterSize = Math.round(Math.min(168, sideMargin * 0.62, vh * 0.165));
-  const rightLetterSize = Math.round(Math.min(82, sideMargin * 0.34, vh * 0.088));
+  const { isDesktop, scale, sideMargin } = viewportState;
+  const fixedSideWidth = 220;
+  const showSideNameLetters = isDesktop && sideMargin >= 190;
+  const leftLetterSize = 168;
+  const rightLetterSize = 82;
 
   // Real calculated layout scaling via --s avoids parent GPU texture blur
   const scaleVarStyle = {
@@ -345,7 +346,7 @@ export function AboutTemplatePage() {
           <div
             aria-hidden="true"
             className="pointer-events-none fixed left-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between py-[8.5vh] select-none"
-            style={{ width: `${sideMargin}px` }}
+            style={{ width: `${fixedSideWidth}px` }}
           >
             {LEFT_NAME_LETTERS.map((letter, idx) => (
               <MechanicalStencilLetter
@@ -360,7 +361,7 @@ export function AboutTemplatePage() {
           <div
             aria-hidden="true"
             className="pointer-events-none fixed right-0 top-0 bottom-0 z-0 flex flex-col items-center justify-between pt-[10.5vh] pb-[8.5vh] select-none"
-            style={{ width: `${sideMargin}px` }}
+            style={{ width: `${fixedSideWidth}px` }}
           >
             {RIGHT_NAME_LETTERS.map((letter, idx) => (
               <MechanicalStencilLetter
