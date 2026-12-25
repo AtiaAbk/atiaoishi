@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUp, Facebook, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, Facebook, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 function RedditBrandIcon({ className }: { className?: string }) {
@@ -19,6 +19,7 @@ const SOCIAL_ITEMS = [
   { label: "LinkedIn", href: PROFILE_DATA.socials.linkedin, icon: Linkedin },
   { label: "Facebook", href: PROFILE_DATA.socials.facebook, icon: Facebook },
   { label: "Reddit", href: PROFILE_DATA.socials.reddit, icon: RedditBrandIcon },
+  { label: "Discord", href: PROFILE_DATA.socials.discord, icon: MessageSquare },
   { label: "Email", href: `mailto:${PROFILE_DATA.email}`, icon: Mail, external: false },
 ];
 
