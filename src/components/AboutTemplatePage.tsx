@@ -7,8 +7,8 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   BrainCircuit,
   Briefcase,
+  CloudDownload,
   Cpu,
-  FileText,
   FlaskConical,
   FolderKanban,
   GraduationCap,
@@ -389,15 +389,24 @@ export function AboutTemplatePage() {
             })}
           </nav>
 
-          {/* Bottom: Red View CV Icon */}
+          {/* Bottom: Red Cloud Download & View CV Icon */}
           <a
             href={PROFILE_DATA.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View CV"
+            onClick={() => {
+              const downloadLink = document.createElement("a");
+              downloadLink.href = PROFILE_DATA.cvUrl;
+              downloadLink.download = "Atia_Sanjida_CV.pdf";
+              downloadLink.style.display = "none";
+              document.body.appendChild(downloadLink);
+              downloadLink.click();
+              document.body.removeChild(downloadLink);
+            }}
+            aria-label="Download & View CV"
             className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"
           >
-            <FileText
+            <CloudDownload
               className="h-[22px] w-[22px] transition-transform duration-150 group-hover:scale-110 sm:h-[calc(28px*var(--s))] sm:w-[calc(28px*var(--s))]"
               strokeWidth={1.45}
             />
@@ -409,7 +418,7 @@ export function AboutTemplatePage() {
                 aria-hidden="true"
                 className="hidden sm:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
               />
-              View CV
+              Download &amp; View CV
             </span>
           </a>
         </aside>
