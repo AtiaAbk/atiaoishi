@@ -47,7 +47,7 @@ export function Navbar({ variant = "default" }: { variant?: "default" | "hero" }
               height={686}
               className="h-[1.95rem] w-auto translate-y-[4px] object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[2.2rem] sm:translate-y-[5px]"
             />
-            <span className="-ml-[3px] font-sans text-[1.6rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:text-[1.82rem]">
+            <span className="ml-[5px] font-sans text-[1.6rem] font-extrabold leading-none tracking-[-0.02em] text-[#b3263d] transition-colors duration-200 group-hover:text-[#d0344e] sm:ml-[6px] sm:text-[1.82rem]">
               tia
             </span>
           </Link>
