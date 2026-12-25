@@ -153,20 +153,32 @@ test("Multi-page menu routing and Renuvo About page specifications are verified"
   }
 
   // Required palette, typography, and absence of template placeholder strings
-  for (const token of ["#1c1f20", "#171a1b", "#d62223", "#282828", "#252829", "Roboto", "about me", "my university", "contact"]) {
+  for (const token of [
+    "#1c1f20",
+    "#171a1b",
+    "#d62223",
+    "#282828",
+    "#2e3233",
+    "Roboto",
+    "About me",
+    "Education",
+    "Cybersecurity",
+    "AI / ML",
+    "System Engineering",
+  ]) {
     assert.ok(aboutComponentSrc.includes(token), `About page missing required token: ${token}`);
   }
-  for (const forbidden of ["RENUVO", "Creative Resume Template", "Ren Nolan", "Freelance"]) {
+  for (const forbidden of ["RENUVO", "Creative Resume Template", "Ren Nolan", "Freelance", "Developer"]) {
     assert.ok(!aboutComponentSrc.includes(forbidden), `About page must not contain "${forbidden}"`);
   }
 
-  // Exact biography and BAUET 16th batch details
+  // Exact biography, handle, and subtitle line
   assert.ok(
     profileSrc.includes(
-      "I'm Atia Sanjida, a student of Information and Communication Engineering at Bangladesh Army University of Engineering & Technology (BAUET). My interests are Linux, Ubuntu Server, networking, DevOps and cybersecurity. I enjoy building projects and documenting what I learn on GitHub."
+      "I'm Atia Sanjida, a B.Sc. engineering student in Information and Communication Engineering (ICE) at Bangladesh Army University of Engineering & Technology (BAUET), currently in my 3rd year, 2nd semester. I live in Rajshahi, Bangladesh. I work on system engineering, research cybersecurity, and explore AI/ML and Python. I also enjoy Linux, networking and DevOps, and I document what I learn on GitHub."
     ),
     "About page paragraph must match exact specification"
   );
-  assert.ok(profileSrc.includes("Qadirabad, Natore"), "Missing Qadirabad, Natore campus detail");
-  assert.ok(profileSrc.includes("16th batch"), "Missing 16th batch detail");
+  assert.ok(profileSrc.includes("@atia_abk"), "Missing @atia_abk handle");
+  assert.ok(profileSrc.includes("Student / Rajshahi / Bangladesh"), "Missing Student / Rajshahi / Bangladesh subtitle line");
 });
