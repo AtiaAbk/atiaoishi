@@ -278,58 +278,70 @@ export function AboutTemplatePage() {
           </a>
         </aside>
 
-        {/* B. Photo Card — position: relative; overflow: hidden; bg-[#171a1b]; raised z-[2] */}
+        {/* B. Photo Card — Studio low-key portrait lighting, balanced black scrim, raised z-[2] */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group order-1 relative z-[2] flex min-h-[460px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-shadow duration-300 sm:min-h-[500px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)] md:hover:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45),0_0_28px_rgba(97,185,232,0.22)] lg:w-[410px] xl:w-[450px]"
+          className="group order-1 relative z-[2] flex min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#171a1b] shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.04] transition-shadow duration-300 sm:min-h-[520px] md:order-2 md:-my-6 md:min-h-0 md:w-[340px] md:shrink-0 md:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45)] md:hover:shadow-[0_0_40px_rgba(0,0,0,0.55),0_18px_45px_rgba(0,0,0,0.45),0_0_28px_rgba(97,185,232,0.22)] lg:w-[410px] xl:w-[450px]"
         >
-          {/* Full-bleed Photo filling entire card (inset-0 w-full h-full object-cover object-top) */}
-          <img
-            src={PROFILE_DATA.portraitCutoutPng}
-            alt="Atia Sanjida"
-            width={840}
-            height={1050}
-            className="absolute inset-0 z-0 h-full w-full object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_24px_rgba(97,185,232,0.42)]"
+          {/* Layer 0: Deep Low-Key Studio Backdrop behind cutout portrait */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 74% 50% at 50% 31%, #2a2e31 0%, #15181a 55%, #090b0c 100%)",
+            }}
           />
 
-          {/* Subtle Blue Light Highlight on Hover */}
+          {/* Subtle Blue Rim-Light Highlight on Hover */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             style={{
               background:
-                "radial-gradient(circle at 50% 36%, rgba(97, 185, 232, 0.28) 0%, rgba(116, 104, 232, 0.14) 46%, rgba(23, 26, 27, 0) 76%)",
+                "radial-gradient(ellipse 72% 50% at 50% 31%, rgba(97, 185, 232, 0.32) 0%, rgba(116, 104, 232, 0.15) 48%, rgba(9, 11, 12, 0) 78%)",
             }}
           />
 
-          {/* Smooth Black Fade Overlay into #171a1b */}
+          {/* Layer 1: Full-bleed Portrait framed with balanced headroom, reaching bottom edge */}
+          <img
+            src={PROFILE_DATA.portraitCutoutPng}
+            alt="Atia Sanjida"
+            width={960}
+            height={1202}
+            className="absolute inset-x-0 -top-[9%] z-[1] h-[109%] w-full object-cover object-top brightness-[0.96] contrast-[1.03] transition-all duration-500 ease-out group-hover:scale-[1.035] group-hover:brightness-100 group-hover:drop-shadow-[0_0_24px_rgba(97,185,232,0.4)]"
+          />
+
+          {/* Layer 2: Studio Perimeter Vignette + Balanced Multi-Stop Bottom Black Scrim */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1]"
+            className="pointer-events-none absolute inset-0 z-[2]"
             style={{
-              background:
-                "linear-gradient(to bottom, transparent 50%, rgba(23,26,27,0.6) 68%, #171a1b 86%)",
+              background: [
+                "radial-gradient(ellipse 84% 74% at 50% 30%, rgba(10,12,13,0) 44%, rgba(10,12,13,0.38) 76%, rgba(7,9,10,0.82) 100%)",
+                "linear-gradient(to bottom, rgba(13,15,16,0) 35%, rgba(13,15,16,0.24) 48%, rgba(15,18,19,0.66) 61%, rgba(18,21,22,0.9) 73%, rgba(21,24,25,0.98) 84%, #171a1b 95%, #171a1b 100%)",
+              ].join(", "),
             }}
           />
 
-          {/* Name, Red Handle & Social Icons above overlay (z-[2]) */}
-          <div className="relative z-[2] px-6 pt-8 pb-7 text-center">
-            <h2 className="text-[30px] font-bold leading-tight tracking-[-0.01em] text-white lg:text-[34px]">
+          {/* Layer 3: Name, Red Handle & Social Icons crisply highlighted above black scrim */}
+          <div className="relative z-[3] px-6 pt-10 pb-8 text-center">
+            <h2 className="text-[31px] font-bold leading-tight tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] lg:text-[35px]">
               {PROFILE_DATA.name}
             </h2>
-            <p className="mt-1 text-[13px] font-medium text-[#d62223] lg:text-[14px]">
+            <p className="mt-1.5 text-[13.5px] font-medium tracking-[0.02em] text-[#e12728] drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] lg:text-[14.5px]">
               {aboutPage.handle}
             </p>
 
             {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit */}
-            <div className="mt-3.5 flex items-center justify-center gap-5">
+            <div className="mt-4 flex items-center justify-center gap-5">
               <a
                 href={PROFILE_DATA.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <LinkedInIcon className="h-[15px] w-[15px]" />
               </a>
@@ -339,7 +351,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <GitHubBrandIcon className="h-[16px] w-[16px]" />
               </a>
@@ -349,7 +361,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <FacebookBrandIcon className="h-[16px] w-[16px]" />
               </a>
@@ -359,7 +371,7 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Reddit"
                 title="Reddit"
-                className="rounded p-1 text-[#d8dcde] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
+                className="rounded p-1 text-[#eef1f2] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8]"
               >
                 <RedditBrandIcon className="h-[16px] w-[16px]" />
               </a>
