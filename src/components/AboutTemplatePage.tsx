@@ -103,7 +103,7 @@ export function AboutTemplatePage() {
       className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-[#282828] px-4 py-8 text-white sm:px-6 md:px-10 md:py-16"
       style={{ fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
     >
-      {/* Subtle Flowing Diagonal Wave Lines SVG Background matching TEMPLATE */}
+      {/* Subtle Flowing Diagonal Wave Lines SVG Background */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 960"
@@ -354,7 +354,7 @@ export function AboutTemplatePage() {
             about me
           </h1>
 
-          {/* 2. Red italic line: Age / Location (only these two, no "Freelance") */}
+          {/* 2. Red italic line: Age / Location */}
           <p className="mt-3.5 text-[14px] italic tracking-[0.01em] text-[#d62223] sm:text-[15px]">
             {hasAge ? (
               <>
