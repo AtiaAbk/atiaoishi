@@ -129,14 +129,8 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#131517] to-[#0d0f10] p-7 text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] lg:-mr-14 lg:w-[340px] lg:shrink-0 lg:p-9"
+            className="relative z-20 flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#131517] to-[#0d0f10] p-7 text-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.92),0_12px_28px_-8px_rgba(0,0,0,0.75)] lg:-mr-14 lg:w-[340px] lg:shrink-0 lg:p-9"
           >
-            {/* Subtle top crimson accent line */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#d63e38] via-[#e85c3f] to-transparent"
-            />
-
             <div>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
                 Contact Info
@@ -225,7 +219,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="surface-card relative z-10 mt-6 flex-1 rounded-2xl p-7 sm:p-10 lg:mt-0 lg:pl-24"
+            className="relative z-10 mt-6 flex-1 rounded-2xl bg-gradient-to-br from-[#1d2022] to-[#151819] p-7 shadow-[0_30px_70px_-18px_rgba(0,0,0,0.85),0_10px_28px_-10px_rgba(0,0,0,0.65)] sm:p-10 lg:mt-0 lg:pl-24"
           >
             <h1 className="font-heading text-3xl font-extrabold tracking-tight text-portfolio-text sm:text-4xl">
               Get in Touch
