@@ -90,12 +90,12 @@ h6 {
   align-self: end;
   justify-self: center;
   margin-top: 0.5rem;
-  margin-bottom: clamp(5.5rem, 15.5svh, 9rem);
+  margin-bottom: clamp(6.2rem, 17svh, 10rem);
 }
 
 .hero-orb {
-  width: clamp(14.5rem, min(68vw, 40svh), 22.5rem);
-  height: clamp(14.5rem, min(68vw, 40svh), 22.5rem);
+  width: clamp(15.5rem, min(72vw, 44svh), 24rem);
+  height: clamp(15.5rem, min(72vw, 44svh), 24rem);
 }
 
 .hero-portrait-wrap {
@@ -108,13 +108,13 @@ h6 {
 }
 
 .hero-portrait-img {
-  height: clamp(17rem, 50svh, 30rem);
+  height: clamp(17.5rem, 52svh, 31rem);
   width: auto;
   max-width: 94vw;
   object-fit: contain;
   object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
 }
 
 .hero-name-stage {
@@ -124,8 +124,8 @@ h6 {
   padding-bottom: clamp(1rem, 2.2svh, 1.5rem);
 }
 
-/* Mobile (< 480px): single-line ATIA SANJIDA scaled to fit with equal side margins;
-   HIRE ME NOW anchored inside the open gap overlapping the top corners of the letters */
+/* Mobile (< 768px): single-line ATIA SANJIDA with normal tight word gap;
+   HIRE ME NOW sits on the left over the shoulder just above the name */
 .hero-name-inner {
   --hero-name-size: clamp(2.8rem, 16.4vw, 4.35rem);
   position: relative;
@@ -139,9 +139,9 @@ h6 {
 }
 
 .hero-name-gap {
-  position: relative;
+  position: static;
   display: inline-block;
-  width: calc(var(--hero-name-size) * 0.24);
+  width: calc(var(--hero-name-size) * 0.15);
   height: auto;
   align-self: stretch;
   flex-shrink: 0;
@@ -149,18 +149,19 @@ h6 {
 
 .hero-cta-wrap {
   position: absolute;
-  left: 50%;
-  top: calc(var(--hero-name-size) * 0.02);
-  transform: translate(-50%, -56%);
+  left: 0;
+  bottom: calc(100% + 0.55rem);
+  top: auto;
+  transform: none;
 }
 
 .hero-cta-btn {
-  width: clamp(3.15rem, 13.8vw, 4.35rem);
-  height: clamp(3.15rem, 13.8vw, 4.35rem);
+  width: clamp(3.35rem, 14.5vw, 4.65rem);
+  height: clamp(3.35rem, 14.5vw, 4.65rem);
 }
 
 .hero-cta-label {
-  font-size: clamp(0.45rem, 1.9vw, 0.56rem);
+  font-size: clamp(0.48rem, 2vw, 0.6rem);
 }
 
 .hero-display-name {
@@ -169,7 +170,7 @@ h6 {
   white-space: nowrap;
 }
 
-/* Tablet & Mobile Landscape (480px - 1023px): single-line name, button overlaps top in gap */
+/* Mobile Landscape & Large Mobile (480px - 767px): keeps left-shoulder CTA above name */
 @media (min-width: 480px) {
   .hero-eyebrow-text {
     letter-spacing: 0.13em;
@@ -177,7 +178,7 @@ h6 {
 
   .hero-orb-wrap {
     grid-row: 2 / 4;
-    margin-bottom: clamp(4.75rem, 14svh, 10rem);
+    margin-bottom: clamp(5rem, 14.5svh, 10rem);
   }
 
   .hero-portrait-wrap {
@@ -186,8 +187,8 @@ h6 {
 
   .hero-portrait-img {
     height: clamp(16.5rem, 52svh, 32rem);
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
 
   .hero-name-stage {
@@ -205,30 +206,9 @@ h6 {
     font-size: var(--hero-name-size);
     line-height: 0.9;
   }
-
-  .hero-name-gap {
-    display: inline-block;
-    width: calc(var(--hero-name-size) * 0.24);
-    height: auto;
-    align-self: stretch;
-  }
-
-  .hero-cta-wrap {
-    left: 50%;
-    top: calc(var(--hero-name-size) * 0.02);
-    transform: translate(-50%, -56%);
-  }
-
-  .hero-cta-btn {
-    width: clamp(3.65rem, 10.6vw, 5.5rem);
-    height: clamp(3.65rem, 10.6vw, 5.5rem);
-  }
-
-  .hero-cta-label {
-    font-size: clamp(0.48rem, 1.35vw, 0.65rem);
-  }
 }
 
+/* Tablet & Desktop (>= 768px): restore original gap-centered CTA overlapping top of letters */
 @media (min-width: 768px) {
   .hero-main-stage {
     padding-top: clamp(5.25rem, 11svh, 6.5rem);
@@ -241,10 +221,22 @@ h6 {
 
   .hero-portrait-img {
     height: clamp(21rem, 54svh, 33rem);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-name-gap {
+    position: relative;
+    display: inline-block;
+    width: calc(var(--hero-name-size) * 0.24);
+    height: auto;
+    align-self: stretch;
   }
 
   .hero-cta-wrap {
+    left: 50%;
     top: calc(var(--hero-name-size) * 0.02);
+    bottom: auto;
     transform: translate(-50%, -56%);
   }
 
