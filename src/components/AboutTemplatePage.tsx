@@ -622,7 +622,7 @@ export function AboutTemplatePage() {
                 className="group inline-flex items-center gap-1.5 rounded-full border border-[#d62223]/55 bg-[#d62223]/12 px-3.5 py-2 text-[12px] font-semibold tracking-[0.02em] text-[#eef1f2] shadow-[0_8px_22px_-8px_rgba(214,34,35,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d62223] hover:bg-[#d62223] hover:text-white hover:shadow-[0_12px_26px_-6px_rgba(214,34,35,0.7)] sm:gap-[calc(6px*var(--s))] sm:px-[calc(14px*var(--s))] sm:py-[calc(8px*var(--s))] sm:text-[calc(12px*var(--s))]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#d62223] transition-colors group-hover:bg-white sm:h-[calc(6px*var(--s))] sm:w-[calc(6px*var(--s))]" />
-                <span>View Our Services</span>
+                <span>View Services</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#e12728] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:h-[calc(14px*var(--s))] sm:w-[calc(14px*var(--s))]" />
               </Link>
             </motion.div>
