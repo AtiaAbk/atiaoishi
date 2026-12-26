@@ -54,22 +54,11 @@ export function PersistentTopNav() {
       className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 md:px-10 md:py-5 lg:px-14 ${
         isSubpage
           ? isScrolled
-            ? "bg-[#111314]/88 shadow-[0_16px_38px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-            : "bg-[#141718]/45 backdrop-blur-sm"
+            ? "bg-[#111314]/88 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+            : "bg-[#141718]/50 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.82)] backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      {/* Subtle architectural hairline separating header and body on subpages */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent transition-opacity duration-300 ${
-          isSubpage
-            ? isScrolled
-              ? "via-white/[0.16] opacity-100"
-              : "via-white/[0.11] opacity-100"
-            : "via-white/[0.08] opacity-0"
-        }`}
-      />
       {/* Ultra-thin neutral lightray scroll progress matched to the [A] T!A logo */}
       {isSubpage && (
         <motion.span

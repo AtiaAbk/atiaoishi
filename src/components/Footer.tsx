@@ -48,13 +48,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-[#131517] to-[#0e1011] py-10">
-      {/* Subtle top crimson-ember hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-portfolio-primary/55 to-transparent"
-      />
-      {/* Delicate ambient radial glow drifting beneath the top hairline */}
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#131517] to-[#0e1011] py-10 shadow-[0_-22px_50px_-16px_rgba(0,0,0,0.92)]">
+      {/* Delicate ambient radial glow drifting beneath the top edge */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[36rem] -translate-x-1/2 rounded-full bg-portfolio-primary/[0.08] blur-3xl"
