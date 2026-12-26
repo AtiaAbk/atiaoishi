@@ -55,22 +55,21 @@ h6 {
 }
 
 /* ==========================================================================
-   Hero Responsive Layout (Consistent breakpoints: 480px, 768px, 1024px, 1440px)
+   Hero Responsive Layout (Unified cqw composition + desktop proportions)
    ========================================================================== */
 
 .hero-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(11.5rem, 1fr) auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   min-height: 100svh;
   overflow-x: clip;
 }
 
 .hero-main-stage {
-  grid-column: 1;
-  grid-row: 1;
   padding-top: clamp(4.5rem, 10svh, 6rem);
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
 }
 
 .hero-eyebrow-text {
@@ -79,136 +78,104 @@ h6 {
 }
 
 .hero-headline {
-  font-size: clamp(2.1rem, 9.8vw, 4.25rem);
+  font-size: clamp(2.15rem, 9.8vw, 4.35rem);
   line-height: 0.94;
 }
 
-.hero-orb-wrap {
+/* Portrait default (Phone & Tablet Portrait):
+   Headline above, unified composition below at ~95% width with min 72px CTA */
+.hero-composition-shell {
   position: relative;
-  grid-column: 1;
-  grid-row: 2 / 4;
-  align-self: end;
-  justify-self: center;
-  margin-top: 0.5rem;
-  margin-bottom: clamp(6.2rem, 17svh, 10rem);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: clamp(1rem, 2.4svh, 1.65rem);
+}
+
+.hero-composition {
+  container-type: inline-size;
+  position: relative;
+  width: min(95vw, 700px);
+  aspect-ratio: 32 / 27;
+}
+
+.hero-orb-wrap {
+  position: absolute;
+  left: 58%;
+  top: -4cqw;
+  transform: translateX(-50%);
 }
 
 .hero-orb {
-  width: clamp(15.5rem, min(72vw, 44svh), 24rem);
-  height: clamp(15.5rem, min(72vw, 44svh), 24rem);
+  width: 64cqw;
+  height: 64cqw;
 }
 
 .hero-portrait-wrap {
-  position: relative;
-  grid-column: 1;
-  grid-row: 2 / 4;
-  align-self: end;
-  justify-self: center;
-  margin-top: 0.5rem;
+  position: absolute;
+  left: 58%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 84cqw;
+  display: flex;
+  justify-content: center;
 }
 
 .hero-portrait-img {
-  height: clamp(17.5rem, 52svh, 31rem);
+  height: 86cqw;
   width: auto;
-  max-width: 94vw;
+  max-width: none;
   object-fit: contain;
   object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
-.hero-name-stage {
-  grid-column: 1;
-  grid-row: 3;
-  padding-top: 0;
-  padding-bottom: clamp(1rem, 2.2svh, 1.5rem);
-}
-
-/* Mobile (< 768px): single-line ATIA SANJIDA with normal tight word gap;
-   HIRE ME NOW sits on the left over the shoulder just above the name */
-.hero-name-inner {
-  --hero-name-size: clamp(2.8rem, 16.4vw, 4.35rem);
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-}
-
-.hero-name-gap {
-  position: static;
-  display: inline-block;
-  width: calc(var(--hero-name-size) * 0.15);
-  height: auto;
-  align-self: stretch;
-  flex-shrink: 0;
-}
-
-.hero-cta-wrap {
+.hero-comp-fade {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.55rem);
-  top: auto;
-  transform: none;
+  inset-inline: -4vw;
+  bottom: -1px;
+  height: 24cqw;
+  background: linear-gradient(to top, #181a1b 0%, rgba(24, 26, 27, 0.6) 52%, transparent 100%);
 }
 
-.hero-cta-btn {
-  width: clamp(3.35rem, 14.5vw, 4.65rem);
-  height: clamp(3.35rem, 14.5vw, 4.65rem);
-}
-
-.hero-cta-label {
-  font-size: clamp(0.48rem, 2vw, 0.6rem);
+.hero-name-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: fit-content;
 }
 
 .hero-display-name {
-  font-size: var(--hero-name-size);
+  font-size: 19.2cqw;
   line-height: 0.9;
   white-space: nowrap;
 }
 
-/* Mobile Landscape & Large Mobile (480px - 767px): keeps left-shoulder CTA above name */
+.hero-cta-wrap {
+  position: absolute;
+  left: 35%;
+  top: 0.35cqw;
+  transform: translate(-50%, -55%);
+}
+
+.hero-cta-btn {
+  width: max(72px, 11.3cqw);
+  height: max(72px, 11.3cqw);
+}
+
+.hero-cta-label {
+  font-size: clamp(10.5px, 1.25cqw, 12px);
+}
+
 @media (min-width: 480px) {
   .hero-eyebrow-text {
     letter-spacing: 0.13em;
   }
-
-  .hero-orb-wrap {
-    grid-row: 2 / 4;
-    margin-bottom: clamp(5rem, 14.5svh, 10rem);
-  }
-
-  .hero-portrait-wrap {
-    grid-row: 2 / 4;
-  }
-
-  .hero-portrait-img {
-    height: clamp(16.5rem, 52svh, 32rem);
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  }
-
-  .hero-name-stage {
-    padding-top: 0;
-  }
-
-  .hero-name-inner {
-    --hero-name-size: clamp(3.6rem, 14.2vw, 8.6rem);
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: center;
-  }
-
-  .hero-display-name {
-    font-size: var(--hero-name-size);
-    line-height: 0.9;
-  }
 }
 
-/* Tablet & Desktop (>= 768px): restore original gap-centered CTA overlapping top of letters */
 @media (min-width: 768px) {
   .hero-main-stage {
     padding-top: clamp(5.25rem, 11svh, 6.5rem);
@@ -219,42 +186,14 @@ h6 {
     letter-spacing: 0.14em;
   }
 
-  .hero-portrait-img {
-    height: clamp(21rem, 54svh, 33rem);
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .hero-name-gap {
-    position: relative;
-    display: inline-block;
-    width: calc(var(--hero-name-size) * 0.24);
-    height: auto;
-    align-self: stretch;
-  }
-
-  .hero-cta-wrap {
-    left: 50%;
-    top: calc(var(--hero-name-size) * 0.02);
-    bottom: auto;
-    transform: translate(-50%, -56%);
-  }
-
-  .hero-cta-btn {
-    width: clamp(4.75rem, 9.2vw, 5.65rem);
-    height: clamp(4.75rem, 9.2vw, 5.65rem);
-  }
-
-  .hero-cta-label {
-    font-size: clamp(0.58rem, 1.1vw, 0.68rem);
+  .hero-headline {
+    font-size: clamp(3.4rem, 7.2vw, 4.6rem);
   }
 }
 
-@media (min-width: 1024px) and (min-height: 621px) {
+/* Laptop, Desktop & Tablet Landscape: whole hero matches desktop layout */
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
   .hero-section {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     overflow: hidden;
   }
 
@@ -265,86 +204,65 @@ h6 {
   }
 
   .hero-headline {
-    font-size: clamp(3.6rem, min(5.95vw, 9.6svh), 5.35rem);
+    font-size: clamp(3.2rem, min(5.95vw, 9.6svh), 5.35rem);
   }
 
-  .hero-orb-wrap {
-    position: absolute;
-    left: 59%;
-    top: 8%;
-    transform: translateX(-50%);
-    margin: 0;
-  }
-
-  .hero-orb {
-    width: clamp(25rem, min(39vw, 62svh), 37.5rem);
-    height: clamp(25rem, min(39vw, 62svh), 37.5rem);
-  }
-
-  .hero-portrait-wrap {
+  .hero-composition-shell {
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    left: 18%;
-    margin: 0;
-    display: flex;
-    justify-content: center;
+    padding-bottom: clamp(0.85rem, 2.2svh, 1.5rem);
+    pointer-events: none;
+  }
+
+  .hero-composition {
+    width: min(1040px, 72vw, 108svh);
+    aspect-ratio: 32 / 27;
+  }
+
+  .hero-orb-wrap {
+    left: 63.5%;
+    top: 0;
+  }
+
+  .hero-orb {
+    width: 58.125cqw;
+    height: 58.125cqw;
+  }
+
+  .hero-portrait-wrap {
+    left: 63.5%;
+    width: 75cqw;
   }
 
   .hero-portrait-img {
-    height: auto;
-    max-height: 82svh;
-    width: auto;
-    max-width: min(56vw, 909px);
+    height: 78.75cqw;
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
   }
 
-  .hero-name-stage {
-    padding-bottom: clamp(1rem, 2.2svh, 1.5rem);
+  .hero-comp-fade {
+    inset-inline: -20vw;
+    height: 16cqw;
   }
 
-  .hero-name-inner {
-    --hero-name-size: clamp(5.5rem, min(13.1vw, 20.5svh), 12.4rem);
-    position: relative;
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: center;
-    width: fit-content;
-    margin-inline: auto;
-  }
-
-  .hero-display-name {
-    font-size: var(--hero-name-size);
-    line-height: 0.9;
-  }
-
-  .hero-name-gap {
-    display: inline-block;
-    width: calc(var(--hero-name-size) * 0.24);
-    height: auto;
-    align-self: stretch;
+  .hero-name-anchor {
+    pointer-events: auto;
   }
 
   .hero-cta-wrap {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--hero-name-size) * 0.02);
+    left: 35%;
+    top: 0.35cqw;
     transform: translate(-50%, -56%);
-    margin: 0;
   }
 
   .hero-cta-btn {
-    width: clamp(5.25rem, min(8.2vw, 12.5svh), 6.75rem);
-    height: clamp(5.25rem, min(8.2vw, 12.5svh), 6.75rem);
+    width: 11.3cqw;
+    height: 11.3cqw;
   }
 
   .hero-cta-label {
-    font-size: clamp(0.6rem, min(0.9vw, 1.35svh), 0.72rem);
-  }
-}
-
-@media (min-width: 1440px) and (min-height: 621px) {
-  .hero-portrait-img {
-    max-height: 84svh;
+    font-size: clamp(9px, 1.15cqw, 12.5px);
   }
 }
 

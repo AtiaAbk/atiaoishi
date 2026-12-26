@@ -22,28 +22,9 @@ export function HeroSection() {
         }}
       />
 
-      {/* Luminous Circular Backdrop Orb Framed Behind Head/Upper Profile */}
-      <div
-        aria-hidden="true"
-        className="hero-orb-wrap pointer-events-none z-[1]"
-      >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-          className="hero-orb rounded-full"
-          style={{
-            background:
-              "linear-gradient(135deg, #d84b3e 0%, #a82430 34%, rgba(58, 30, 34, 0.52) 66%, rgba(30, 30, 32, 0) 88%)",
-          }}
-        />
-      </div>
-
-      {/* Main Content Stage */}
-      <div className="hero-main-stage relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
-        {/* Top/Middle Editorial Split */}
+      {/* Left Editorial Headline Stage */}
+      <div className="hero-main-stage relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
         <div className="relative flex flex-1 flex-col justify-start lg:flex-row lg:items-center">
-          {/* Left Editorial Statement — strictly 3 clean condensed lines */}
           <div className="relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-10 lg:pt-0">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -82,54 +63,55 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Studio Portrait Layer (never overlaps headline; emerges cleanly from circle) */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
-        className="hero-portrait-wrap pointer-events-none z-[8]"
-      >
-        <div className="relative flex items-end justify-center">
-          <img
-            src="/images/profile/atia-hero-blazer-cutout.png"
-            alt="Atia Sanjida"
-            width={909}
-            height={955}
-            className="hero-portrait-img select-none"
-            style={{
-              filter: "drop-shadow(12px 10px 28px rgba(0, 0, 0, 0.55))",
-            }}
-          />
-        </div>
-      </motion.div>
-
-      {/* Bottom Edge Subtle Grounding Fade */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-24 bg-gradient-to-t from-[#18181a] via-[#18181a]/55 to-transparent sm:h-36"
-      />
-
-      {/* Massive Edge-to-Edge Name Banner + Circular CTA ("HIRE ME NOW") anchored to name container */}
-      <div className="hero-name-stage relative z-[15] mx-auto w-full max-w-[1440px] px-3 sm:px-6 lg:px-10">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
-          className="hero-name-inner"
-        >
-          {/* First word */}
-          <p
-            aria-label="Atia Sanjida"
-            className="hero-display-name select-none font-extrabold uppercase tracking-[-0.015em] text-white"
-            style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-            }}
+      {/* Unified Composition: Red Circle + Portrait + Name + HIRE ME NOW */}
+      <div className="hero-composition-shell">
+        <div className="hero-composition">
+          {/* Luminous Circular Backdrop Orb Behind Head & Shoulders */}
+          <div
+            aria-hidden="true"
+            className="hero-orb-wrap pointer-events-none z-[1]"
           >
-            ATIA
-          </p>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="hero-orb rounded-full"
+              style={{
+                background:
+                  "linear-gradient(135deg, #d84b3e 0%, #a82430 34%, rgba(58, 30, 34, 0.52) 66%, rgba(30, 30, 32, 0) 88%)",
+              }}
+            />
+          </div>
 
-          {/* Gap anchor between ATIA and SANJIDA so the CTA never drifts across widths */}
-          <div className="hero-name-gap">
+          {/* Studio Portrait */}
+          <div className="hero-portrait-wrap pointer-events-none z-[8]">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
+              className="flex justify-center"
+            >
+              <img
+                src="/images/profile/atia-hero-blazer-cutout.png"
+                alt="Atia Sanjida"
+                width={909}
+                height={955}
+                className="hero-portrait-img select-none"
+                style={{
+                  filter: "drop-shadow(12px 10px 28px rgba(0, 0, 0, 0.55))",
+                }}
+              />
+            </motion.div>
+          </div>
+
+          {/* Soft Grounding Fade Behind Name */}
+          <div
+            aria-hidden="true"
+            className="hero-comp-fade pointer-events-none z-[10]"
+          />
+
+          {/* Single-Line Name + Gap-Overlapping Circular CTA ("HIRE ME NOW") */}
+          <div className="hero-name-anchor z-[15]">
             <div className="hero-cta-wrap z-20">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
@@ -138,7 +120,7 @@ export function HeroSection() {
               >
                 <Link
                   href="/hire"
-                  className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-1.5 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)] sm:p-2"
+                  className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
                 >
                   <span className="hero-cta-label font-sans font-bold uppercase leading-[1.2] tracking-[0.05em] text-white">
                     Hire Me{" "}
@@ -148,19 +130,21 @@ export function HeroSection() {
                 </Link>
               </motion.div>
             </div>
-          </div>
 
-          {/* Second word */}
-          <p
-            aria-hidden="true"
-            className="hero-display-name select-none font-extrabold uppercase tracking-[-0.015em] text-white"
-            style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-            }}
-          >
-            SANJIDA
-          </p>
-        </motion.div>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
+              aria-label="Atia Sanjida"
+              className="hero-display-name select-none text-center font-extrabold uppercase tracking-[-0.015em] text-white"
+              style={{
+                fontFamily: "'Barlow Condensed', sans-serif",
+              }}
+            >
+              ATIA SANJIDA
+            </motion.p>
+          </div>
+        </div>
       </div>
     </section>
   );
