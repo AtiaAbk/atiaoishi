@@ -130,7 +130,6 @@ export function ServicesSection() {
           <SectionHeader
             eyebrow="Services"
             title="Services & Gigs"
-            subtitle="Browse focused engineering gigs with transparent packages—order directly or request a custom scope."
           />
 
           <button
@@ -297,7 +296,6 @@ export function ServicesSection() {
           <SectionHeader
             eyebrow="Resources"
             title="Downloads & Digital Packs"
-            subtitle="Free verified documents and practical engineering guides available on request."
           />
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -365,12 +363,6 @@ export function ServicesSection() {
               </motion.article>
             ))}
           </div>
-
-          <p className="mt-5 text-xs text-portfolio-muted/80">
-            Note: Direct gig orders and paid resource requests open a pre-filled confirmation email to{" "}
-            <span className="font-mono text-portfolio-text">{PROFILE_DATA.email}</span> so payment
-            (bKash / Nagad / Bank / Card) is confirmed safely with zero hidden fees.
-          </p>
         </div>
       </div>
 

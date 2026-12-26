@@ -47,7 +47,6 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
           <SectionHeader
             eyebrow="GitHub"
             title="Live GitHub Activity"
-            subtitle="Live activity and metrics automatically updated from GitHub contributions."
           />
 
           <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
