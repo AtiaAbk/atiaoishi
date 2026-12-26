@@ -35,7 +35,6 @@ export const PROFILE_DATA = {
     twitter: "https://twitter.com/AtiaOishe",
     facebook: "https://www.facebook.com/AtiaAbk",
     discord: "https://discord.com/users/atia_abk",
-    reddit: "https://www.reddit.com/user/Funny_Trust8933/",
     existingPortfolio: "https://atiaoishi.pages.dev",
     foxbat: "https://foxbatintelligence.pages.dev/",
   },
@@ -69,12 +68,6 @@ export const PROFILE_DATA = {
       label: "Facebook",
       handle: "@AtiaAbk",
       href: "https://www.facebook.com/AtiaAbk",
-    },
-    {
-      id: "reddit",
-      label: "Reddit",
-      handle: "u/Funny_Trust8933",
-      href: "https://www.reddit.com/user/Funny_Trust8933/",
     },
   ] as ContactChannel[],
   aboutSpecs: [

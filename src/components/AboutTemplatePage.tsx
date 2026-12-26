@@ -112,14 +112,6 @@ function FacebookBrandIcon({ className }: { className?: string }) {
   );
 }
 
-function RedditBrandIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M22 11.78c0-1.24-1-2.25-2.24-2.25-.6 0-1.15.24-1.55.63-1.53-1.09-3.63-1.8-5.97-1.89l1.02-4.78 3.31.71c.04.86.75 1.55 1.62 1.55.9 0 1.63-.73 1.63-1.63S19.09 2.5 18.19 2.5c-.64 0-1.19.37-1.46.91l-3.7-.79a.56.56 0 0 0-.66.43l-1.14 5.34c-2.39.07-4.54.78-6.1 1.88a2.23 2.23 0 0 0-1.56-.63C2.33 9.64 1.33 10.65 1.33 11.89c0 .91.54 1.69 1.32 2.04-.04.24-.06.48-.06.73 0 3.72 4.34 6.74 9.69 6.74s9.69-3.02 9.69-6.74c0-.25-.02-.5-.06-.74.66-.38 1.09-1.1 1.09-1.94zM7.85 13.39c0-.9.73-1.63 1.63-1.63s1.63.73 1.63 1.63-.73 1.63-1.63 1.63-1.63-.73-1.63-1.63zm8.89 4.31c-1.11 1.11-3.23 1.19-4.46 1.19-1.23 0-3.36-.09-4.46-1.19a.48.48 0 0 1 .68-.68c.7.7 2.21.96 3.78.96 1.57 0 3.07-.26 3.78-.96a.48.48 0 0 1 .68.68zm-.26-2.68c-.9 0-1.63-.73-1.63-1.63s.73-1.63 1.63-1.63 1.63.73 1.63 1.63-.73 1.63-1.63 1.63z" />
-    </svg>
-  );
-}
-
 function computeDesktopScale(vw: number, vh: number): number {
   const widthScale = vw < 768 ? (vw - 24) / BASE_CARD_WIDTH : (vw - 64) / BASE_CARD_WIDTH;
   const heightScale = (vh - 76) / BASE_CARD_HEIGHT;
@@ -531,7 +523,7 @@ export function AboutTemplatePage() {
               {aboutPage.handle}
             </p>
 
-            {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (>= 44px touch targets) */}
+            {/* Social Icons Row: LinkedIn, GitHub, Facebook (>= 44px touch targets) */}
             <div className="mt-3 flex items-center justify-center gap-2 sm:gap-3 lg:mt-[calc(14px*var(--s))] lg:gap-[calc(8px*var(--s))]">
               <a
                 href={PROFILE_DATA.socials.linkedin}
@@ -562,16 +554,6 @@ export function AboutTemplatePage() {
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
               >
                 <FacebookBrandIcon className="h-[19px] w-[19px] lg:h-[calc(20px*var(--s))] lg:w-[calc(20px*var(--s))]" />
-              </a>
-              <a
-                href={PROFILE_DATA.socials.reddit}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Reddit"
-                title="Reddit"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
-              >
-                <RedditBrandIcon className="h-[19px] w-[19px] lg:h-[calc(20px*var(--s))] lg:w-[calc(20px*var(--s))]" />
               </a>
             </div>
           </motion.div>

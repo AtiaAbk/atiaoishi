@@ -76,7 +76,6 @@ test("CV research numbers, academic CGPA, and ongoing training separation are ac
     "https://twitter.com/AtiaOishe",
     "https://discord.com/users/atia_abk",
     "https://www.facebook.com/AtiaAbk",
-    "https://www.reddit.com/user/Funny_Trust8933/",
   ]) {
     assert.ok(profileSrc.includes(contactItem), `Missing AtiaAbk profile contact item: ${contactItem}`);
   }
