@@ -34,7 +34,7 @@ export function PersistentTopNav() {
   }, [currentPath]);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 18);
+    const onScroll = () => setIsScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -51,12 +51,16 @@ export function PersistentTopNav() {
 
   return (
     <header
-      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-2 transition-all duration-300 sm:px-5 md:px-10 md:py-1.5 lg:px-14 ${
+      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 flex w-full flex-col px-3 py-2 transition-all duration-200 sm:px-5 md:px-10 md:py-1.5 lg:px-14 ${
         isSubpage
           ? isScrolled
-            ? "bg-[#111314]/88 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+            ? "bg-[#111314]/[0.96] shadow-[0_18px_42px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl"
             : "bg-[#141718]/50 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.82)] backdrop-blur-md"
-          : "bg-transparent"
+          : isScrolled
+            ? isAbout
+              ? "bg-[#282828]/[0.96] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)] backdrop-blur-md"
+              : "bg-[#1e1e20]/[0.96] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)] backdrop-blur-md"
+            : "bg-transparent"
       }`}
     >
       {/* Ultra-thin neutral lightray scroll progress matched to the [A] T!A logo */}

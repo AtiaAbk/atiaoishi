@@ -4,13 +4,21 @@
 
 :root {
   color-scheme: dark;
+  --header-height: 60px;
   --font-manrope: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   scrollbar-gutter: stable;
   background-color: #181a1b;
   color: #F4F5F6;
@@ -71,58 +79,59 @@ h6 {
 }
 
 .hero-headline {
-  font-size: clamp(2.35rem, 10.4vw, 4.5rem);
+  font-size: clamp(2.1rem, 9.8vw, 4.25rem);
   line-height: 0.94;
 }
 
 .hero-orb-wrap {
   position: relative;
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 2 / 4;
   align-self: end;
   justify-self: center;
   margin-top: 0.5rem;
-  margin-bottom: clamp(1rem, 4svh, 2.5rem);
+  margin-bottom: clamp(5.5rem, 15.5svh, 9rem);
 }
 
 .hero-orb {
-  width: clamp(13rem, min(58vw, 38svh), 22.5rem);
-  height: clamp(13rem, min(58vw, 38svh), 22.5rem);
+  width: clamp(14.5rem, min(68vw, 40svh), 22.5rem);
+  height: clamp(14.5rem, min(68vw, 40svh), 22.5rem);
 }
 
 .hero-portrait-wrap {
   position: relative;
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 2 / 4;
   align-self: end;
   justify-self: center;
   margin-top: 0.5rem;
 }
 
 .hero-portrait-img {
-  height: clamp(15.5rem, 44svh, 28rem);
+  height: clamp(17rem, 50svh, 30rem);
   width: auto;
   max-width: 94vw;
   object-fit: contain;
   object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
 }
 
 .hero-name-stage {
   grid-column: 1;
   grid-row: 3;
-  padding-top: 0.35rem;
+  padding-top: 0;
   padding-bottom: clamp(1rem, 2.2svh, 1.5rem);
 }
 
-/* Mobile (< 480px): name stacks on two lines with HIRE ME NOW centered between them */
+/* Mobile (< 480px): single-line ATIA SANJIDA scaled to fit with equal side margins;
+   HIRE ME NOW anchored inside the open gap overlapping the top corners of the letters */
 .hero-name-inner {
-  --hero-name-size: clamp(3.35rem, 15.5vw, 4.75rem);
+  --hero-name-size: clamp(2.8rem, 16.4vw, 4.35rem);
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  align-items: baseline;
   justify-content: center;
   width: fit-content;
   max-width: 100%;
@@ -131,33 +140,32 @@ h6 {
 
 .hero-name-gap {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 3.15rem;
-  width: 100%;
+  display: inline-block;
+  width: calc(var(--hero-name-size) * 0.24);
+  height: auto;
+  align-self: stretch;
   flex-shrink: 0;
 }
 
 .hero-cta-wrap {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  top: calc(var(--hero-name-size) * 0.02);
+  transform: translate(-50%, -56%);
 }
 
 .hero-cta-btn {
-  width: 3.75rem;
-  height: 3.75rem;
+  width: clamp(3.15rem, 13.8vw, 4.35rem);
+  height: clamp(3.15rem, 13.8vw, 4.35rem);
 }
 
 .hero-cta-label {
-  font-size: 0.5rem;
+  font-size: clamp(0.45rem, 1.9vw, 0.56rem);
 }
 
 .hero-display-name {
   font-size: var(--hero-name-size);
-  line-height: 0.88;
+  line-height: 0.9;
   white-space: nowrap;
 }
 
