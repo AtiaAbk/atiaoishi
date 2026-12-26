@@ -23,9 +23,9 @@ export function HeroSection() {
       />
 
       {/* Left Editorial Headline Stage */}
-      <div className="hero-main-stage relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
+      <div className="hero-main-stage pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
         <div className="relative flex flex-1 flex-col justify-start lg:flex-row lg:items-center">
-          <div className="relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-24 lg:pt-0 xl:-mt-28">
+          <div className="pointer-events-auto relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-24 lg:pt-0 xl:-mt-28">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -111,8 +111,8 @@ export function HeroSection() {
           />
 
           {/* Single-Line Name + Gap-Overlapping Circular CTA ("HIRE ME NOW") */}
-          <div className="hero-name-anchor z-[15]">
-            <div className="hero-cta-wrap z-20">
+          <div className="hero-name-anchor pointer-events-auto z-[15]">
+            <div className="hero-cta-wrap pointer-events-auto z-20">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -120,7 +120,7 @@ export function HeroSection() {
               >
                 <Link
                   href="/hire"
-                  className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
+                  className="hero-cta-btn group pointer-events-auto flex cursor-pointer items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
                 >
                   <span className="hero-cta-label font-sans font-bold uppercase leading-[1.2] tracking-[0.05em] text-white">
                     Hire Me{" "}
