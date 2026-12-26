@@ -42,7 +42,7 @@ export function FloatingServicesButton() {
           router.push("/services");
         }}
         aria-label="View Services"
-        className="group relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border border-[#ff8970]/45 bg-gradient-to-r from-[#d63e38] via-[#e3523d] to-[#c9342e] py-2.5 pr-4 pl-3 text-xs font-semibold tracking-[0.03em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-6px_rgba(214,62,56,0.65)] transition-shadow duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_14px_34px_-6px_rgba(232,92,63,0.85)] active:cursor-grabbing sm:text-[13px]"
+        className="group relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#d63e38] via-[#e3523d] to-[#c9342e] py-2.5 pr-4 pl-3 text-xs font-semibold tracking-[0.03em] text-white shadow-[0_14px_32px_-6px_rgba(214,62,56,0.72),0_6px_16px_-4px_rgba(0,0,0,0.75)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_18px_38px_-6px_rgba(232,92,63,0.9),0_8px_20px_-4px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:text-[13px]"
       >
         {/* Subtle sweeping sheen on hover */}
         <span

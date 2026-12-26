@@ -40,7 +40,7 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
     <section
       id="github"
       aria-label="GitHub Analytics and Live Activity"
-      className="relative border-t border-portfolio-border/60 py-20 sm:py-24"
+      className="relative py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -50,8 +50,8 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
             subtitle="Live activity and metrics automatically updated from GitHub contributions."
           />
 
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-portfolio-border bg-portfolio-secondary px-3.5 py-1.5 text-xs text-portfolio-muted">
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#1c2023] px-3.5 py-1.5 text-xs text-portfolio-muted shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85)]">
               <span
                 className={`h-2 w-2 rounded-full ${
                   github.source === "github-live-api"
@@ -71,7 +71,7 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
                 onClick={onRefresh}
                 disabled={loading}
                 aria-label="Refresh live GitHub stats"
-                className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-border bg-portfolio-secondary px-3 py-1.5 text-xs text-portfolio-muted transition-all duration-200 hover:border-portfolio-primary/60 hover:text-white disabled:opacity-60"
+                className="solid-pill-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium disabled:opacity-60"
               >
                 <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
                 <span>{loading ? "Syncing..." : "Refresh"}</span>
@@ -193,7 +193,7 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
             </div>
 
             {/* Authentic Contribution Graph SVG from AtiaAbk profile repo */}
-            <div className="mt-6 border-t border-portfolio-border pt-5">
+            <div className="mt-7 pt-2">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold tracking-wider text-portfolio-muted uppercase">
                   Recent Contribution Activity Graph
@@ -202,13 +202,13 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
                   href={github.profile.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-portfolio-lavender hover:text-portfolio-text"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-portfolio-lavender transition-colors hover:text-white"
                 >
                   @AtiaAbk
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
-              <div className="mt-3 overflow-hidden rounded-xl border border-portfolio-border bg-portfolio-secondary p-2">
+              <div className="mt-3 overflow-hidden rounded-xl bg-[#141719] p-3 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.88)]">
                 <img
                   src="/images/github/contribution-graph.svg"
                   alt="AtiaAbk recent GitHub contribution activity graph"
@@ -249,7 +249,7 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block rounded-xl border border-portfolio-border/80 bg-portfolio-bg/55 p-3.5 transition hover:border-portfolio-primary/55 hover:bg-portfolio-bg"
+                    className="block rounded-xl bg-[#141719] p-3.5 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.82)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1d2125] hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.92),0_0_20px_-6px_rgba(214,62,56,0.42)]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate font-mono text-xs font-semibold text-portfolio-lavender sm:text-sm">

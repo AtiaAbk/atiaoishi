@@ -25,7 +25,7 @@ export function ExperienceSection() {
           {/* Experience Column */}
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-portfolio-primary/25 bg-portfolio-primary/15 text-portfolio-lavender shadow-[0_0_20px_-6px_rgba(214,62,56,0.45)]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85),0_0_20px_-6px_rgba(214,62,56,0.5)]">
                 <Briefcase className="h-4 w-4" />
               </div>
               <h3 className="font-heading text-xl font-bold text-portfolio-text">
@@ -34,10 +34,10 @@ export function ExperienceSection() {
             </div>
 
             <div className="relative mt-6 space-y-5 pl-7">
-              {/* Crisp gradient timeline rail aligned cleanly from first dot to last dot */}
+              {/* Soft ambient gradient timeline rail aligned cleanly from first dot to last dot */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-7 bottom-7 left-[6px] w-[1.5px] bg-gradient-to-b from-portfolio-primary via-portfolio-border to-transparent"
+                className="pointer-events-none absolute top-7 bottom-7 left-[6px] w-[2px] rounded-full bg-gradient-to-b from-portfolio-primary/70 via-white/10 to-transparent"
               />
               {EXPERIENCE_TIMELINE.map((item, idx) => (
                 <motion.div
@@ -50,17 +50,17 @@ export function ExperienceSection() {
                     delay: prefersReducedMotion ? 0 : idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="surface-card group relative rounded-2xl p-5 hover:-translate-y-1"
+                  className="surface-card group relative rounded-2xl p-5 hover:-translate-y-1.5"
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-6 -left-[28px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-primary bg-portfolio-bg transition-transform duration-200 group-hover:scale-125 ${
+                    className={`absolute top-6 -left-[28px] h-3.5 w-3.5 rounded-full bg-portfolio-primary shadow-[0_0_14px_rgba(214,62,56,0.8)] transition-transform duration-200 group-hover:scale-125 ${
                       idx === 0 ? "animate-pulse-glow" : ""
                     }`}
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full border border-portfolio-primary/25 bg-portfolio-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-portfolio-lavender">
+                    <span className="rounded-full bg-[#26191a] px-2.5 py-0.5 text-[11px] font-semibold text-portfolio-lavender shadow-[0_6px_14px_-4px_rgba(0,0,0,0.8)]">
                       {item.type}
                     </span>
                     <span className="font-mono text-xs text-portfolio-muted">
@@ -104,7 +104,7 @@ export function ExperienceSection() {
           {/* Education Column */}
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-portfolio-sky/25 bg-portfolio-sky/10 text-portfolio-sky">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#241b19] text-portfolio-sky shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85)]">
                 <GraduationCap className="h-4 w-4" />
               </div>
               <h3 className="font-heading text-xl font-bold text-portfolio-text">
@@ -115,7 +115,7 @@ export function ExperienceSection() {
             <div className="relative mt-6 space-y-5 pl-7">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-7 bottom-7 left-[6px] w-[1.5px] bg-gradient-to-b from-portfolio-sky/80 via-portfolio-border to-transparent"
+                className="pointer-events-none absolute top-7 bottom-7 left-[6px] w-[2px] rounded-full bg-gradient-to-b from-portfolio-sky/75 via-white/10 to-transparent"
               />
               {PROFILE_DATA.education.map((edu, idx) => (
                 <motion.div
@@ -128,18 +128,18 @@ export function ExperienceSection() {
                     delay: prefersReducedMotion ? 0 : idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="surface-card group relative rounded-2xl p-5 hover:-translate-y-1"
+                  className="surface-card group relative rounded-2xl p-5 hover:-translate-y-1.5"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-6 -left-[28px] h-3.5 w-3.5 rounded-full border-2 border-portfolio-sky bg-portfolio-bg transition-transform duration-200 group-hover:scale-125 group-hover:border-portfolio-lavender"
+                    className="absolute top-6 -left-[28px] h-3.5 w-3.5 rounded-full bg-portfolio-sky shadow-[0_0_14px_rgba(232,92,63,0.75)] transition-transform duration-200 group-hover:scale-125"
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs text-portfolio-muted">
                       {edu.period}
                     </span>
-                    <span className="rounded-full border border-portfolio-sky/30 bg-portfolio-sky/10 px-3 py-0.5 font-mono text-xs font-semibold text-portfolio-sky">
+                    <span className="rounded-full bg-[#241b19] px-3 py-0.5 font-mono text-xs font-semibold text-portfolio-sky shadow-[0_6px_14px_-4px_rgba(0,0,0,0.8)]">
                       {edu.result}
                     </span>
                   </div>

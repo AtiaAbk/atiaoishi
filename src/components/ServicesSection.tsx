@@ -144,7 +144,7 @@ export function ServicesSection() {
               });
               setSubmitted(false);
             }}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-portfolio-primary/45 bg-portfolio-primary/15 px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary hover:bg-portfolio-primary sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-[#2a191a] px-4 py-2 text-xs font-semibold text-white shadow-[0_12px_26px_-6px_rgba(0,0,0,0.86)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:shadow-[0_16px_30px_-6px_rgba(214,62,56,0.75)] sm:self-auto"
           >
             <Mail className="h-3.5 w-3.5 text-portfolio-lavender" />
             <span>Custom Order</span>
@@ -152,7 +152,7 @@ export function ServicesSection() {
         </div>
 
         {/* Category Filter Pills (Fiverr/Upwork style) */}
-        <div className="mt-8 flex flex-wrap items-center gap-2">
+        <div className="mt-8 flex flex-wrap items-center gap-2.5">
           {GIG_CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -160,10 +160,10 @@ export function ServicesSection() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${
                   active
-                    ? "border-portfolio-primary bg-portfolio-primary text-white shadow-[0_8px_22px_-8px_rgba(214,62,56,0.75)]"
-                    : "border-portfolio-border bg-portfolio-secondary/80 text-portfolio-muted hover:border-portfolio-primary/50 hover:text-white"
+                    ? "bg-portfolio-primary text-white shadow-[0_12px_26px_-6px_rgba(214,62,56,0.78)] hover:-translate-y-0.5"
+                    : "bg-[#1c2023] text-portfolio-muted shadow-[0_10px_22px_-6px_rgba(0,0,0,0.82)] hover:-translate-y-0.5 hover:bg-[#262b2f] hover:text-white hover:shadow-[0_14px_28px_-6px_rgba(0,0,0,0.9),0_0_20px_-6px_rgba(214,62,56,0.45)]"
                 }`}
               >
                 {category === "All" ? "All Gigs" : category}
@@ -185,20 +185,20 @@ export function ServicesSection() {
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="surface-card group flex flex-col justify-between overflow-hidden rounded-2xl hover:-translate-y-1"
+              className="surface-card group flex flex-col justify-between overflow-hidden rounded-2xl hover:-translate-y-1.5"
             >
               <div>
                 {/* Gig Visual Cover Banner */}
                 <div
-                  className={`relative flex h-36 items-center justify-between overflow-hidden border-b border-white/[0.06] bg-gradient-to-br ${gig.accentGradient} px-6`}
+                  className={`relative flex h-36 items-center justify-between overflow-hidden bg-gradient-to-br ${gig.accentGradient} px-6 shadow-[0_14px_28px_-12px_rgba(0,0,0,0.85)]`}
                 >
                   <div className="relative z-10 flex flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 font-mono text-[10.5px] font-medium tracking-wider text-white/90 uppercase backdrop-blur-sm">
+                      <span className="rounded-full bg-black/55 px-2.5 py-0.5 font-mono text-[10.5px] font-medium tracking-wider text-white/95 uppercase shadow-[0_6px_14px_-4px_rgba(0,0,0,0.8)] backdrop-blur-sm">
                         {gig.category}
                       </span>
                       {gig.badge && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-portfolio-primary/50 bg-portfolio-primary/25 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#ffd7ce] backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-portfolio-primary/85 px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-[0_8px_18px_-4px_rgba(214,62,56,0.7)] backdrop-blur-sm">
                           <Sparkles className="h-3 w-3" />
                           {gig.badge}
                         </span>
@@ -221,7 +221,7 @@ export function ServicesSection() {
                       alt={PROFILE_DATA.name}
                       width={32}
                       height={32}
-                      className="h-7 w-7 rounded-full border border-white/15 object-cover object-top"
+                      className="h-7 w-7 rounded-full object-cover object-top shadow-[0_6px_14px_-2px_rgba(0,0,0,0.85)]"
                     />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-portfolio-text">
@@ -242,7 +242,7 @@ export function ServicesSection() {
                     {gig.packages.map((pkg) => (
                       <div
                         key={pkg.name}
-                        className="rounded-xl border border-white/[0.06] bg-portfolio-bg/65 px-2.5 py-2 text-center"
+                        className="rounded-xl bg-[#141719] px-2.5 py-2 text-center shadow-[0_8px_18px_-6px_rgba(0,0,0,0.82)]"
                       >
                         <p className="font-mono text-[10px] tracking-wider text-portfolio-muted uppercase">
                           {pkg.name}
@@ -269,7 +269,7 @@ export function ServicesSection() {
               </div>
 
               {/* Card Footer CTA */}
-              <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] bg-[#131516]/65 px-6 py-4">
+              <div className="flex items-center justify-between gap-3 bg-[#131618]/90 px-6 py-4 shadow-[0_-12px_26px_-12px_rgba(0,0,0,0.85)]">
                 <div>
                   <p className="font-mono text-[10px] tracking-wider text-portfolio-muted uppercase">
                     Starting at
@@ -282,7 +282,7 @@ export function ServicesSection() {
                 <button
                   type="button"
                   onClick={() => openGigOrder(gig)}
-                  className="inline-flex items-center gap-2 rounded-full bg-portfolio-primary px-5 py-2.5 text-xs font-semibold text-white shadow-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e04b42] sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-portfolio-primary px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_26px_-6px_rgba(214,62,56,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e24b43] hover:shadow-[0_16px_32px_-6px_rgba(214,62,56,0.9)] sm:text-sm"
                 >
                   <span>Select Package</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -293,7 +293,7 @@ export function ServicesSection() {
         </div>
 
         {/* Downloadable Resources & Digital Packs */}
-        <div className="mt-16 border-t border-white/[0.06] pt-14">
+        <div className="mt-16 pt-10">
           <SectionHeader
             eyebrow="Resources"
             title="Downloads & Digital Packs"
@@ -312,18 +312,18 @@ export function ServicesSection() {
                   delay: prefersReducedMotion ? 0 : idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="surface-card flex flex-col justify-between rounded-2xl p-5 hover:-translate-y-1"
+                className="surface-card flex flex-col justify-between rounded-2xl p-5 hover:-translate-y-1.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-portfolio-border bg-portfolio-bg/80 text-portfolio-lavender">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#141719] text-portfolio-lavender shadow-[0_8px_18px_-4px_rgba(0,0,0,0.82)]">
                       <FileText className="h-4 w-4" />
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold shadow-sm ${
                         item.isFree
-                          ? "border border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
-                          : "border border-portfolio-primary/35 bg-portfolio-primary/15 text-portfolio-lavender"
+                          ? "bg-emerald-500/18 text-emerald-300"
+                          : "bg-[#2a191a] text-portfolio-lavender"
                       }`}
                     >
                       {item.priceLabel}
@@ -344,10 +344,10 @@ export function ServicesSection() {
                 <button
                   type="button"
                   onClick={() => handleResourceAction(item)}
-                  className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
                     item.isFree
-                      ? "border border-portfolio-border bg-portfolio-bg/80 text-portfolio-text hover:border-portfolio-primary/60 hover:text-white"
-                      : "border border-portfolio-primary/45 bg-portfolio-primary/15 text-portfolio-lavender hover:bg-portfolio-primary hover:text-white"
+                      ? "bg-[#15181b] text-portfolio-text shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85)] hover:bg-[#24292e] hover:text-white hover:shadow-[0_14px_28px_-6px_rgba(0,0,0,0.92),0_0_20px_-6px_rgba(214,62,56,0.45)]"
+                      : "bg-[#2a191a] text-white shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85)] hover:bg-portfolio-primary hover:shadow-[0_14px_28px_-6px_rgba(214,62,56,0.75)]"
                   }`}
                 >
                   {item.isFree ? (
@@ -399,12 +399,12 @@ export function ServicesSection() {
                 type="button"
                 onClick={() => setOrderTarget(null)}
                 aria-label="Close order modal"
-                className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-portfolio-border bg-portfolio-bg/80 text-portfolio-muted transition hover:border-portfolio-primary hover:text-white"
+                className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#15181b] text-portfolio-muted shadow-[0_8px_18px_-4px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-primary/35 bg-portfolio-primary/15 px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-portfolio-lavender uppercase">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a191a] px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-portfolio-lavender uppercase shadow-sm">
                 {orderTarget.kind}
               </span>
               <h3 className="mt-2.5 pr-8 font-heading text-lg font-bold leading-snug text-portfolio-text sm:text-xl">
@@ -422,10 +422,10 @@ export function ServicesSection() {
                           key={pkg.name}
                           type="button"
                           onClick={() => setSelectedPkgIndex(idx)}
-                          className={`rounded-xl border px-3 py-2 text-center transition ${
+                          className={`rounded-xl px-3 py-2 text-center transition-all duration-200 ${
                             active
-                              ? "border-portfolio-primary bg-portfolio-primary/15 text-white"
-                              : "border-portfolio-border bg-portfolio-bg/70 text-portfolio-muted hover:border-portfolio-primary/45 hover:text-white"
+                              ? "bg-portfolio-primary text-white shadow-[0_10px_24px_-6px_rgba(214,62,56,0.75)]"
+                              : "bg-[#14171a] text-portfolio-muted shadow-[0_8px_18px_-6px_rgba(0,0,0,0.82)] hover:bg-[#1e2327] hover:text-white"
                           }`}
                         >
                           <p className="font-mono text-[10px] uppercase">{pkg.name}</p>
@@ -435,7 +435,7 @@ export function ServicesSection() {
                     })}
                   </div>
                   {activePackage && (
-                    <div className="mt-3 rounded-xl border border-white/[0.06] bg-portfolio-bg/65 p-3">
+                    <div className="mt-3 rounded-xl bg-[#14171a] p-3 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.84)]">
                       <p className="text-xs font-medium text-portfolio-text">
                         {activePackage.summary}
                       </p>
@@ -448,7 +448,7 @@ export function ServicesSection() {
               )}
 
               {submitted ? (
-                <div className="mt-5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+                <div className="mt-5 rounded-xl bg-emerald-500/15 p-4 text-sm text-emerald-200 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.85)]">
                   <p className="font-semibold">Email draft opened!</p>
                   <p className="mt-1 text-xs text-emerald-100/85">
                     Send the pre-filled email to <span className="font-mono">{PROFILE_DATA.email}</span> to
@@ -468,7 +468,7 @@ export function ServicesSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Rafiq Ahmed"
-                        className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-3.5 py-2 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl bg-[#121518] px-3.5 py-2.5 text-sm text-portfolio-text shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)] placeholder:text-portfolio-muted/60 focus:ring-2 focus:ring-portfolio-primary/65 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -481,7 +481,7 @@ export function ServicesSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-3.5 py-2 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl bg-[#121518] px-3.5 py-2.5 text-sm text-portfolio-text shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)] placeholder:text-portfolio-muted/60 focus:ring-2 focus:ring-portfolio-primary/65 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -498,10 +498,10 @@ export function ServicesSection() {
                             key={method}
                             type="button"
                             onClick={() => setPaymentMethod(method)}
-                            className={`rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${
+                            className={`rounded-xl px-3 py-2 text-left text-xs font-medium transition-all duration-200 ${
                               active
-                                ? "border-portfolio-primary bg-portfolio-primary/15 text-white"
-                                : "border-portfolio-border bg-portfolio-bg/70 text-portfolio-muted hover:border-portfolio-primary/45 hover:text-white"
+                                ? "bg-portfolio-primary text-white shadow-[0_10px_22px_-6px_rgba(214,62,56,0.75)]"
+                                : "bg-[#14171a] text-portfolio-muted shadow-[0_8px_18px_-6px_rgba(0,0,0,0.82)] hover:bg-[#1e2327] hover:text-white"
                             }`}
                           >
                             {method}
@@ -520,13 +520,13 @@ export function ServicesSection() {
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Briefly describe your target URL, dataset, timeline, or question..."
-                      className="mt-1.5 w-full resize-y rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-3.5 py-2 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                      className="mt-1.5 w-full resize-y rounded-xl bg-[#121518] px-3.5 py-2.5 text-sm text-portfolio-text shadow-[inset_0_2px_8px_rgba(0,0,0,0.65)] placeholder:text-portfolio-muted/60 focus:ring-2 focus:ring-portfolio-primary/65 focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-portfolio-primary px-6 py-2.5 text-sm font-semibold text-white shadow-accent transition duration-200 hover:bg-[#e04b42]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-portfolio-primary px-6 py-2.5 text-sm font-semibold text-white shadow-[0_14px_30px_-6px_rgba(214,62,56,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e24b43]"
                   >
                     <CreditCard className="h-4 w-4" />
                     <span>Continue Order ({effectivePrice})</span>

@@ -84,12 +84,12 @@ export function ResearchSection() {
                   delay: prefersReducedMotion ? 0 : idx * 0.09,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="surface-card group flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-1 sm:p-7"
+                className="surface-card group flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-1.5 sm:p-7"
               >
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portfolio-primary/15 text-portfolio-lavender">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_8px_18px_-4px_rgba(0,0,0,0.82)]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -102,7 +102,7 @@ export function ResearchSection() {
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-border bg-portfolio-bg/70 px-3 py-1 font-mono text-xs text-portfolio-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141719] px-3 py-1 font-mono text-xs text-portfolio-muted shadow-[0_8px_18px_-6px_rgba(0,0,0,0.82)]">
                       <Calendar className="h-3.5 w-3.5 text-portfolio-lavender" />
                       {item.period}
                     </span>
@@ -117,7 +117,7 @@ export function ResearchSection() {
                     {item.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-xl border border-portfolio-border/80 bg-portfolio-bg/60 p-3"
+                        className="rounded-xl bg-[#141719] p-3 shadow-[0_10px_22px_-8px_rgba(0,0,0,0.84)]"
                       >
                         <p className="flex items-center gap-1 text-[11px] font-medium text-portfolio-muted">
                           <Database className="h-3 w-3 text-portfolio-sky" />
@@ -144,16 +144,16 @@ export function ResearchSection() {
                   </ul>
 
                   {item.workSamples && item.workSamples.length > 0 && (
-                    <div className="mt-5 flex flex-wrap gap-2.5 border-t border-portfolio-border/60 pt-4">
+                    <div className="mt-5 flex flex-wrap gap-2.5 pt-2">
                       {item.workSamples.map((sample) => (
                         <a
                           key={sample.url}
                           href={sample.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-primary/35 bg-portfolio-primary/10 px-3 py-1.5 text-xs font-medium text-portfolio-lavender transition hover:border-portfolio-primary hover:bg-portfolio-primary/20 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a191a] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:shadow-[0_14px_28px_-6px_rgba(214,62,56,0.72)]"
                         >
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <ExternalLink className="h-3.5 w-3.5 text-portfolio-lavender" />
                           <span>{sample.label}</span>
                         </a>
                       ))}
