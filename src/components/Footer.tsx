@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUp, Facebook, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
+import { ArrowUp, Check, Facebook, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
 function RedditBrandIcon({ className }: { className?: string }) {
@@ -26,13 +26,25 @@ const SOCIAL_ITEMS = [
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
   const [sigKey, setSigKey] = useState(0);
+  const [copiedQr, setCopiedQr] = useState(false);
   const year = new Date().getFullYear();
+  const aboutShareUrl = `${PROFILE_DATA.socials.existingPortfolio}/about`;
 
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
+  };
+
+  const handleCopyQrLink = async () => {
+    try {
+      await navigator.clipboard.writeText(aboutShareUrl);
+      setCopiedQr(true);
+      window.setTimeout(() => setCopiedQr(false), 1800);
+    } catch {
+      // Ignore clipboard errors
+    }
   };
 
   return (
@@ -49,8 +61,9 @@ export function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Main minimal row: Logo + 1-line quote on left, Interactive Calligraphic Signature on right */}
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        {/* Main row: Logo + quote (left), QR code + clickable text actions (center), Signature (right) */}
+        <div className="grid gap-8 sm:grid-cols-3 sm:items-end">
+          {/* Left: Logo & Quote */}
           <div>
             <Link
               href="/"
@@ -83,89 +96,14 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-5 self-start sm:self-auto">
-            {/* Smooth sequential calligraphic signature matched to theme + caption (click to replay) */}
-            <button
-              type="button"
-              onClick={() => setSigKey((k) => k + 1)}
-              title="Replay signature"
-              aria-label="Atia Sanjida signature"
-              className="group flex cursor-pointer flex-col items-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:items-end"
-            >
-              <svg
-                key={sigKey}
-                viewBox="0 0 280 78"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="h-14 w-auto drop-shadow-[0_0_12px_rgba(214,62,56,0.25)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-16"
-              >
-                {/* 1. Single continuous flowing calligraphic stroke (solid crisp white-silver ink) */}
-                <motion.path
-                  d="M18 54 C28 18, 41 10, 46 10 C51 10, 47 46, 54 53 C61 60, 74 28, 84 16 C90 9, 86 44, 93 50 C100 56, 114 31, 121 26 C126 22, 123 47, 130 50 C137 53, 152 30, 164 28 C172 27, 163 48, 173 50 C185 52, 210 24, 232 23 C248 22, 256 35, 266 31"
-                  stroke="#e5e8ec"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
-                  whileInView={{ pathLength: 1, opacity: 0.95 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 1.45, ease: [0.3, 0.04, 0.25, 1] }}
-                />
-                {/* 2. Graceful 'A' & 't' crossbar swoosh */}
-                <motion.path
-                  d="M28 38 C52 33, 76 29, 108 28"
-                  stroke="#d4d8de"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 0.78 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.36, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
-                />
-                {/* 3. Theme crimson underline flourish (solid color) */}
-                <motion.path
-                  d="M24 64 C84 57, 162 54, 256 59"
-                  stroke="#d63e38"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 0.9 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.75, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-                />
-                {/* 4. Accent ember 'i' dot */}
-                <motion.circle
-                  cx="123"
-                  cy="16"
-                  r="2.4"
-                  fill="#e85c3f"
-                  initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.25, delay: 1.55, ease: "easeOut" }}
-                />
-              </svg>
-
-              <motion.span
-                key={`cap-${sigKey}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
-                whileInView={{ opacity: 0.85, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.5, delay: 1.7 }}
-                className="mt-0.5 font-mono text-[9.5px] tracking-[0.22em] text-portfolio-muted/80 uppercase"
-              >
-                Atia Sanjida · Rajshahi, BD
-              </motion.span>
-            </button>
-
-            {/* Compact Portfolio QR Code inside Footer */}
+          {/* Center: QR Code + clickable text actions (PNG / SVG / Copy Link) */}
+          <div className="flex flex-col items-start gap-2 sm:items-center">
             <a
               href="/images/atia-about-qr.png"
               download="atia-sanjida-about-qr.png"
-              title="Download Portfolio QR Code"
-              aria-label="Download QR code linking to About Me"
-              className="group shrink-0 rounded-xl border border-white/10 bg-white p-1.5 shadow-[0_8px_22px_-8px_rgba(214,62,56,0.4)] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105"
+              title="Scan or click to download QR PNG"
+              aria-label="Portfolio QR code linking to About Me"
+              className="shrink-0 rounded-xl border border-white/10 bg-white p-1.5 shadow-[0_8px_22px_-8px_rgba(214,62,56,0.4)] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105"
             >
               <img
                 src="/images/atia-about-qr.png"
@@ -175,7 +113,119 @@ export function Footer() {
                 className="h-14 w-14 sm:h-16 sm:w-16"
               />
             </a>
+
+            <div className="flex items-center gap-2.5 font-mono text-[10.5px] tracking-[0.06em] text-portfolio-muted">
+              <a
+                href="/images/atia-about-qr.png"
+                download="atia-sanjida-about-qr.png"
+                className="transition-colors hover:text-portfolio-lavender"
+              >
+                PNG
+              </a>
+              <span aria-hidden="true" className="text-white/20">
+                ·
+              </span>
+              <a
+                href="/images/atia-about-qr.svg"
+                download="atia-sanjida-about-qr.svg"
+                className="transition-colors hover:text-portfolio-lavender"
+              >
+                SVG
+              </a>
+              <span aria-hidden="true" className="text-white/20">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => void handleCopyQrLink()}
+                className="inline-flex items-center gap-1 transition-colors hover:text-portfolio-lavender"
+              >
+                {copiedQr ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-400" />
+                    <span className="text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <span>Copy Link</span>
+                )}
+              </button>
+            </div>
           </div>
+
+          {/* Right: Smooth sequential calligraphic signature matched to theme + caption (click to replay) */}
+          <button
+            type="button"
+            onClick={() => setSigKey((k) => k + 1)}
+            title="Replay signature"
+            aria-label="Atia Sanjida signature"
+            className="group flex cursor-pointer flex-col items-start justify-self-start rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 sm:items-end sm:justify-self-end"
+          >
+            <svg
+              key={sigKey}
+              viewBox="0 0 280 78"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-14 w-auto drop-shadow-[0_0_12px_rgba(214,62,56,0.25)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-16"
+            >
+              {/* 1. Single continuous flowing calligraphic stroke (solid crisp white-silver ink) */}
+              <motion.path
+                d="M18 54 C28 18, 41 10, 46 10 C51 10, 47 46, 54 53 C61 60, 74 28, 84 16 C90 9, 86 44, 93 50 C100 56, 114 31, 121 26 C126 22, 123 47, 130 50 C137 53, 152 30, 164 28 C172 27, 163 48, 173 50 C185 52, 210 24, 232 23 C248 22, 256 35, 266 31"
+                stroke="#e5e8ec"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.15 }}
+                whileInView={{ pathLength: 1, opacity: 0.95 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 1.45, ease: [0.3, 0.04, 0.25, 1] }}
+              />
+              {/* 2. Graceful 'A' & 't' crossbar swoosh */}
+              <motion.path
+                d="M28 38 C52 33, 76 29, 108 28"
+                stroke="#d4d8de"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.78 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.36, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* 3. Theme crimson underline flourish (solid color) */}
+              <motion.path
+                d="M24 64 C84 57, 162 54, 256 59"
+                stroke="#d63e38"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.9 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.75, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* 4. Accent ember 'i' dot */}
+              <motion.circle
+                cx="123"
+                cy="16"
+                r="2.4"
+                fill="#e85c3f"
+                initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.25, delay: 1.55, ease: "easeOut" }}
+              />
+            </svg>
+
+            <motion.span
+              key={`cap-${sigKey}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
+              whileInView={{ opacity: 0.85, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: 1.7 }}
+              className="mt-0.5 font-mono text-[9.5px] tracking-[0.22em] text-portfolio-muted/80 uppercase"
+            >
+              Atia Sanjida · Rajshahi, BD
+            </motion.span>
+          </button>
         </div>
 
         {/* Bottom hairline bar */}
