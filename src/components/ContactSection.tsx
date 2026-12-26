@@ -141,9 +141,6 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
               <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
                 Contact Info
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-portfolio-muted">
-                Reach out directly for research, security audits, or collaboration.
-              </p>
 
               <ul className="mt-8 space-y-5 text-sm">
                 <li className="flex items-start gap-3.5">
@@ -233,9 +230,6 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
             <h1 className="font-heading text-3xl font-extrabold tracking-tight text-portfolio-text sm:text-4xl">
               Get in Touch
             </h1>
-            <p className="mt-2 text-sm text-portfolio-muted">
-              Feel free to drop me a line below — I usually respond within 24 hours.
-            </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
               {/* Honeypot spam protection */}
