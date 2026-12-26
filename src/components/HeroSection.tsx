@@ -120,7 +120,7 @@ export function HeroSection() {
               >
                 <Link
                   href="/hire"
-                  className="hero-cta-btn group pointer-events-auto flex cursor-pointer items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
+                  className="hero-cta-btn group pointer-events-auto flex cursor-pointer items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-[1.07] hover:bg-[#ea584c] hover:shadow-[0_0_26px_rgba(234,88,76,0.52),0_18px_40px_rgba(234,88,76,0.68)]"
                 >
                   <span className="hero-cta-label font-sans font-bold uppercase leading-[1.2] tracking-[0.05em] text-white">
                     Hire Me{" "}
