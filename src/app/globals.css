@@ -215,7 +215,7 @@ h6 {
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    padding-bottom: clamp(0.85rem, 2.2svh, 1.5rem);
+    padding-bottom: clamp(0.35rem, 0.8svh, 0.65rem);
     pointer-events: none;
   }
 
@@ -254,9 +254,9 @@ h6 {
   }
 
   .hero-cta-wrap {
-    left: 35%;
-    top: 0.35cqw;
-    transform: translate(-50%, -56%);
+    left: 31.8%;
+    top: -0.6cqw;
+    transform: translate(-50%, -62%);
   }
 
   .hero-cta-btn {
