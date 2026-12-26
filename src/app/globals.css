@@ -208,7 +208,7 @@ h6 {
   }
 
   .hero-headline {
-    font-size: clamp(3.2rem, min(5.95vw, 9.6svh), 5.35rem);
+    font-size: clamp(3.8rem, 5.95vw, 5.35rem);
   }
 
   .hero-composition-shell {
@@ -220,12 +220,12 @@ h6 {
   }
 
   .hero-composition {
-    width: min(1040px, 72vw, 108svh);
+    width: min(1060px, 73vw, 112svh);
     aspect-ratio: 32 / 27;
   }
 
   .hero-orb-wrap {
-    left: 63.5%;
+    left: 60.5%;
     top: 0;
   }
 
@@ -235,7 +235,7 @@ h6 {
   }
 
   .hero-portrait-wrap {
-    left: 63.5%;
+    left: 60.5%;
     width: 75cqw;
   }
 
