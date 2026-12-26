@@ -3,23 +3,18 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  AtSign,
   Check,
   Copy,
-  Download,
-  ExternalLink,
+  Facebook,
   Github,
   Globe,
   Linkedin,
   Mail,
   MapPin,
   MessageSquare,
-  QrCode,
   Send,
-  Share2,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
-import { SectionHeader } from "@/components/SectionHeader";
 
 interface FormErrors {
   name?: string;
@@ -34,27 +29,23 @@ function sanitizeInput(value: string, maxLen: number): string {
   return value.replace(/[<>]/g, "").trim().slice(0, maxLen);
 }
 
-function ChannelIcon({ id }: { id: string }) {
-  const cls = "h-4 w-4 shrink-0 text-portfolio-lavender";
-  switch (id) {
-    case "github":
-      return <Github className={cls} />;
-    case "linkedin":
-      return <Linkedin className="h-4 w-4 shrink-0 text-portfolio-sky" />;
-    case "twitter":
-      return <AtSign className={cls} />;
-    case "discord":
-      return <MessageSquare className="h-4 w-4 shrink-0 text-portfolio-sky" />;
-    case "facebook":
-      return <Share2 className={cls} />;
-    case "reddit":
-      return <Globe className="h-4 w-4 shrink-0 text-portfolio-sky" />;
-    default:
-      return <Globe className={cls} />;
-  }
+function RedditBrandIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M22 11.78c0-1.24-1-2.25-2.24-2.25-.6 0-1.15.24-1.55.63-1.53-1.09-3.63-1.8-5.97-1.89l1.02-4.78 3.31.71c.04.86.75 1.55 1.62 1.55.9 0 1.63-.73 1.63-1.63S19.09 2.5 18.19 2.5c-.64 0-1.19.37-1.46.91l-3.7-.79a.56.56 0 0 0-.66.43l-1.14 5.34c-2.39.07-4.54.78-6.1 1.88a2.23 2.23 0 0 0-1.56-.63C2.33 9.64 1.33 10.65 1.33 11.89c0 .91.54 1.69 1.32 2.04-.04.24-.06.48-.06.73 0 3.72 4.34 6.74 9.69 6.74s9.69-3.02 9.69-6.74c0-.25-.02-.5-.06-.74.66-.38 1.09-1.1 1.09-1.94zM7.85 13.39c0-.9.73-1.63 1.63-1.63s1.63.73 1.63 1.63-.73 1.63-1.63 1.63-1.63-.73-1.63-1.63zm8.89 4.31c-1.11 1.11-3.23 1.19-4.46 1.19-1.23 0-3.36-.09-4.46-1.19a.48.48 0 0 1 .68-.68c.7.7 2.21.96 3.78.96 1.57 0 3.07-.26 3.78-.96a.48.48 0 0 1 .68.68zm-.26-2.68c-.9 0-1.63-.73-1.63-1.63s.73-1.63 1.63-1.63 1.63.73 1.63 1.63-.73 1.63-1.63 1.63z" />
+    </svg>
+  );
 }
 
-export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) {
+const CONTACT_SOCIALS = [
+  { label: "GitHub", href: PROFILE_DATA.socials.github, icon: Github },
+  { label: "LinkedIn", href: PROFILE_DATA.socials.linkedin, icon: Linkedin },
+  { label: "Facebook", href: PROFILE_DATA.socials.facebook, icon: Facebook },
+  { label: "Reddit", href: PROFILE_DATA.socials.reddit, icon: RedditBrandIcon },
+  { label: "Discord", href: PROFILE_DATA.socials.discord, icon: MessageSquare },
+];
+
+export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -64,8 +55,6 @@ export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) 
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
-  const [copiedQrLink, setCopiedQrLink] = useState(false);
-  const aboutShareUrl = `${PROFILE_DATA.socials.existingPortfolio}/about`;
 
   function validate(): FormErrors {
     const next: FormErrors = {};
@@ -109,174 +98,151 @@ export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) 
       cleanMsg,
     ].join("\n");
 
-    const mailtoHref = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
-      `[Portfolio] ${cleanSubject}`
+    const mailtoUrl = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
+      cleanSubject
     )}&body=${encodeURIComponent(bodyLines)}`;
 
-    window.location.href = mailtoHref;
+    window.location.href = mailtoUrl;
     setSubmitted(true);
   }
 
-  async function handleCopyEmail(addr: string) {
+  async function copyAddress(address: string) {
     try {
-      await navigator.clipboard.writeText(addr);
-      setCopiedEmail(addr);
-      setTimeout(() => setCopiedEmail(null), 2200);
+      await navigator.clipboard.writeText(address);
+      setCopiedEmail(address);
+      window.setTimeout(() => setCopiedEmail(null), 1800);
     } catch {
-      // Clipboard unavailable
-    }
-  }
-
-  async function handleCopyQrLink() {
-    try {
-      await navigator.clipboard.writeText(aboutShareUrl);
-      setCopiedQrLink(true);
-      setTimeout(() => setCopiedQrLink(false), 2200);
-    } catch {
-      // Clipboard unavailable
+      // Ignore clipboard permission errors
     }
   }
 
   return (
     <section
       id="contact"
-      className="relative pt-8 pb-16 sm:pt-10 sm:pb-20"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center py-10 sm:py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Contact"
-          title="Let's Connect"
-          subtitle="Feel free to connect or collaborate on systems, Linux, and development projects!"
-        />
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Complete Contact & Social Directory from AtiaAbk/AtiaAbk */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.4 }}
-            className="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5"
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex flex-col items-stretch lg:flex-row lg:items-center">
+          {/* Left Overlapping Dark Info Card (matches reference visual structure in Obsidian-Crimson theme) */}
+          <motion.aside
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#131517] to-[#0d0f10] p-7 text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] lg:-mr-14 lg:w-[340px] lg:shrink-0 lg:p-9"
           >
+            {/* Subtle top crimson accent line */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#d63e38] via-[#e85c3f] to-transparent"
+            />
+
             <div>
-              <h3 className="font-heading text-xl font-bold text-portfolio-text">
-                Verified Contact Directory
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-portfolio-muted">
-                Reach out directly by email or connect on any of my active platforms from{" "}
-                <span className="font-mono text-xs text-portfolio-lavender">@AtiaAbk</span>.
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
+                Contact Info
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-portfolio-muted">
+                Reach out directly for research, security audits, or collaboration.
               </p>
 
-              {/* Primary GitHub Email + CV Email */}
-              <div className="mt-5 space-y-2.5">
-                {[
-                  { label: "GitHub Email", addr: PROFILE_DATA.email },
-                  { label: "Academic / CV Email", addr: PROFILE_DATA.cvEmail },
-                ].map((item) => (
-                  <div
-                    key={item.addr}
-                    className="rounded-xl border border-portfolio-border bg-portfolio-bg/65 p-3.5"
-                  >
-                    <p className="text-[11px] font-semibold tracking-wider text-portfolio-muted uppercase">
-                      {item.label}
+              <ul className="mt-8 space-y-5 text-sm">
+                <li className="flex items-start gap-3.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <div>
+                    <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
+                      Location
                     </p>
-                    <div className="mt-1 flex items-center justify-between gap-2">
+                    <p className="mt-0.5 text-[#e5e8ec]">{PROFILE_DATA.location}</p>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3.5">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
+                      Email
+                    </p>
+                    <div className="mt-0.5 flex items-center gap-2">
                       <a
-                        href={`mailto:${item.addr}`}
-                        className="inline-flex items-center gap-2 truncate text-sm font-semibold text-portfolio-text hover:text-portfolio-lavender"
+                        href={`mailto:${PROFILE_DATA.email}`}
+                        className="truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
                       >
-                        <Mail className="h-4 w-4 shrink-0 text-portfolio-lavender" />
-                        <span className="truncate">{item.addr}</span>
+                        {PROFILE_DATA.email}
                       </a>
                       <button
                         type="button"
-                        onClick={() => handleCopyEmail(item.addr)}
-                        aria-label={`Copy ${item.addr}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-portfolio-border bg-portfolio-card px-2.5 py-1 text-xs text-portfolio-muted transition hover:text-portfolio-text"
+                        onClick={() => void copyAddress(PROFILE_DATA.email)}
+                        aria-label="Copy email address"
+                        className="shrink-0 text-portfolio-muted transition hover:text-white"
                       >
-                        {copiedEmail === item.addr ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-emerald-400" />
-                            <span>Copied</span>
-                          </>
+                        {copiedEmail === PROFILE_DATA.email ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
                         ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Copy</span>
-                          </>
+                          <Copy className="h-3.5 w-3.5" />
                         )}
                       </button>
                     </div>
                   </div>
-                ))}
-              </div>
+                </li>
 
-              {/* All 6 Social Channels from AtiaAbk/AtiaAbk */}
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {PROFILE_DATA.contactChannels.map((ch) => (
-                  <a
-                    key={ch.id}
-                    href={ch.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-portfolio-border bg-portfolio-bg/60 px-3.5 py-3 transition hover:border-portfolio-primary/55 hover:bg-portfolio-bg"
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <ChannelIcon id={ch.id} />
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-portfolio-muted uppercase">
-                          {ch.label}
-                        </p>
-                        <p className="truncate text-xs font-semibold text-portfolio-text">
-                          {ch.handle}
-                        </p>
-                      </div>
-                    </div>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-portfolio-muted" />
-                  </a>
-                ))}
-              </div>
+                <li className="flex items-start gap-3.5">
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
+                      Portfolio
+                    </p>
+                    <a
+                      href={PROFILE_DATA.socials.existingPortfolio}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 block truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
+                    >
+                      atiaoishi.pages.dev
+                    </a>
+                  </div>
+                </li>
+              </ul>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-portfolio-border pt-4 text-xs text-portfolio-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-portfolio-sky" />
-                {PROFILE_DATA.location} • BAUET
-              </span>
-              <a
-                href={PROFILE_DATA.socials.foxbat}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-portfolio-lavender hover:text-portfolio-text"
-              >
-                Foxbat Intelligence
-                <ExternalLink className="h-3 w-3" />
-              </a>
+            {/* Social Icons Row */}
+            <div className="mt-10 flex items-center gap-2.5 border-t border-white/[0.06] pt-6">
+              {CONTACT_SOCIALS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-[#181b1d] text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white"
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </a>
+              ))}
             </div>
-          </motion.div>
+          </motion.aside>
 
-          {/* Validated Contact Form */}
+          {/* Right Main Form Panel */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.08 }}
-            className="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-card relative z-10 mt-6 flex-1 rounded-2xl p-7 sm:p-10 lg:mt-0 lg:pl-24"
           >
-            <h3 className="font-heading text-xl font-bold text-portfolio-text">
-              Send a Direct Message
-            </h3>
-            <p className="mt-1 text-xs text-portfolio-muted sm:text-sm">
-              Validated client-side and composed directly in your mail client to{" "}
-              <span className="text-portfolio-text">{PROFILE_DATA.email}</span>.
+            <h1 className="font-heading text-3xl font-extrabold tracking-tight text-portfolio-text sm:text-4xl">
+              Get in Touch
+            </h1>
+            <p className="mt-2 text-sm text-portfolio-muted">
+              Feel free to drop me a line below — I usually respond within 24 hours.
             </p>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
+              {/* Honeypot spam protection */}
               <div className="hidden" aria-hidden="true">
-                <label htmlFor="company-website">Website</label>
+                <label htmlFor="website">Website</label>
                 <input
-                  id="company-website"
-                  name="website"
+                  id="website"
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
@@ -289,50 +255,42 @@ export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) 
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold text-portfolio-text"
+                    className="sr-only"
                   >
                     Your Name
                   </label>
                   <input
                     id="contact-name"
-                    name="name"
                     type="text"
-                    maxLength={80}
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Jane Doe"
-                    className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                    placeholder="Your Name"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                   />
                   {errors.name && (
-                    <p role="alert" className="mt-1 text-xs text-rose-400">
-                      {errors.name}
-                    </p>
+                    <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold text-portfolio-text"
+                    className="sr-only"
                   >
                     Your Email
                   </label>
                   <input
                     id="contact-email"
-                    name="email"
                     type="email"
-                    maxLength={120}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="jane@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                    placeholder="Your Email"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                   />
                   {errors.email && (
-                    <p role="alert" className="mt-1 text-xs text-rose-400">
-                      {errors.email}
-                    </p>
+                    <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -340,60 +298,52 @@ export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) 
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-semibold text-portfolio-text"
+                  className="sr-only"
                 >
                   Subject
                 </label>
                 <input
                   id="contact-subject"
-                  name="subject"
                   type="text"
-                  maxLength={120}
                   required
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Research Collaboration / Internship / Security Consultation"
-                  className="mt-1.5 w-full rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                  placeholder="Subject"
+                  className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                 />
                 {errors.subject && (
-                  <p role="alert" className="mt-1 text-xs text-rose-400">
-                    {errors.subject}
-                  </p>
+                  <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold text-portfolio-text"
+                  className="sr-only"
                 >
                   Message
                 </label>
                 <textarea
                   id="contact-message"
-                  name="message"
                   rows={5}
-                  maxLength={2000}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share details about your project, research team, or question..."
-                  className="mt-1.5 w-full resize-y rounded-xl border border-portfolio-border bg-portfolio-bg/80 px-4 py-2.5 text-sm text-portfolio-text placeholder:text-portfolio-muted/60 focus:border-portfolio-primary focus:outline-none"
+                  placeholder="Type your message here..."
+                  className="w-full resize-y rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                 />
                 {errors.message && (
-                  <p role="alert" className="mt-1 text-xs text-rose-400">
-                    {errors.message}
-                  </p>
+                  <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-portfolio-primary via-[#df4e3b] to-portfolio-lavender px-6 py-3 text-sm font-semibold text-white shadow-accent transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d63e38] to-[#e85c3f] px-8 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase shadow-[0_10px_28px_-6px_rgba(214,62,56,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_14px_34px_-6px_rgba(232,92,63,0.85)]"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Compose Email</span>
+                  <Send className="h-3.5 w-3.5" />
+                  <span>Send</span>
                 </button>
 
                 {submitted && (
@@ -405,82 +355,6 @@ export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) 
             </form>
           </motion.div>
         </div>
-
-        {/* Portable QR Code Card — Direct link to About Me section */}
-        {showQrCard && (
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.12 }}
-          className="surface-card mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7"
-        >
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <div className="shrink-0 rounded-2xl border border-portfolio-primary/35 bg-white p-2.5 shadow-[0_8px_28px_-8px_rgba(214,62,56,0.42)]">
-              <img
-                src="/images/atia-about-qr.png"
-                alt="QR code linking directly to Atia Sanjida About Me section"
-                width={124}
-                height={124}
-                className="h-28 w-28 sm:h-32 sm:w-32"
-              />
-            </div>
-
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-portfolio-primary/35 bg-portfolio-primary/10 px-3 py-1 text-xs font-medium text-portfolio-lavender">
-                <QrCode className="h-3.5 w-3.5" />
-                <span>Portable Portfolio QR</span>
-              </div>
-              <h3 className="mt-2.5 font-heading text-lg font-bold text-portfolio-text sm:text-xl">
-                Scan to Open About Me
-              </h3>
-              <p className="mt-1 max-w-xl text-sm leading-relaxed text-portfolio-muted">
-                Download and use this QR code on your CV, slides, or business card — scanning it opens the{" "}
-                <span className="font-medium text-portfolio-text">About Me</span> section directly.
-              </p>
-              <p className="mt-2 font-mono text-xs text-portfolio-sky break-all">
-                {aboutShareUrl}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
-            <a
-              href="/images/atia-about-qr.png"
-              download="atia-sanjida-about-qr.png"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-primary/45 bg-portfolio-primary/15 px-3.5 py-2 text-xs font-semibold text-portfolio-text transition hover:border-portfolio-primary hover:bg-portfolio-primary/25"
-            >
-              <Download className="h-3.5 w-3.5 text-portfolio-lavender" />
-              <span>Download PNG</span>
-            </a>
-            <a
-              href="/images/atia-about-qr.svg"
-              download="atia-sanjida-about-qr.svg"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-border bg-portfolio-bg/70 px-3.5 py-2 text-xs font-semibold text-portfolio-text transition hover:border-portfolio-primary/60 hover:bg-portfolio-bg"
-            >
-              <Download className="h-3.5 w-3.5 text-portfolio-sky" />
-              <span>Download SVG</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyQrLink}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-portfolio-border bg-portfolio-bg/70 px-3.5 py-2 text-xs font-semibold text-portfolio-muted transition hover:border-portfolio-primary/60 hover:text-portfolio-text"
-            >
-              {copiedQrLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span>Copy Link</span>
-                </>
-              )}
-            </button>
-          </div>
-        </motion.div>
-        )}
       </div>
     </section>
   );
