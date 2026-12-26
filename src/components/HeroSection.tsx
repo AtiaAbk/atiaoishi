@@ -25,7 +25,7 @@ export function HeroSection() {
       {/* Left Editorial Headline Stage */}
       <div className="hero-main-stage relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
         <div className="relative flex flex-1 flex-col justify-start lg:flex-row lg:items-center">
-          <div className="relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-10 lg:pt-0">
+          <div className="relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-24 lg:pt-0 xl:-mt-28">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -89,7 +89,7 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
-              className="flex justify-center"
+              className="flex justify-center overflow-visible p-10 -m-10"
             >
               <img
                 src="/images/profile/atia-hero-blazer-cutout.png"
@@ -98,7 +98,7 @@ export function HeroSection() {
                 height={955}
                 className="hero-portrait-img select-none"
                 style={{
-                  filter: "drop-shadow(12px 10px 28px rgba(0, 0, 0, 0.55))",
+                  filter: "drop-shadow(12px 10px 28px rgba(0, 0, 0, 0.45))",
                 }}
               />
             </motion.div>
