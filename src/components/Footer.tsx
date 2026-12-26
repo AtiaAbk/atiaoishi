@@ -58,10 +58,10 @@ export function Footer() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Studio Grid: Brand & Editorial Principle (Left) | QR Pod (Center) | Signature (Right) */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
           {/* Left: Brand Wordmark + Refined Engineering Philosophy */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/"
                 aria-label="Atia Sanjida Oishi — Home"
@@ -93,7 +93,7 @@ export function Footer() {
             </div>
 
             {/* Borderless Shadow-Elevated Quote Capsule */}
-            <figure className="mt-4 max-w-md rounded-2xl bg-[#16191c]/95 p-4 shadow-[0_16px_36px_-12px_rgba(0,0,0,0.85)]">
+            <figure className="mt-4 w-full max-w-md rounded-2xl bg-[#16191c]/95 p-4 text-left shadow-[0_16px_36px_-12px_rgba(0,0,0,0.85)]">
               <div className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
@@ -115,8 +115,8 @@ export function Footer() {
           </div>
 
           {/* Center: Borderless Shadow-Elevated Portable QR Studio Pod */}
-          <div className="flex justify-start sm:justify-center lg:col-span-3">
-            <div className="flex flex-wrap items-center gap-3.5 rounded-2xl bg-[#16191c] p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.88)]">
+          <div className="flex justify-center lg:col-span-3">
+            <div className="flex w-full max-w-md items-center justify-center gap-4 rounded-2xl bg-[#16191c] p-4 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.88)] lg:w-auto lg:justify-start lg:gap-3.5 lg:p-3.5">
               <a
                 href="/images/atia-about-qr.png"
                 download="atia-sanjida-about-qr.png"
@@ -133,15 +133,15 @@ export function Footer() {
                 />
               </a>
 
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-1 flex-col gap-2 lg:flex-none">
                 <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-portfolio-muted uppercase">
                   Quick Access QR
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center">
                   <a
                     href="/images/atia-about-qr.png"
                     download="atia-sanjida-about-qr.png"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
                   >
                     <Download className="h-3 w-3" />
                     <span>PNG</span>
@@ -149,7 +149,7 @@ export function Footer() {
                   <a
                     href="/images/atia-about-qr.svg"
                     download="atia-sanjida-about-qr.svg"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
                   >
                     <Download className="h-3 w-3" />
                     <span>SVG</span>
@@ -158,7 +158,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => void handleCopyQrLink()}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-muted shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2f34] hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.45)]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-muted shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2f34] hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.45)]"
                 >
                   {copiedQr ? (
                     <>
@@ -177,13 +177,13 @@ export function Footer() {
           </div>
 
           {/* Right: Smooth Single-Stroke Solid Signature + Location Caption */}
-          <div className="flex justify-start lg:col-span-4 lg:justify-end">
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
             <button
               type="button"
               onClick={() => setSigKey((k) => k + 1)}
               title="Click to replay signature"
               aria-label="Atia Sanjida signature"
-              className="group flex min-h-[44px] cursor-pointer flex-col items-start rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 lg:items-end"
+              className="group flex min-h-[44px] cursor-pointer flex-col items-center rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 lg:items-end"
             >
               <svg
                 key={sigKey}
