@@ -54,7 +54,7 @@ function ChannelIcon({ id }: { id: string }) {
   }
 }
 
-export function ContactSection() {
+export function ContactSection({ showQrCard = true }: { showQrCard?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -407,6 +407,7 @@ export function ContactSection() {
         </div>
 
         {/* Portable QR Code Card — Direct link to About Me section */}
+        {showQrCard && (
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -479,6 +480,7 @@ export function ContactSection() {
             </button>
           </div>
         </motion.div>
+        )}
       </div>
     </section>
   );
