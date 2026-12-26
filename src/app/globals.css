@@ -220,12 +220,12 @@ h6 {
   }
 
   .hero-composition {
-    width: min(1060px, 73vw, 112svh);
+    width: min(1060px, 73vw, 104svh);
     aspect-ratio: 32 / 27;
   }
 
   .hero-orb-wrap {
-    left: 60.5%;
+    left: 59%;
     top: 0;
   }
 
@@ -235,7 +235,7 @@ h6 {
   }
 
   .hero-portrait-wrap {
-    left: 60.5%;
+    left: 59%;
     width: 75cqw;
   }
 
