@@ -109,42 +109,58 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-24 bg-gradient-to-t from-[#18181a] via-[#18181a]/55 to-transparent sm:h-36"
       />
 
-      {/* Massive Edge-to-Edge Name Banner + Circular CTA ("HIRE ME NOW") */}
+      {/* Massive Edge-to-Edge Name Banner + Circular CTA ("HIRE ME NOW") anchored to name container */}
       <div className="hero-name-stage relative z-[15] mx-auto w-full max-w-[1440px] px-3 sm:px-6 lg:px-10">
-        <div className="hero-name-inner">
-          {/* Circular CTA placed cleanly above ATIA SANJIDA (zero overlap with name or face) */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, delay: 0.25, ease: "easeOut" }}
-            className="hero-cta-wrap z-20"
-          >
-            <Link
-              href="/hire"
-              className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
-            >
-              <span className="font-sans text-[8.5px] font-bold uppercase leading-[1.2] tracking-[0.05em] text-white sm:text-[10px] lg:text-[11.5px]">
-                Hire Me
-                <br />
-                Now
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Giant Condensed Display Name */}
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
+          className="hero-name-inner"
+        >
+          {/* First word */}
+          <p
             aria-label="Atia Sanjida"
-            className="hero-display-name w-full select-none text-center font-extrabold uppercase tracking-[-0.015em] text-white"
+            className="hero-display-name select-none font-extrabold uppercase tracking-[-0.015em] text-white"
             style={{
               fontFamily: "'Barlow Condensed', sans-serif",
             }}
           >
-            ATIA SANJIDA
-          </motion.p>
-        </div>
+            ATIA
+          </p>
+
+          {/* Gap anchor between ATIA and SANJIDA so the CTA never drifts across widths */}
+          <div className="hero-name-gap">
+            <div className="hero-cta-wrap z-20">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.25, ease: "easeOut" }}
+              >
+                <Link
+                  href="/hire"
+                  className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-1.5 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)] sm:p-2"
+                >
+                  <span className="hero-cta-label font-sans font-bold uppercase leading-[1.2] tracking-[0.05em] text-white">
+                    Hire Me{" "}
+                    <br />
+                    Now
+                  </span>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Second word */}
+          <p
+            aria-hidden="true"
+            className="hero-display-name select-none font-extrabold uppercase tracking-[-0.015em] text-white"
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+            }}
+          >
+            SANJIDA
+          </p>
+        </motion.div>
       </div>
     </section>
   );
