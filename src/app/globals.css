@@ -128,16 +128,20 @@ h6 {
   max-width: none;
   object-fit: contain;
   object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 .hero-comp-fade {
   position: absolute;
-  inset-inline: -4vw;
-  bottom: -1px;
-  height: 24cqw;
-  background: linear-gradient(to top, #181a1b 0%, rgba(24, 26, 27, 0.6) 52%, transparent 100%);
+  inset-inline: -50vw;
+  bottom: -3rem;
+  height: clamp(9rem, 18cqw, 12.5rem);
+  background: linear-gradient(
+    to top,
+    #18181a 0%,
+    #18181a 3rem,
+    rgba(24, 24, 26, 0.55) 62%,
+    transparent 100%
+  );
 }
 
 .hero-name-anchor {
@@ -237,13 +241,12 @@ h6 {
 
   .hero-portrait-img {
     height: 78.75cqw;
-    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
   }
 
   .hero-comp-fade {
-    inset-inline: -20vw;
-    height: 16cqw;
+    inset-inline: -50vw;
+    bottom: -3rem;
+    height: clamp(10rem, 16cqw, 12.5rem);
   }
 
   .hero-name-anchor {
