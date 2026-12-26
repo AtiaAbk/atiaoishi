@@ -27,7 +27,7 @@ import { generateDatedCvBlob } from "@/lib/cv/datedCv";
 
 const BASE_CARD_WIDTH = 1120;
 const BASE_CARD_HEIGHT = 885;
-const DESKTOP_BREAKPOINT = 640;
+const DESKTOP_BREAKPOINT = 1024;
 const LEFT_NAME_LETTERS: readonly StencilChar[] = ["A", "T", "I", "A"];
 const RIGHT_NAME_LETTERS: readonly StencilChar[] = ["S", "A", "N", "J", "I", "D", "A"];
 
@@ -214,7 +214,7 @@ export function AboutTemplatePage() {
 
   return (
     <div
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#282828] pt-0 text-white sm:h-screen sm:overflow-hidden sm:pt-8"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-x-clip bg-[#282828] px-3 pt-16 pb-6 text-white sm:px-6 lg:h-[100svh] lg:overflow-hidden lg:px-0 lg:pt-8 lg:pb-0"
       style={{
         fontFamily:
           '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -347,35 +347,35 @@ export function AboutTemplatePage() {
         </>
       )}
 
-      {/* Proportional Card Container (Base 1120 x 885 on Desktop, scaled via real CSS dimensions instead of transform: scale) */}
+      {/* Proportional Card Container (Base 1120 x 885 on Desktop >= 1024px, fluid readable card below 1024px) */}
       <div
-        className="relative z-10 flex w-full flex-col sm:h-[calc(885px*var(--s))] sm:w-[calc(1120px*var(--s))] sm:flex-row sm:items-center sm:text-[calc(16px*var(--s))] sm:leading-[calc(24px*var(--s))]"
+        className="relative z-10 flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl lg:h-[calc(885px*var(--s))] lg:w-[calc(1120px*var(--s))] lg:max-w-none lg:flex-row lg:items-center lg:overflow-visible lg:rounded-none lg:text-[calc(16px*var(--s))] lg:leading-[calc(24px*var(--s))]"
         style={scaleVarStyle}
       >
-        {/* A. Sidebar: Base 96px wide x 822px tall on desktop; horizontal bottom bar below 768px */}
+        {/* A. Sidebar: Base 96px wide x 822px tall on desktop; 44px touch-friendly dock below 1024px */}
         <aside
           aria-label="About page sidebar navigation"
-          className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between border-t border-[#2e3233] bg-[#1c1f20]/95 px-2.5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:static sm:order-1 sm:z-auto sm:h-[calc(822px*var(--s))] sm:w-[calc(96px*var(--s))] sm:shrink-0 sm:flex-col sm:border-t-0 sm:border-r sm:bg-[#1c1f20] sm:px-0 sm:py-[calc(36px*var(--s))] sm:backdrop-blur-none"
+          className="order-3 grid w-full grid-cols-5 place-items-center gap-1.5 border-t border-[#2e3233] bg-[#1c1f20] px-3 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:flex sm:flex-wrap sm:items-center sm:justify-around lg:order-1 lg:h-[calc(822px*var(--s))] lg:w-[calc(96px*var(--s))] lg:shrink-0 lg:flex-col lg:flex-nowrap lg:justify-between lg:gap-0 lg:border-t-0 lg:border-r lg:px-0 lg:py-[calc(18px*var(--s))]"
         >
           {/* Top: Website's existing logo */}
           <Link
             href="/"
             aria-label="Home — Atia Sanjida Oishi"
-            className="group relative flex shrink-0 items-center justify-center rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:p-[calc(4px*var(--s))]"
+            className="group relative flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] lg:p-[calc(4px*var(--s))]"
           >
             <img
               src="/images/atia-logo-mark.png"
               alt="Atia Sanjida Oishi Logo"
               width={714}
               height={686}
-              className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105 sm:h-[calc(48px*var(--s))] sm:w-[calc(48px*var(--s))]"
+              className="h-7 w-7 object-contain transition-transform duration-150 group-hover:scale-105 lg:h-[calc(44px*var(--s))] lg:w-[calc(44px*var(--s))]"
             />
           </Link>
 
           {/* Middle: Website menu items in exact navbar order + Achievements */}
           <nav
             aria-label="Section links"
-            className="flex items-center gap-1 sm:flex-col sm:gap-[calc(20px*var(--s))]"
+            className="contents lg:flex lg:flex-col lg:items-center lg:gap-[clamp(2px,calc(10px*var(--s)),14px)]"
           >
             {SIDEBAR_MENU_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -385,23 +385,23 @@ export function AboutTemplatePage() {
                   href={item.href}
                   aria-label={item.label}
                   aria-current={item.active ? "page" : undefined}
-                  className={`group relative flex h-8 w-8 items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(40px*var(--s))] sm:w-[calc(40px*var(--s))] ${
+                  className={`group relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] lg:h-[max(44px,calc(44px*var(--s)))] lg:w-[max(44px,calc(44px*var(--s)))] ${
                     item.active
                       ? "text-[#d62223]"
                       : "text-[#6e7375] hover:text-[#61B9E8] active:text-[#d62223]"
                   }`}
                 >
                   <Icon
-                    className="h-[18px] w-[18px] sm:h-[calc(22px*var(--s))] sm:w-[calc(22px*var(--s))]"
+                    className="h-5 w-5 lg:h-[calc(22px*var(--s))] lg:w-[calc(22px*var(--s))]"
                     strokeWidth={1.5}
                   />
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 sm:top-1/2 sm:left-full sm:ml-[calc(12px*var(--s))] sm:-translate-x-1 sm:-translate-y-1/2 sm:px-[calc(10px*var(--s))] sm:py-[calc(4px*var(--s))] sm:text-[calc(12px*var(--s))] sm:group-hover:translate-x-0 sm:group-focus-visible:translate-x-0"
+                    className="pointer-events-none absolute -top-10 left-1/2 z-50 flex -translate-x-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:top-1/2 lg:left-full lg:ml-[calc(12px*var(--s))] lg:-translate-x-1 lg:-translate-y-1/2 lg:px-[calc(10px*var(--s))] lg:py-[calc(4px*var(--s))] lg:text-[calc(12px*var(--s))] lg:group-hover:translate-x-0 lg:group-focus-visible:translate-x-0"
                   >
                     <span
                       aria-hidden="true"
-                      className="hidden sm:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                      className="hidden lg:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
                     />
                     {item.active ? (
                       <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#d62223]" />
@@ -432,19 +432,19 @@ export function AboutTemplatePage() {
               }, 150);
             }}
             aria-label="Download & View CV"
-            className="group relative flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:h-[calc(44px*var(--s))] sm:w-[calc(44px*var(--s))]"
+            className="group relative flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded text-[#d62223] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] lg:h-[max(44px,calc(44px*var(--s)))] lg:w-[max(44px,calc(44px*var(--s)))]"
           >
             <CloudDownload
-              className="h-[22px] w-[22px] transition-transform duration-150 group-hover:scale-110 sm:h-[calc(28px*var(--s))] sm:w-[calc(28px*var(--s))]"
+              className="h-[22px] w-[22px] transition-transform duration-150 group-hover:scale-110 lg:h-[calc(28px*var(--s))] lg:w-[calc(28px*var(--s))]"
               strokeWidth={1.45}
             />
             <span
               role="tooltip"
-              className="pointer-events-none absolute -top-10 right-0 z-50 flex items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 sm:top-1/2 sm:right-auto sm:left-full sm:ml-[calc(12px*var(--s))] sm:-translate-x-1 sm:-translate-y-1/2 sm:px-[calc(10px*var(--s))] sm:py-[calc(4px*var(--s))] sm:text-[calc(12px*var(--s))] sm:group-hover:translate-x-0 sm:group-focus-visible:translate-x-0"
+              className="pointer-events-none absolute -top-10 right-0 z-50 flex items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[12px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:top-1/2 lg:right-auto lg:left-full lg:ml-[calc(12px*var(--s))] lg:-translate-x-1 lg:-translate-y-1/2 lg:px-[calc(10px*var(--s))] lg:py-[calc(4px*var(--s))] lg:text-[calc(12px*var(--s))] lg:group-hover:translate-x-0 lg:group-focus-visible:translate-x-0"
             >
               <span
                 aria-hidden="true"
-                className="hidden sm:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
+                className="hidden lg:block absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#3a3f42] bg-[#121415]"
               />
               Download &amp; View CV
             </span>
@@ -454,7 +454,7 @@ export function AboutTemplatePage() {
         {/* B. Photo Card: Base 451px wide x 885px tall on desktop, native 1598x2000 original portrait */}
         <section
           aria-label="Atia Sanjida Portrait and Social Links"
-          className="group/photo order-1 relative z-[2] flex min-h-[560px] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:order-2 sm:h-[calc(885px*var(--s))] sm:min-h-0 sm:w-[calc(451px*var(--s))] sm:shrink-0"
+          className="group/photo order-1 relative z-[2] flex min-h-[clamp(25rem,68svh,36rem)] w-full flex-col justify-end overflow-hidden bg-[#0b0d0e] shadow-[0_8px_24px_rgba(0,0,0,0.45)] lg:order-2 lg:h-[calc(885px*var(--s))] lg:min-h-0 lg:w-[calc(451px*var(--s))] lg:shrink-0"
           style={
             isDesktop
               ? {
@@ -473,7 +473,7 @@ export function AboutTemplatePage() {
             }}
           />
 
-          {/* Layer 1: Full-resolution 1598x2000 original portrait (object-top on mobile prevents head crop; raised 9% on tall desktop card) */}
+          {/* Layer 1: Full-resolution 1598x2000 original portrait (object-contain object-top below 1024px prevents head/face cropping at every ratio; exact desktop framing at >= 1024px) */}
           <Image
             src={PROFILE_DATA.portraitCutoutPng}
             alt="Atia Sanjida"
@@ -482,7 +482,7 @@ export function AboutTemplatePage() {
             quality={95}
             sizes="(min-width: 768px) 451px, 100vw"
             priority
-            className="absolute inset-x-0 -top-[14%] z-[1] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/photo:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100 sm:-top-[9%] sm:object-center"
+            className="absolute inset-x-0 top-2 z-[1] h-[calc(100%-0.5rem)] w-full object-contain object-top transition-transform duration-700 ease-out group-hover/photo:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100 lg:-top-[9%] lg:h-full lg:object-cover lg:object-center lg:group-hover/photo:scale-[1.06]"
           />
 
           {/* Layer 2: Ultra-smooth multi-stop bottom fade, side edge fades (solid #0b0d0e outer borders) & studio vignette */}
@@ -500,18 +500,18 @@ export function AboutTemplatePage() {
           {/* Color-matched bottom seal (#0b0d0e == gradient bottom) eliminating any 1px subpixel image bleed */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-[2px] -bottom-[2px] z-[2] h-[14px] bg-[#0b0d0e] sm:h-[calc(14px*var(--s))]"
+            className="pointer-events-none absolute -inset-x-[2px] -bottom-[2px] z-[2] h-[14px] bg-[#0b0d0e] lg:h-[calc(14px*var(--s))]"
           />
 
-          {/* Layer 3: Name, Red Handle & Social Icons above dark gradient — fully proportional to --s */}
+          {/* Layer 3: Name, Red Handle & Social Icons above dark gradient */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: smoothEase }}
-            className="relative z-[3] px-6 pt-7 pb-10 text-center text-[16px] leading-[24px] sm:px-[calc(28px*var(--s))] sm:pt-[calc(28px*var(--s))] sm:pb-[calc(40px*var(--s))] sm:text-[calc(16px*var(--s))] sm:leading-[calc(24px*var(--s))]"
+            className="relative z-[3] px-5 pt-6 pb-7 text-center text-[16px] leading-[24px] sm:px-7 sm:pb-9 lg:px-[calc(28px*var(--s))] lg:pt-[calc(28px*var(--s))] lg:pb-[calc(40px*var(--s))] lg:text-[calc(16px*var(--s))] lg:leading-[calc(24px*var(--s))]"
           >
             <h2
-              className="text-[36px] font-bold leading-[1.1] tracking-[-0.015em] text-white sm:text-[calc(46px*var(--s))] sm:leading-[calc(50px*var(--s))]"
+              className="text-[clamp(1.9rem,6vw,2.45rem)] font-bold leading-[1.1] tracking-[-0.015em] text-white lg:text-[calc(46px*var(--s))] lg:leading-[calc(50px*var(--s))]"
               style={{
                 textShadow: isDesktop
                   ? `0 ${2 * scale}px ${12 * scale}px rgba(0,0,0,0.75)`
@@ -521,7 +521,7 @@ export function AboutTemplatePage() {
               {PROFILE_DATA.name}
             </h2>
             <p
-              className="mt-2 text-[14.5px] font-medium leading-[20px] tracking-[0.02em] text-[#e12728] sm:mt-[calc(8px*var(--s))] sm:text-[calc(16px*var(--s))] sm:leading-[calc(22px*var(--s))]"
+              className="mt-1.5 text-[14.5px] font-medium leading-[20px] tracking-[0.02em] text-[#e12728] lg:mt-[calc(8px*var(--s))] lg:text-[calc(16px*var(--s))] lg:leading-[calc(22px*var(--s))]"
               style={{
                 textShadow: isDesktop
                   ? `0 ${1 * scale}px ${8 * scale}px rgba(0,0,0,0.65)`
@@ -531,17 +531,17 @@ export function AboutTemplatePage() {
               {aboutPage.handle}
             </p>
 
-            {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (red hover) */}
-            <div className="mt-4 flex items-center justify-center gap-5 sm:mt-[calc(18px*var(--s))] sm:gap-[calc(22px*var(--s))]">
+            {/* Social Icons Row: LinkedIn, GitHub, Facebook, Reddit (>= 44px touch targets) */}
+            <div className="mt-3 flex items-center justify-center gap-2 sm:gap-3 lg:mt-[calc(14px*var(--s))] lg:gap-[calc(8px*var(--s))]">
               <a
                 href={PROFILE_DATA.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] sm:rounded-[calc(4px*var(--s))] sm:p-[calc(2px*var(--s))]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
               >
-                <LinkedInIcon className="h-[17px] w-[17px] sm:h-[calc(19px*var(--s))] sm:w-[calc(19px*var(--s))]" />
+                <LinkedInIcon className="h-[18px] w-[18px] lg:h-[calc(19px*var(--s))] lg:w-[calc(19px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.github}
@@ -549,9 +549,9 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] sm:rounded-[calc(4px*var(--s))] sm:p-[calc(2px*var(--s))]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
               >
-                <GitHubBrandIcon className="h-[18px] w-[18px] sm:h-[calc(20px*var(--s))] sm:w-[calc(20px*var(--s))]" />
+                <GitHubBrandIcon className="h-[19px] w-[19px] lg:h-[calc(20px*var(--s))] lg:w-[calc(20px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.facebook}
@@ -559,9 +559,9 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] sm:rounded-[calc(4px*var(--s))] sm:p-[calc(2px*var(--s))]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
               >
-                <FacebookBrandIcon className="h-[18px] w-[18px] sm:h-[calc(20px*var(--s))] sm:w-[calc(20px*var(--s))]" />
+                <FacebookBrandIcon className="h-[19px] w-[19px] lg:h-[calc(20px*var(--s))] lg:w-[calc(20px*var(--s))]" />
               </a>
               <a
                 href={PROFILE_DATA.socials.reddit}
@@ -569,9 +569,9 @@ export function AboutTemplatePage() {
                 rel="noopener noreferrer"
                 aria-label="Reddit"
                 title="Reddit"
-                className="rounded p-0.5 text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223] sm:rounded-[calc(4px*var(--s))] sm:p-[calc(2px*var(--s))]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded text-[#eef1f2] transition-colors duration-150 hover:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62223]"
               >
-                <RedditBrandIcon className="h-[18px] w-[18px] sm:h-[calc(20px*var(--s))] sm:w-[calc(20px*var(--s))]" />
+                <RedditBrandIcon className="h-[19px] w-[19px] lg:h-[calc(20px*var(--s))] lg:w-[calc(20px*var(--s))]" />
               </a>
             </div>
           </motion.div>
@@ -579,7 +579,7 @@ export function AboutTemplatePage() {
 
         {/* C. Right Content Panel: Base 573px wide x 822px tall on desktop */}
         <main
-          className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:order-3 sm:h-[calc(822px*var(--s))] sm:w-[calc(573px*var(--s))] sm:flex-none sm:px-[calc(56px*var(--s))] sm:py-[calc(48px*var(--s))]"
+          className="order-2 relative z-[1] flex flex-1 flex-col justify-center bg-[#1c1f20] px-5 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:px-8 sm:py-9 lg:order-3 lg:h-[calc(822px*var(--s))] lg:w-[calc(573px*var(--s))] lg:flex-none lg:px-[calc(56px*var(--s))] lg:py-[calc(44px*var(--s))]"
           style={
             isDesktop
               ? {
@@ -588,14 +588,14 @@ export function AboutTemplatePage() {
               : undefined
           }
         >
-          {/* 1. Heading row + proportional theme-matched View Our Services button */}
-          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-[calc(12px*var(--s))]">
+          {/* 1. Heading row + proportional theme-matched View Services button */}
+          <div className="flex flex-wrap items-start justify-between gap-3 lg:gap-[calc(12px*var(--s))]">
             <div>
               <motion.h1
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.05, ease: smoothEase }}
-                className="text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[calc(52px*var(--s))] sm:leading-[calc(55px*var(--s))]"
+                className="text-[clamp(2rem,6.5vw,2.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white lg:text-[calc(52px*var(--s))] lg:leading-[calc(55px*var(--s))]"
               >
                 About me
               </motion.h1>
@@ -605,7 +605,7 @@ export function AboutTemplatePage() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: 0.12, ease: smoothEase }}
-                className="mt-3 text-[14.5px] not-italic tracking-[0.01em] text-[#d62223] sm:mt-[calc(12px*var(--s))] sm:text-[calc(16px*var(--s))] sm:leading-[calc(24px*var(--s))]"
+                className="mt-2.5 text-[14.5px] not-italic tracking-[0.01em] text-[#d62223] lg:mt-[calc(12px*var(--s))] lg:text-[calc(16px*var(--s))] lg:leading-[calc(24px*var(--s))]"
               >
                 {aboutPage.subtitleLine}
               </motion.p>
@@ -615,42 +615,42 @@ export function AboutTemplatePage() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.14, ease: smoothEase }}
-              className="pt-1 sm:pt-[calc(8px*var(--s))]"
+              className="pt-0.5 lg:pt-[calc(6px*var(--s))]"
             >
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-[#d62223]/55 bg-[#d62223]/12 px-3.5 py-2 text-[12px] font-semibold tracking-[0.02em] text-[#eef1f2] shadow-[0_8px_22px_-8px_rgba(214,34,35,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d62223] hover:bg-[#d62223] hover:text-white hover:shadow-[0_12px_26px_-6px_rgba(214,34,35,0.7)] sm:gap-[calc(6px*var(--s))] sm:px-[calc(14px*var(--s))] sm:py-[calc(8px*var(--s))] sm:text-[calc(12px*var(--s))]"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#d62223]/55 bg-[#d62223]/12 px-4 py-2 text-[12px] font-semibold tracking-[0.02em] text-[#eef1f2] shadow-[0_8px_22px_-8px_rgba(214,34,35,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d62223] hover:bg-[#d62223] hover:text-white hover:shadow-[0_12px_26px_-6px_rgba(214,34,35,0.7)] lg:gap-[calc(6px*var(--s))] lg:px-[calc(16px*var(--s))] lg:py-[calc(8px*var(--s))] lg:text-[max(11px,calc(12px*var(--s)))]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#d62223] transition-colors group-hover:bg-white sm:h-[calc(6px*var(--s))] sm:w-[calc(6px*var(--s))]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d62223] transition-colors group-hover:bg-white lg:h-[calc(6px*var(--s))] lg:w-[calc(6px*var(--s))]" />
                 <span>View Services</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#e12728] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:h-[calc(14px*var(--s))] sm:w-[calc(14px*var(--s))]" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#e12728] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white lg:h-[calc(14px*var(--s))] lg:w-[calc(14px*var(--s))]" />
               </Link>
             </motion.div>
           </div>
 
-          {/* 3. Exact Biography Paragraph (justified alignment) */}
+          {/* 3. Exact Biography Paragraph */}
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.18, ease: smoothEase }}
-            className="mt-6 text-justify text-[13.5px] leading-[1.74] text-[#8e9294] sm:mt-[calc(24px*var(--s))] sm:text-[calc(15px*var(--s))] sm:leading-[calc(26.4px*var(--s))]"
+            className="mt-5 text-left text-[14px] leading-[1.74] text-[#8e9294] sm:text-justify sm:text-[15px] lg:mt-[calc(22px*var(--s))] lg:text-[calc(15px*var(--s))] lg:leading-[calc(26.4px*var(--s))]"
           >
             {aboutPage.paragraph}
           </motion.p>
 
-          {/* 4. Directly below: red envelope icon + mailto link */}
+          {/* 4. Directly below: red envelope icon + mailto link (>= 44px touch target) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.36, delay: 0.24, ease: smoothEase }}
-            className="mt-5 sm:mt-[calc(20px*var(--s))]"
+            className="mt-3 lg:mt-[calc(14px*var(--s))]"
           >
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="group inline-flex items-center gap-2.5 rounded text-[13.5px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] sm:gap-[calc(10px*var(--s))] sm:text-[calc(15px*var(--s))] sm:leading-[calc(22px*var(--s))]"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded text-[14px] text-[#c7cbcd] transition-colors duration-150 hover:text-[#61B9E8] active:text-[#d62223] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#61B9E8] lg:gap-[calc(10px*var(--s))] lg:text-[calc(15px*var(--s))] lg:leading-[calc(22px*var(--s))]"
             >
               <Mail
-                className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223] sm:h-[calc(18px*var(--s))] sm:w-[calc(18px*var(--s))]"
+                className="h-4 w-4 shrink-0 text-[#d62223] transition-colors duration-150 group-hover:text-[#61B9E8] group-active:text-[#d62223] lg:h-[calc(18px*var(--s))] lg:w-[calc(18px*var(--s))]"
                 strokeWidth={1.6}
                 aria-hidden="true"
               />
@@ -663,11 +663,11 @@ export function AboutTemplatePage() {
             initial={prefersReducedMotion ? false : { opacity: 0, scaleX: 0.92 }}
             animate={{ opacity: 1, scaleX: 1 }}
             transition={{ duration: 0.45, delay: 0.28, ease: smoothEase }}
-            className="my-7 h-[1px] w-full origin-left border-0 bg-[#2e3233] sm:my-[calc(28px*var(--s))]"
+            className="my-5 h-[1px] w-full origin-left border-0 bg-[#2e3233] lg:my-[calc(22px*var(--s))]"
           />
 
-          {/* 6. 2x2 Grid of 4 cards in template "my services" style (1 col below 768px) */}
-          <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-x-[calc(32px*var(--s))] sm:gap-y-[calc(28px*var(--s))]">
+          {/* 6. 2x2 Grid of 4 cards (1 col below 480px, 2 cols from 480px up) */}
+          <div className="grid grid-cols-1 gap-x-7 gap-y-6 min-[480px]:grid-cols-2 lg:gap-x-[calc(32px*var(--s))] lg:gap-y-[calc(26px*var(--s))]">
             {FOCUS_CARDS.map((card, idx) => {
               const Icon = card.icon;
               return (
@@ -683,14 +683,14 @@ export function AboutTemplatePage() {
                   className="group"
                 >
                   <Icon
-                    className="h-6 w-6 text-[#d62223] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 sm:h-[calc(28px*var(--s))] sm:w-[calc(28px*var(--s))]"
+                    className="h-6 w-6 text-[#d62223] transition-transform duration-200 ease-out group-hover:-translate-y-0.5 lg:h-[calc(28px*var(--s))] lg:w-[calc(28px*var(--s))]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <h2 className="mt-3 text-[16.5px] font-bold leading-snug text-white transition-colors duration-200 group-hover:text-white sm:mt-[calc(12px*var(--s))] sm:text-[calc(19px*var(--s))] sm:leading-[calc(26px*var(--s))]">
+                  <h2 className="mt-2.5 text-[16.5px] font-bold leading-snug text-white transition-colors duration-200 group-hover:text-white lg:mt-[calc(12px*var(--s))] lg:text-[calc(19px*var(--s))] lg:leading-[calc(26px*var(--s))]">
                     {card.title}
                   </h2>
-                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[#8e9294] transition-colors duration-200 group-hover:text-[#a8acae] sm:mt-[calc(6px*var(--s))] sm:text-[calc(14px*var(--s))] sm:leading-[calc(22px*var(--s))]">
+                  <p className="mt-1.5 text-[13.5px] leading-[1.58] text-[#8e9294] transition-colors duration-200 group-hover:text-[#a8acae] lg:mt-[calc(6px*var(--s))] lg:text-[calc(14px*var(--s))] lg:leading-[calc(22px*var(--s))]">
                     {card.text}
                   </p>
                 </motion.div>

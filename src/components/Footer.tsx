@@ -58,11 +58,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-[#131618] to-[#0b0d0e] pt-12 pb-8 shadow-[0_-26px_60px_-16px_rgba(0,0,0,0.94)]">
-      {/* Soft ambient crimson aura at top center */}
+    <footer className="relative overflow-x-clip bg-gradient-to-b from-[#131618] to-[#0b0d0e] pt-12 pb-8 shadow-[0_-26px_60px_-16px_rgba(0,0,0,0.94)]">
+      {/* Soft ambient crimson aura at top center (fluid max width prevents horizontal overflow) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/2 h-52 w-[40rem] -translate-x-1/2 rounded-full bg-portfolio-primary/[0.08] blur-3xl"
+        className="pointer-events-none absolute -top-28 left-1/2 h-52 w-[min(40rem,92vw)] -translate-x-1/2 rounded-full bg-portfolio-primary/[0.08] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -70,11 +70,11 @@ export function Footer() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Left: Brand Wordmark + Refined Engineering Philosophy */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/"
                 aria-label="Atia Sanjida Oishi — Home"
-                className="group inline-flex items-center focus:outline-none"
+                className="group inline-flex min-h-[44px] items-center focus:outline-none"
               >
                 <img
                   src="/images/atia-logo-mark.png"
@@ -125,58 +125,58 @@ export function Footer() {
 
           {/* Center: Borderless Shadow-Elevated Portable QR Studio Pod */}
           <div className="flex justify-start sm:justify-center lg:col-span-3">
-            <div className="flex items-center gap-3.5 rounded-2xl bg-[#16191c] p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.88)]">
+            <div className="flex flex-wrap items-center gap-3.5 rounded-2xl bg-[#16191c] p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.88)]">
               <a
                 href="/images/atia-about-qr.png"
                 download="atia-sanjida-about-qr.png"
                 title="Scan or click to download QR PNG"
                 aria-label="Portfolio QR code linking to About Me"
-                className="shrink-0 rounded-xl bg-white p-1.5 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.8)] transition-transform duration-200 hover:scale-105"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.8)] transition-transform duration-200 hover:scale-105"
               >
                 <img
                   src="/images/atia-about-qr.png"
                   alt="QR code linking to Atia Sanjida About Me"
-                  width={64}
-                  height={64}
-                  className="h-14 w-14"
+                  width={72}
+                  height={72}
+                  className="h-16 w-16"
                 />
               </a>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-portfolio-muted uppercase">
                   Quick Access QR
                 </span>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <a
                     href="/images/atia-about-qr.png"
                     download="atia-sanjida-about-qr.png"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#202428] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
                   >
-                    <Download className="h-2.5 w-2.5" />
+                    <Download className="h-3 w-3" />
                     <span>PNG</span>
                   </a>
                   <a
                     href="/images/atia-about-qr.svg"
                     download="atia-sanjida-about-qr.svg"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#202428] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-text shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.65)]"
                   >
-                    <Download className="h-2.5 w-2.5" />
+                    <Download className="h-3 w-3" />
                     <span>SVG</span>
                   </a>
                 </div>
                 <button
                   type="button"
                   onClick={() => void handleCopyQrLink()}
-                  className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#202428] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-portfolio-muted shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2f34] hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.45)]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#202428] px-3.5 py-2 font-mono text-[11px] font-semibold text-portfolio-muted shadow-[0_6px_14px_-4px_rgba(0,0,0,0.78)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2f34] hover:text-white hover:shadow-[0_8px_18px_-4px_rgba(214,62,56,0.45)]"
                 >
                   {copiedQr ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
                       <span className="text-emerald-400">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-2.5 w-2.5" />
+                      <Copy className="h-3 w-3" />
                       <span>Copy Link</span>
                     </>
                   )}
@@ -192,7 +192,7 @@ export function Footer() {
               onClick={() => setSigKey((k) => k + 1)}
               title="Click to replay signature"
               aria-label="Atia Sanjida signature"
-              className="group flex cursor-pointer flex-col items-start rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 lg:items-end"
+              className="group flex min-h-[44px] cursor-pointer flex-col items-start rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-portfolio-primary/60 lg:items-end"
             >
               <svg
                 key={sigKey}
@@ -259,13 +259,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Floating Dock Bar (Zero border lines — pure shadow elevation + solid buttons) */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#14171a]/90 px-5 py-3.5 shadow-[0_16px_38px_-12px_rgba(0,0,0,0.88)] sm:flex-row">
-          <p className="font-mono text-[11px] tracking-[0.03em] text-portfolio-muted/85">
+        {/* Bottom Floating Dock Bar (Zero border lines — pure shadow elevation + >= 44px touch buttons) */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#14171a]/90 px-3 py-3.5 shadow-[0_16px_38px_-12px_rgba(0,0,0,0.88)] sm:px-5 md:flex-row">
+          <p className="text-center font-mono text-[11px] tracking-[0.03em] text-portfolio-muted/85 md:text-left">
             © {year} Atia Sanjida · All rights reserved
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {SOCIAL_ITEMS.map(({ label, href, icon: Icon, external = true }) => (
               <a
                 key={label}
@@ -274,9 +274,9 @@ export function Footer() {
                 rel={external ? "noopener noreferrer" : undefined}
                 aria-label={label}
                 title={label}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1e2226] text-portfolio-muted shadow-[0_8px_18px_-6px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_10px_22px_-4px_rgba(214,62,56,0.7)]"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1e2226] text-portfolio-muted shadow-[0_8px_18px_-6px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_10px_22px_-4px_rgba(214,62,56,0.7)]"
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4" />
               </a>
             ))}
           </div>
@@ -285,10 +285,10 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-[#1e2226] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-portfolio-text uppercase shadow-[0_8px_18px_-6px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_10px_22px_-4px_rgba(214,62,56,0.7)]"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1e2226] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.08em] text-portfolio-text uppercase shadow-[0_8px_18px_-6px_rgba(0,0,0,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-portfolio-primary hover:text-white hover:shadow-[0_10px_22px_-4px_rgba(214,62,56,0.7)]"
           >
             <span>Top</span>
-            <ArrowUp className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>

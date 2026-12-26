@@ -119,26 +119,26 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
   return (
     <section
       id="contact"
-      className="relative flex min-h-[calc(100svh-5rem)] items-center py-10 sm:py-14"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center py-8 sm:py-14"
     >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="relative flex flex-col items-stretch lg:flex-row lg:items-center">
-          {/* Left Overlapping Dark Info Card (matches reference visual structure in Obsidian-Crimson theme) */}
+          {/* Left Overlapping Dark Info Card */}
           <motion.aside
             initial={prefersReducedMotion ? false : { opacity: 0, x: -22 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#131517] to-[#0d0f10] p-7 text-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.92),0_12px_28px_-8px_rgba(0,0,0,0.75)] lg:-mr-14 lg:w-[340px] lg:shrink-0 lg:p-9"
+            className="relative z-20 flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#131517] to-[#0d0f10] p-5 text-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.92),0_12px_28px_-8px_rgba(0,0,0,0.75)] sm:p-8 lg:-mr-14 lg:w-[340px] lg:shrink-0 lg:p-9"
           >
             <div>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
                 Contact Info
               </h2>
 
-              <ul className="mt-8 space-y-5 text-sm">
+              <ul className="mt-7 space-y-4 text-sm sm:mt-8">
                 <li className="flex items-start gap-3.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-portfolio-primary" />
                   <div>
                     <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
                       Location
@@ -148,28 +148,28 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <Mail className="mt-3 h-4 w-4 shrink-0 text-portfolio-primary" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
                       Email
                     </p>
-                    <div className="mt-0.5 flex items-center gap-2">
+                    <div className="flex items-center gap-1">
                       <a
                         href={`mailto:${PROFILE_DATA.email}`}
-                        className="truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
+                        className="inline-flex min-h-[44px] min-w-0 items-center truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
                       >
-                        {PROFILE_DATA.email}
+                        <span className="truncate">{PROFILE_DATA.email}</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => void copyAddress(PROFILE_DATA.email)}
                         aria-label="Copy email address"
-                        className="shrink-0 text-portfolio-muted transition hover:text-white"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-portfolio-muted transition hover:bg-white/5 hover:text-white"
                       >
                         {copiedEmail === PROFILE_DATA.email ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                          <Check className="h-4 w-4 text-emerald-400" />
                         ) : (
-                          <Copy className="h-3.5 w-3.5" />
+                          <Copy className="h-4 w-4" />
                         )}
                       </button>
                     </div>
@@ -177,7 +177,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-portfolio-primary" />
+                  <Globe className="mt-3 h-4 w-4 shrink-0 text-portfolio-primary" />
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium tracking-wider text-portfolio-muted/75 uppercase">
                       Portfolio
@@ -186,7 +186,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                       href={PROFILE_DATA.socials.existingPortfolio}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-0.5 block truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
+                      className="inline-flex min-h-[44px] items-center truncate text-[#e5e8ec] transition hover:text-portfolio-lavender"
                     >
                       atiaoishi.pages.dev
                     </a>
@@ -195,8 +195,8 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
               </ul>
             </div>
 
-            {/* Social Icons Row */}
-            <div className="mt-10 flex items-center gap-2.5 border-t border-white/[0.06] pt-6">
+            {/* Social Icons Row (>= 44px touch targets) */}
+            <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-5">
               {CONTACT_SOCIALS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -205,9 +205,9 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-[#181b1d] text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.1] bg-[#181b1d] text-portfolio-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary/70 hover:text-white"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -219,7 +219,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mt-6 flex-1 rounded-2xl bg-gradient-to-br from-[#1d2022] to-[#151819] p-7 shadow-[0_30px_70px_-18px_rgba(0,0,0,0.85),0_10px_28px_-10px_rgba(0,0,0,0.65)] sm:p-10 lg:mt-0 lg:pl-24"
+            className="relative z-10 mt-6 flex-1 rounded-2xl bg-gradient-to-br from-[#1d2022] to-[#151819] p-5 shadow-[0_30px_70px_-18px_rgba(0,0,0,0.85),0_10px_28px_-10px_rgba(0,0,0,0.65)] sm:p-10 lg:mt-0 lg:pl-24"
           >
             <h1 className="font-heading text-3xl font-extrabold tracking-tight text-portfolio-text sm:text-4xl">
               Get in Touch
@@ -254,7 +254,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your Name"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -275,7 +275,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your Email"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -297,7 +297,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Subject"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-white/[0.08] bg-[#141718] px-4 py-3 text-sm text-portfolio-text placeholder:text-portfolio-muted/65 transition focus:border-portfolio-primary focus:outline-none"
                 />
                 {errors.subject && (
                   <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -328,7 +328,7 @@ export function ContactSection({ showQrCard: _showQrCard }: { showQrCard?: boole
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d63e38] to-[#e85c3f] px-8 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase shadow-[0_10px_28px_-6px_rgba(214,62,56,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_14px_34px_-6px_rgba(232,92,63,0.85)]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-[#d63e38] to-[#e85c3f] px-8 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase shadow-[0_10px_28px_-6px_rgba(214,62,56,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_14px_34px_-6px_rgba(232,92,63,0.85)]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>Send</span>

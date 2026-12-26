@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#1e1e20]"
+      className="hero-section relative isolate bg-[#1e1e20]"
     >
       {/* Subtle Matte Editorial Charcoal Background */}
       <div
@@ -22,16 +22,16 @@ export function HeroSection() {
         }}
       />
 
-      {/* Luminous Circular Backdrop Orb Framed Dead-Center Behind Head/Upper Profile */}
+      {/* Luminous Circular Backdrop Orb Framed Behind Head/Upper Profile */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[39%] z-[1] -translate-x-1/2 sm:top-[30%] md:left-[56%] lg:left-[59%] lg:top-[8%]"
+        className="hero-orb-wrap pointer-events-none z-[1]"
       >
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
-          className="h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px] lg:h-[540px] lg:w-[540px] xl:h-[600px] xl:w-[600px]"
+          className="hero-orb rounded-full"
           style={{
             background:
               "linear-gradient(135deg, #d84b3e 0%, #a82430 34%, rgba(58, 30, 34, 0.52) 66%, rgba(30, 30, 32, 0) 88%)",
@@ -40,22 +40,22 @@ export function HeroSection() {
       </div>
 
       {/* Main Content Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pt-16 sm:px-10 sm:pt-24 lg:px-14 lg:pt-28">
+      <div className="hero-main-stage relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-14">
         {/* Top/Middle Editorial Split */}
         <div className="relative flex flex-1 flex-col justify-start lg:flex-row lg:items-center">
           {/* Left Editorial Statement — strictly 3 clean condensed lines */}
-          <div className="relative z-20 max-w-[600px] pt-2 sm:pt-4 lg:-mt-12 lg:pt-0">
+          <div className="relative z-20 max-w-[600px] pt-1 sm:pt-2 lg:-mt-10 lg:pt-0">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.04, ease: "easeOut" }}
-              className="inline-flex items-center gap-2.5"
+              className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5"
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-2 w-2 bg-[#d63e38]"
+                className="inline-block h-2 w-2 shrink-0 bg-[#d63e38]"
               />
-              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:text-[12px]">
+              <span className="hero-eyebrow-text font-sans font-semibold uppercase text-white/85">
                 SYSTEMS ENGINEERING &middot; CYBERSECURITY &middot; AI/ML
               </span>
             </motion.div>
@@ -64,7 +64,7 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-              className="mt-3 font-extrabold uppercase leading-[0.94] tracking-[-0.01em] text-[2.65rem] sm:mt-4 sm:text-[4rem] lg:text-[4.8rem] xl:text-[5.35rem]"
+              className="hero-headline mt-2.5 font-extrabold uppercase tracking-[-0.01em] sm:mt-3.5"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
               <span className="block whitespace-nowrap">
@@ -82,12 +82,12 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Centered-Right Studio Portrait Layer (behind giant bottom typography, emerging from circle) */}
+      {/* Studio Portrait Layer (never overlaps headline; emerges cleanly from circle) */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[8] flex justify-center lg:left-[18%]"
+        className="hero-portrait-wrap pointer-events-none z-[8]"
       >
         <div className="relative flex items-end justify-center">
           <img
@@ -95,7 +95,7 @@ export function HeroSection() {
             alt="Atia Sanjida"
             width={909}
             height={955}
-            className="h-auto max-h-[50svh] w-auto select-none object-contain object-bottom sm:max-h-[60svh] lg:max-h-[82svh] xl:max-h-[84svh]"
+            className="hero-portrait-img select-none"
             style={{
               filter: "drop-shadow(12px 10px 28px rgba(0, 0, 0, 0.55))",
             }}
@@ -109,21 +109,21 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-24 bg-gradient-to-t from-[#18181a] via-[#18181a]/55 to-transparent sm:h-36"
       />
 
-      {/* Massive Edge-to-Edge Name Banner + Floating Circular CTA ("HIRE ME NOW") */}
-      <div className="relative z-[15] mx-auto w-full max-w-[1440px] px-3 pb-1 sm:px-6 sm:pb-2 lg:px-10 lg:pb-2">
-        <div className="relative flex w-full items-end justify-center">
-          {/* Floating Circular CTA centered over gap between ATIA and SANJIDA */}
+      {/* Massive Edge-to-Edge Name Banner + Circular CTA ("HIRE ME NOW") */}
+      <div className="hero-name-stage relative z-[15] mx-auto w-full max-w-[1440px] px-3 sm:px-6 lg:px-10">
+        <div className="hero-name-inner">
+          {/* Circular CTA placed cleanly above ATIA SANJIDA (zero overlap with name or face) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.25, ease: "easeOut" }}
-            className="absolute -top-9 left-[32%] z-20 sm:-top-12 sm:left-[33%] lg:-top-16 lg:left-[32.5%]"
+            className="hero-cta-wrap z-20"
           >
             <Link
               href="/hire"
-              className="group flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#d63e38] p-1.5 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)] sm:h-[86px] sm:w-[86px] sm:p-2 lg:h-[108px] lg:w-[108px]"
+              className="hero-cta-btn group flex items-center justify-center rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-105 hover:bg-[#e05248] hover:shadow-[0_16px_34px_rgba(224,82,72,0.58)]"
             >
-              <span className="font-sans text-[7.5px] font-bold uppercase leading-[1.2] tracking-[0.05em] text-white sm:text-[10.5px] lg:text-[11.5px]">
+              <span className="font-sans text-[8.5px] font-bold uppercase leading-[1.2] tracking-[0.05em] text-white sm:text-[10px] lg:text-[11.5px]">
                 Hire Me
                 <br />
                 Now
@@ -137,10 +137,9 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
             aria-label="Atia Sanjida"
-            className="w-full select-none text-center font-extrabold uppercase leading-[0.82] tracking-[-0.015em] text-white"
+            className="hero-display-name w-full select-none text-center font-extrabold uppercase tracking-[-0.015em] text-white"
             style={{
               fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: "clamp(3.7rem, 15.6vw, 13.8rem)",
             }}
           >
             ATIA SANJIDA
