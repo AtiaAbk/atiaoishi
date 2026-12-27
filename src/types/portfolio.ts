@@ -12,6 +12,7 @@ export interface ProjectImage {
   alt: string;
   caption: string;
   isBlueprint?: boolean;
+  videoSrc?: string;
 }
 
 export interface ProjectItem {

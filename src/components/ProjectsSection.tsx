@@ -192,12 +192,25 @@ function ProjectCard({
         aria-label={`Inspect details and gallery for ${project.title}`}
         className="relative aspect-video w-full cursor-pointer overflow-hidden bg-portfolio-bg shadow-[0_16px_30px_-14px_rgba(0,0,0,0.88)]"
       >
-        <img
-          src={project.thumbnail.src}
-          alt={project.thumbnail.alt}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-        />
+        {project.thumbnail.videoSrc ? (
+          <video
+            src={project.thumbnail.videoSrc}
+            poster={project.thumbnail.src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label={project.thumbnail.alt}
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+          />
+        ) : (
+          <img
+            src={project.thumbnail.src}
+            alt={project.thumbnail.alt}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+          />
+        )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-portfolio-secondary/90 via-transparent to-transparent opacity-85" />
 
         {/* Top Badges */}
