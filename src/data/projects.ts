@@ -350,11 +350,16 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Includes standalone modular Python scripts (ecproject.py and project1ml.py) with @st.cache_data dataset loading.",
     ],
     thumbnail: {
-      src: "/projects/ecommerce/correlation-heatmap.png",
-      alt: "Authentic Seaborn correlation heatmap from Ecommerce project.ipynb",
-      caption: "Authentic Seaborn correlation heatmap extracted from Ecommerce project.ipynb (Cell 11)",
+      src: "/projects/ecommerce/spending-prediction-dashboard.jpg",
+      alt: "Spending Prediction Dashboard — Streamlit ML app for E-Commerce Customer Analysis",
+      caption: "Interactive Streamlit Spending Prediction Dashboard ($499.31 Yearly Spending prediction)",
     },
     gallery: [
+      {
+        src: "/projects/ecommerce/spending-prediction-dashboard.jpg",
+        alt: "Spending Prediction Dashboard UI",
+        caption: "Interactive Streamlit Spending Prediction Dashboard with live engagement sliders",
+      },
       {
         src: "/projects/ecommerce/correlation-heatmap.png",
         alt: "Feature Correlation Heatmap",
@@ -420,17 +425,25 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Uses SQLite parameterized CRUD queries (ORDER BY time ASC) to surface upcoming deadlines chronologically.",
     ],
     thumbnail: {
-      src: "/projects/queflow/architecture-blueprint.svg",
-      alt: "Queflow Streamlit & SQLite architecture preview",
-      caption: "Verified architecture & UI structure blueprint derived from app.py and quaeflow.py",
-      isBlueprint: true,
+      src: "/projects/queflow/how-it-works.jpg",
+      alt: "Queflow task scheduling workflow and live UI overview",
+      caption: "Queflow — How It Works (Add Task, Act or Expire, Monitor Status) and full dashboard",
     },
     gallery: [
       {
-        src: "/projects/queflow/architecture-blueprint.svg",
-        alt: "Queflow architecture schematic",
-        caption: "Queflow System Schematic — SQLite tasks.db persistence, auto-status clock engine, and Streamlit metrics",
-        isBlueprint: true,
+        src: "/projects/queflow/how-it-works.jpg",
+        alt: "Queflow How It Works workflow overview",
+        caption: "How It Works — SQLite task scheduling, deadline state transitions, and live overview",
+      },
+      {
+        src: "/projects/queflow/task-dashboard.jpg",
+        alt: "Queflow live Streamlit task scheduling UI",
+        caption: "Add New Task form and live Expired / Done / Pending task list",
+      },
+      {
+        src: "/projects/queflow/analytics-overview.jpg",
+        alt: "Queflow status summary cards and analytics bar chart",
+        caption: "Task Overview cards (Total, Done, Pending, Expired) and Analytics chart",
       },
     ],
     githubUrl: "https://github.com/AtiaAbk/Queflow-app",
