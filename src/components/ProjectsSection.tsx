@@ -37,15 +37,17 @@ export function ProjectsSection({ liveRepos }: ProjectsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const enrichedProjects = useMemo(() => {
-    return PROJECTS_DATA.map((p) => {
-      const live = liveRepos[p.repoName];
-      return {
-        ...p,
-        stars: live ? live.stargazers_count : p.stars,
-        forks: live ? live.forks_count : p.forks,
-        updatedAt: live?.pushed_at || live?.updated_at || p.updatedAt,
-      };
-    });
+    return [...PROJECTS_DATA]
+      .sort((a, b) => a.priorityOrder - b.priorityOrder)
+      .map((p) => {
+        const live = liveRepos[p.repoName];
+        return {
+          ...p,
+          stars: live ? live.stargazers_count : p.stars,
+          forks: live ? live.forks_count : p.forks,
+          updatedAt: live?.pushed_at || live?.updated_at || p.updatedAt,
+        };
+      });
   }, [liveRepos]);
 
   const filtered = useMemo(() => {
