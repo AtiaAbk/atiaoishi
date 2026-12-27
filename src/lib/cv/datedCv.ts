@@ -30,6 +30,15 @@ export async function generateDatedCvBlob(cvUrl: string): Promise<Blob> {
   const baselineY = pageHeight - 636.2;
 
   const drawCentered = (text: string, slotStart: number, slotEnd: number) => {
+    // Mask out the baked-in underscore line under each date slot before stamping the date
+    lastPage.drawRectangle({
+      x: slotStart - 0.8,
+      y: baselineY - 3.8,
+      width: slotEnd - slotStart + 1.6,
+      height: 4.5,
+      color: rgb(1, 1, 1),
+    });
+
     const textWidth = font.widthOfTextAtSize(text, fontSize);
     const x = slotStart + (slotEnd - slotStart - textWidth) / 2;
     lastPage.drawText(text, {

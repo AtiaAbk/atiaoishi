@@ -121,20 +121,20 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Verified Git contribution history includes commits 3ce9124, ee371dd, 5008828, 2acc507, dde138c, 87d0828 (homepage & footer design) and 871c1d0 (security hardening & audit report).",
     ],
     thumbnail: {
-      src: "/projects/alam-cafe/hero-immersive.jpg",
-      alt: "ALAM-CAFE hero showcase visual from repository",
-      caption: "ALAM-CAFE visual centerpiece from the homepage hero designed by Atia Sanjida",
+      src: "/projects/alam-cafe/homepage-hero.jpg",
+      alt: "ALAM-CAFE live homepage hero screenshot designed by Atia Sanjida",
+      caption: "ALAM-CAFE live homepage hero UI designed by Atia Sanjida",
     },
     gallery: [
       {
-        src: "/projects/alam-cafe/hero-immersive.jpg",
-        alt: "ALAM-CAFE immersive hero photography",
-        caption: "Homepage hero visual asset from public/images/hero-immersive.jpg",
+        src: "/projects/alam-cafe/homepage-hero.jpg",
+        alt: "ALAM-CAFE live homepage hero UI",
+        caption: "Homepage hero section — campus pickup status, glassmorphic CTA card, and navigation",
       },
       {
-        src: "/projects/alam-cafe/hero-cafe.jpg",
-        alt: "ALAM-CAFE cafe atmosphere visual",
-        caption: "Campus cafe hero backdrop from public/images/hero-cafe.jpg",
+        src: "/projects/alam-cafe/homepage-workflow-footer.jpg",
+        alt: "ALAM-CAFE order workflow and footer screenshot",
+        caption: "How It Works pickup workflow, CTA banner, and custom footer design",
       },
       {
         src: "/projects/alam-cafe/signature-latte.jpg",
