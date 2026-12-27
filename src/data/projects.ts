@@ -23,7 +23,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "ACCESS (Adaptive Cognitive Companion for Efficient System Services) is a privacy-first cognitive desktop assistant and IoT smart home/security hub engineered in Python. Combining a zero-latency deterministic command router with a compound AI task planner, PocketSphinx offline + Google online speech recognition, native TTS, persistent SQLite memory, and a dark-mode High-DPI desktop GUI alongside a terminal CLI.",
     category: "AI & Computer Vision",
     featured: true,
-    priorityOrder: 1,
+    priorityOrder: 3,
     roleBadge: "Creator & Lead Developer",
     technologies: [
       "Python 3.10+",
@@ -170,7 +170,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Spark: Birth of 36 July is a third-person 3D desktop story adventure set around historic Dhaka University landmarks during July–August 2024. Built from scratch with Java 17, libGDX 1.14.2 (LWJGL3), and custom GLSL post-processing shaders (bloom, water reflections), the engine generates 3D architectural geometry, botanical foliage atlases, and ambient audio procedurally in code while enforcing a strict sourced historical evidence policy.",
     category: "3D Graphics & Games",
     featured: true,
-    priorityOrder: 3,
+    priorityOrder: 5,
     roleBadge: "3D Game & Shader Developer",
     technologies: [
       "Java 17",
@@ -263,7 +263,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "An AI-powered traffic monitoring pipeline built with Python, Ultralytics YOLOv8s, OpenCV, cvzone, and Pandas. It detects and tracks cars, buses, trucks, and motorcycles from recorded traffic video (tf.mp4) or live camera feeds, counts Entering and Leaving traffic across dual virtual lines (cy1, cy2), estimates speed in km/h, highlights overspeeding vehicles in red (!), and renders a clean semi-transparent HUD with optional Firebase Realtime Database sync.",
     category: "AI & Computer Vision",
     featured: true,
-    priorityOrder: 4,
+    priorityOrder: 1,
     roleBadge: "Computer Vision Developer",
     verificationNote:
       "Updated directly from Vehicle-Tracking-System repository (main.py, tracker.py, tf.mp4, and screenshots/). Firebase sync is optional and commented out by default so the app runs offline out of the box.",
@@ -331,7 +331,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "A machine learning and data analytics pipeline combining a comprehensive Jupyter research notebook (Ecommerce project.ipynb) with an interactive Streamlit Spending Prediction Dashboard (project1ml.py & ecproject.py). Analyzes customer session length, mobile app usage, website time, and membership tenure to predict Yearly Amount Spent using Scikit-learn Linear Regression.",
     category: "Data Science & ML",
     featured: false,
-    priorityOrder: 5,
+    priorityOrder: 6,
     roleBadge: "Data Scientist & ML Developer",
     technologies: [
       "Python",
@@ -407,7 +407,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Queflow AI v2.0 evolves a lightweight deadline-aware Streamlit + SQLite task manager into a full conversational desktop productivity platform powered by Kiuee — a built-in voice and text AI agent. Users can hold or tap Spacebar, say \"Hey Kiuee\", or chat naturally in English and Banglish to add, complete, snooze, reschedule, query, or delete tasks. A hybrid zero-latency NLU router pairs with local Ollama (qwen3.5:2b) and optional Gemini/OpenAI providers for concise, human-tone answers, while a background daemon dispatches native OS notifications and spoken deadline reminders.",
     category: "AI & Computer Vision",
     featured: true,
-    priorityOrder: 6,
+    priorityOrder: 4,
     roleBadge: "Solo Developer • AI Agent & Full-Stack UI",
     verificationNote:
       "Verified directly against AtiaAbk/Queflow-app (302 commits, 173 KB Python): implements modular queflow/ package (agent, voice, notifications, desktop, ui), live Ollama qwen3.5:2b JSON tool routing, Spacebar push-to-talk + Web Speech TTS, automated pytest suite (13/13 passing), and backward-compatible SQLite tasks.db migrations.",
