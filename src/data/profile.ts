@@ -25,6 +25,7 @@ export const PROFILE_DATA = {
   email: "atia.abk@gmail.com",
   cvEmail: "atiasanjida1209@gmail.com",
   cvUrl: "/cv/Atia_Sanjida_CV.pdf",
+  resumeUrl: "/cv/Atia_Sanjida_Resume.pdf",
   portraitWebp: "/images/atia-profile.webp",
   portraitCutoutPng: "/images/profile/atia-cutout.png",
   portraitOriginal: "/images/profile/atia-portrait.jpg",

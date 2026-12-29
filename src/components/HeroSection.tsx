@@ -2,7 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { PROFILE_DATA } from "@/data/profile";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -59,6 +61,22 @@ export function HeroSection() {
                 And Defend.
               </span>
             </motion.h1>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
+              className="mt-4 sm:mt-5"
+            >
+              <a
+                href={PROFILE_DATA.resumeUrl}
+                download="Atia_Sanjida_Resume.pdf"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-sans text-xs font-medium tracking-[0.04em] text-white/85 backdrop-blur-sm transition duration-200 hover:border-[#d63e38]/70 hover:bg-[#d63e38]/15 hover:text-white"
+              >
+                <Download className="h-3.5 w-3.5 text-[#e85c3f]" />
+                <span>Download Resume</span>
+              </a>
+            </motion.div>
           </div>
         </div>
       </div>
