@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Download } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
-const STORAGE_KEY = "atia_floating_resume_pos_v1";
+const STORAGE_KEY = "atia_floating_resume_pos_v2";
 const BTN_SIZE = 32;
 const EDGE_GAP = 8;
 
@@ -19,6 +19,30 @@ function clampPos(x: number, y: number): { x: number; y: number } {
   };
 }
 
+function getDefaultGapPos(): { x: number; y: number } {
+  const nameEl = document.querySelector<HTMLElement>(".hero-display-name");
+  if (nameEl && nameEl.firstChild && nameEl.firstChild.nodeType === Node.TEXT_NODE) {
+    const text = nameEl.firstChild.textContent || "";
+    const spaceIdx = text.indexOf(" ");
+    if (spaceIdx >= 0) {
+      const range = document.createRange();
+      range.setStart(nameEl.firstChild, spaceIdx);
+      range.setEnd(nameEl.firstChild, spaceIdx + 1);
+      const sp = range.getBoundingClientRect();
+      const nameRect = nameEl.getBoundingClientRect();
+      if (sp.width > 0 && nameRect.height > 0) {
+        const cx = sp.left + sp.width * 0.52;
+        const cy = nameRect.bottom - Math.max(20, nameRect.height * 0.16);
+        return clampPos(cx - BTN_SIZE / 2, cy - BTN_SIZE / 2);
+      }
+    }
+  }
+  return clampPos(
+    window.innerWidth - BTN_SIZE - 24,
+    window.innerHeight - BTN_SIZE - 24
+  );
+}
+
 export function FloatingResumeButton() {
   const pathname = usePathname() || "/";
   const isHome = pathname === "/" || pathname === "";
@@ -26,6 +50,7 @@ export function FloatingResumeButton() {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [viewportWidth, setViewportWidth] = useState<number>(1280);
+  const hasCustomPosRef = useRef(false);
 
   const wasDraggedRef = useRef(false);
   const dragRef = useRef<{
@@ -38,12 +63,15 @@ export function FloatingResumeButton() {
   } | null>(null);
 
   useEffect(() => {
+    if (!isHome) return;
     setViewportWidth(window.innerWidth);
+
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as { x?: unknown; y?: unknown };
         if (typeof parsed.x === "number" && typeof parsed.y === "number") {
+          hasCustomPosRef.current = true;
           setPos(clampPos(parsed.x, parsed.y));
           return;
         }
@@ -51,22 +79,32 @@ export function FloatingResumeButton() {
     } catch {
       // Ignore storage errors
     }
-    setPos(
-      clampPos(
-        window.innerWidth - BTN_SIZE - 24,
-        window.innerHeight - BTN_SIZE - 24
-      )
-    );
-  }, []);
+
+    const updateDefault = () => {
+      if (!hasCustomPosRef.current) {
+        setPos(getDefaultGapPos());
+      }
+    };
+
+    updateDefault();
+    const raf = window.requestAnimationFrame(updateDefault);
+    document.fonts?.ready.then(updateDefault).catch(() => {});
+
+    return () => window.cancelAnimationFrame(raf);
+  }, [isHome]);
 
   useEffect(() => {
     const onResize = () => {
       setViewportWidth(window.innerWidth);
-      setPos((prev) => (prev ? clampPos(prev.x, prev.y) : prev));
+      if (hasCustomPosRef.current) {
+        setPos((prev) => (prev ? clampPos(prev.x, prev.y) : prev));
+      } else if (isHome) {
+        setPos(getDefaultGapPos());
+      }
     };
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
-  }, []);
+  }, [isHome]);
 
   if (!isHome) {
     return null;
@@ -121,6 +159,7 @@ export function FloatingResumeButton() {
     }
 
     if (st.moved) {
+      hasCustomPosRef.current = true;
       const finalPos = clampPos(
         st.startPosX + (e.clientX - st.startClientX),
         st.startPosY + (e.clientY - st.startClientY)
@@ -140,10 +179,8 @@ export function FloatingResumeButton() {
       return;
     }
 
-    // 1. View Resume in a new tab (/resume viewer)
     window.open("/resume", "_blank", "noopener,noreferrer");
 
-    // 2. Simultaneously download Atia_Sanjida_Resume.pdf
     window.setTimeout(() => {
       const downloadLink = document.createElement("a");
       downloadLink.href = PROFILE_DATA.resumeUrl;
@@ -178,7 +215,7 @@ export function FloatingResumeButton() {
               minHeight: `${BTN_SIZE}px`,
             }
           : {
-              right: "24px",
+              left: "37.8vw",
               bottom: "24px",
               width: `${BTN_SIZE}px`,
               height: `${BTN_SIZE}px`,
@@ -197,20 +234,12 @@ export function FloatingResumeButton() {
       {!dragging && (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute top-1/2 z-50 flex -translate-y-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[11.5px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 ${
+          className={`pointer-events-none absolute top-1/2 z-50 flex -translate-y-1/2 items-center whitespace-nowrap rounded-md border border-white/25 bg-transparent px-2.5 py-1 text-[11.5px] font-medium tracking-[0.01em] text-white opacity-0 backdrop-blur-[2px] [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 ${
             tooltipOnLeft
               ? "right-full mr-2.5 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0"
               : "left-full ml-2.5 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0"
           }`}
         >
-          <span
-            aria-hidden="true"
-            className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 bg-[#121415] ${
-              tooltipOnLeft
-                ? "-right-[5px] border-t border-r border-[#3a3f42]"
-                : "-left-[5px] border-b border-l border-[#3a3f42]"
-            }`}
-          />
           Download &amp; View Resume
         </span>
       )}
