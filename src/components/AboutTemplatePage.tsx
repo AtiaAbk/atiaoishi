@@ -348,7 +348,7 @@ export function AboutTemplatePage() {
         {/* A. Sidebar: Base 96px wide x 822px tall on desktop; horizontal bottom bar below 640px */}
         <aside
           aria-label="About page sidebar navigation"
-          className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between gap-1 border-t border-[#2e3233] bg-[#1c1f20]/95 px-1.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:static sm:order-1 sm:z-[1] sm:h-[calc(822px*var(--s))] sm:w-[calc(96px*var(--s))] sm:shrink-0 sm:flex-col sm:gap-0 sm:border-t-0 sm:border-r sm:bg-[#1c1f20] sm:px-0 sm:py-[calc(36px*var(--s))] sm:backdrop-blur-none"
+          className="order-3 sticky bottom-0 z-[20] flex w-full items-center justify-between gap-1 border-t border-[#2e3233] bg-[#1c1f20]/95 px-1.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:static sm:order-1 sm:z-[30] sm:h-[calc(822px*var(--s))] sm:w-[calc(96px*var(--s))] sm:shrink-0 sm:flex-col sm:gap-0 sm:border-t-0 sm:border-r sm:bg-[#1c1f20] sm:px-0 sm:py-[calc(36px*var(--s))] sm:backdrop-blur-none"
           style={
             isDesktop
               ? {
