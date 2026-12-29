@@ -352,7 +352,7 @@ export function AboutTemplatePage() {
           style={
             isDesktop
               ? {
-                  boxShadow: `${-16 * scale}px ${18 * scale}px ${44 * scale}px rgba(0,0,0,0.62), 0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.45)`,
+                  boxShadow: `${-16 * scale}px ${18 * scale}px ${44 * scale}px rgba(0,0,0,0.62), 0 ${20 * scale}px ${50 * scale}px rgba(0,0,0,0.45), inset ${-14 * scale}px 0 ${24 * scale}px ${-10 * scale}px rgba(0,0,0,0.65)`,
                 }
               : undefined
           }
