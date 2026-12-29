@@ -40,7 +40,7 @@ export function PersistentTopNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [currentPath]);
 
-  if (currentPath === "/cv") {
+  if (currentPath === "/cv" || currentPath === "/resume") {
     return null;
   }
 

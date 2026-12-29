@@ -25,7 +25,9 @@ export function FloatingResumeButton() {
 
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState<number>(1280);
 
+  const wasDraggedRef = useRef(false);
   const dragRef = useRef<{
     pointerId: number;
     startClientX: number;
@@ -36,6 +38,7 @@ export function FloatingResumeButton() {
   } | null>(null);
 
   useEffect(() => {
+    setViewportWidth(window.innerWidth);
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -58,6 +61,7 @@ export function FloatingResumeButton() {
 
   useEffect(() => {
     const onResize = () => {
+      setViewportWidth(window.innerWidth);
       setPos((prev) => (prev ? clampPos(prev.x, prev.y) : prev));
     };
     window.addEventListener("resize", onResize, { passive: true });
@@ -70,7 +74,7 @@ export function FloatingResumeButton() {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    e.preventDefault();
+    wasDraggedRef.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -96,6 +100,7 @@ export function FloatingResumeButton() {
 
     if (!st.moved && Math.hypot(dx, dy) > 4) {
       st.moved = true;
+      wasDraggedRef.current = true;
       setDragging(true);
     }
 
@@ -105,7 +110,7 @@ export function FloatingResumeButton() {
     }
   };
 
-  const finishPointer = (e: React.PointerEvent<HTMLButtonElement>, cancelled: boolean) => {
+  const finishPointer = (e: React.PointerEvent<HTMLButtonElement>) => {
     const st = dragRef.current;
     if (!st || st.pointerId !== e.pointerId) return;
     dragRef.current = null;
@@ -126,30 +131,42 @@ export function FloatingResumeButton() {
       } catch {
         // Ignore storage errors
       }
+    }
+  };
+
+  const handleClick = () => {
+    if (wasDraggedRef.current) {
+      wasDraggedRef.current = false;
       return;
     }
 
-    if (!cancelled) {
-      const link = document.createElement("a");
-      link.href = PROFILE_DATA.resumeUrl;
-      link.download = "Atia_Sanjida_Resume.pdf";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
+    // 1. View Resume in a new tab (/resume viewer)
+    window.open("/resume", "_blank", "noopener,noreferrer");
+
+    // 2. Simultaneously download Atia_Sanjida_Resume.pdf
+    window.setTimeout(() => {
+      const downloadLink = document.createElement("a");
+      downloadLink.href = PROFILE_DATA.resumeUrl;
+      downloadLink.download = "Atia_Sanjida_Resume.pdf";
+      downloadLink.style.display = "none";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+    }, 150);
   };
+
+  const tooltipOnLeft = pos ? pos.x > viewportWidth / 2 : true;
 
   return (
     <button
       type="button"
       draggable={false}
-      aria-label="Download Resume"
-      title="Download Resume (drag to move)"
+      aria-label="Download & View Resume"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={(e) => finishPointer(e, false)}
-      onPointerCancel={(e) => finishPointer(e, true)}
+      onPointerUp={finishPointer}
+      onPointerCancel={finishPointer}
+      onClick={handleClick}
       style={
         pos
           ? {
@@ -169,13 +186,34 @@ export function FloatingResumeButton() {
               minHeight: `${BTN_SIZE}px`,
             }
       }
-      className={`fixed z-[60] flex touch-none select-none items-center justify-center rounded-full border transition-[opacity,background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:opacity-100 focus-visible:outline-none ${
+      className={`group fixed z-[60] flex touch-none select-none items-center justify-center rounded-full border transition-[opacity,background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:opacity-100 focus-visible:outline-none ${
         dragging
           ? "scale-110 cursor-grabbing border-[#ea584c] bg-[#d63e38]/90 text-white opacity-100 shadow-[0_0_18px_rgba(234,88,76,0.6)]"
           : "cursor-grab border-white/15 bg-transparent text-white/35 opacity-35 hover:scale-110 hover:border-[#ea584c] hover:bg-[#d63e38]/90 hover:text-white hover:opacity-100 hover:shadow-[0_0_18px_rgba(234,88,76,0.6)]"
       }`}
     >
       <Download className="pointer-events-none h-3.5 w-3.5" />
+
+      {!dragging && (
+        <span
+          role="tooltip"
+          className={`pointer-events-none absolute top-1/2 z-50 flex -translate-y-1/2 items-center whitespace-nowrap rounded-md border border-[#3a3f42] bg-[#121415]/95 px-2.5 py-1 text-[11.5px] font-medium tracking-[0.01em] text-white opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 ${
+            tooltipOnLeft
+              ? "right-full mr-2.5 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0"
+              : "left-full ml-2.5 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 bg-[#121415] ${
+              tooltipOnLeft
+                ? "-right-[5px] border-t border-r border-[#3a3f42]"
+                : "-left-[5px] border-b border-l border-[#3a3f42]"
+            }`}
+          />
+          Download &amp; View Resume
+        </span>
+      )}
     </button>
   );
 }
