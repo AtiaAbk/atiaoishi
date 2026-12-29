@@ -149,11 +149,11 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      {/* Small Floating Circular Resume Button (styled like "Hire Me Now") */}
+      {/* Tiny Freely-Draggable Floating Resume Button (styled like "Hire Me Now") */}
       <motion.div
         drag
         dragMomentum={false}
-        dragElastic={0.08}
+        dragElastic={0.05}
         onDragStart={() => {
           resumeDraggedRef.current = true;
         }}
@@ -162,24 +162,24 @@ export function HeroSection() {
             resumeDraggedRef.current = false;
           }, 80);
         }}
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, y: 10 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, y: 8 }}
         animate={
           prefersReducedMotion
             ? { opacity: 1, scale: 1, y: 0 }
-            : { opacity: 1, scale: 1, y: [0, -5, 0] }
+            : { opacity: 1, scale: 1, y: [0, -4, 0] }
         }
         transition={
           prefersReducedMotion
-            ? { duration: 0.35 }
+            ? { duration: 0.3 }
             : {
-                opacity: { duration: 0.4, delay: 0.3 },
-                scale: { duration: 0.4, delay: 0.3 },
-                y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
+                opacity: { duration: 0.35, delay: 0.25 },
+                scale: { duration: 0.35, delay: 0.25 },
+                y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
               }
         }
-        whileDrag={{ scale: 1.06, cursor: "grabbing" }}
-        className="fixed bottom-5 right-5 z-40 touch-none select-none sm:bottom-7 sm:right-8"
-        title="Click to download Resume · Drag to move"
+        whileDrag={{ scale: 1.08, cursor: "grabbing" }}
+        className="fixed bottom-4 right-4 z-40 cursor-grab touch-none select-none sm:bottom-6 sm:right-6"
+        title="Click to download Resume · Drag to move anywhere"
       >
         <a
           href={PROFILE_DATA.resumeUrl}
@@ -188,10 +188,10 @@ export function HeroSection() {
           onClick={(e) => {
             if (resumeDraggedRef.current) e.preventDefault();
           }}
-          className="group flex h-[66px] w-[66px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-[1.07] hover:bg-[#ea584c] hover:shadow-[0_0_26px_rgba(234,88,76,0.52),0_18px_40px_rgba(234,88,76,0.68)] active:cursor-grabbing sm:h-[74px] sm:w-[74px]"
+          className="group flex h-[48px] w-[48px] cursor-grab flex-col items-center justify-center gap-[1px] rounded-full bg-[#d63e38] text-center shadow-[0_8px_20px_rgba(214,62,56,0.5)] transition duration-200 hover:scale-[1.08] hover:bg-[#ea584c] hover:shadow-[0_0_20px_rgba(234,88,76,0.6),0_12px_26px_rgba(234,88,76,0.7)] active:cursor-grabbing sm:h-[52px] sm:w-[52px]"
         >
-          <Download className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
-          <span className="font-sans text-[10px] font-bold uppercase leading-[1.1] tracking-[0.05em] text-white sm:text-[10.5px]">
+          <Download className="h-3 w-3 text-white transition-transform duration-200 group-hover:translate-y-[1px]" />
+          <span className="font-sans text-[8px] font-bold uppercase leading-none tracking-[0.04em] text-white sm:text-[8.5px]">
             Resume
           </span>
         </a>
