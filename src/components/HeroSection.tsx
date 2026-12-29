@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -8,6 +8,7 @@ import { PROFILE_DATA } from "@/data/profile";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const resumeDraggedRef = useRef(false);
 
   return (
     <section
@@ -61,22 +62,6 @@ export function HeroSection() {
                 And Defend.
               </span>
             </motion.h1>
-
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-              className="mt-4 sm:mt-5"
-            >
-              <a
-                href={PROFILE_DATA.resumeUrl}
-                download="Atia_Sanjida_Resume.pdf"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-sans text-xs font-medium tracking-[0.04em] text-white/85 backdrop-blur-sm transition duration-200 hover:border-[#d63e38]/70 hover:bg-[#d63e38]/15 hover:text-white"
-              >
-                <Download className="h-3.5 w-3.5 text-[#e85c3f]" />
-                <span>Download Resume</span>
-              </a>
-            </motion.div>
           </div>
         </div>
       </div>
@@ -164,6 +149,53 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+      {/* Small Floating Circular Resume Button (styled like "Hire Me Now") */}
+      <motion.div
+        drag
+        dragMomentum={false}
+        dragElastic={0.08}
+        onDragStart={() => {
+          resumeDraggedRef.current = true;
+        }}
+        onDragEnd={() => {
+          window.setTimeout(() => {
+            resumeDraggedRef.current = false;
+          }, 80);
+        }}
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, y: 10 }}
+        animate={
+          prefersReducedMotion
+            ? { opacity: 1, scale: 1, y: 0 }
+            : { opacity: 1, scale: 1, y: [0, -5, 0] }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.35 }
+            : {
+                opacity: { duration: 0.4, delay: 0.3 },
+                scale: { duration: 0.4, delay: 0.3 },
+                y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
+              }
+        }
+        whileDrag={{ scale: 1.06, cursor: "grabbing" }}
+        className="fixed bottom-5 right-5 z-40 touch-none select-none sm:bottom-7 sm:right-8"
+        title="Click to download Resume · Drag to move"
+      >
+        <a
+          href={PROFILE_DATA.resumeUrl}
+          download="Atia_Sanjida_Resume.pdf"
+          aria-label="Download Resume (PDF)"
+          onClick={(e) => {
+            if (resumeDraggedRef.current) e.preventDefault();
+          }}
+          className="group flex h-[66px] w-[66px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full bg-[#d63e38] p-2 text-center shadow-[0_12px_28px_rgba(214,62,56,0.45)] transition duration-200 hover:scale-[1.07] hover:bg-[#ea584c] hover:shadow-[0_0_26px_rgba(234,88,76,0.52),0_18px_40px_rgba(234,88,76,0.68)] active:cursor-grabbing sm:h-[74px] sm:w-[74px]"
+        >
+          <Download className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
+          <span className="font-sans text-[10px] font-bold uppercase leading-[1.1] tracking-[0.05em] text-white sm:text-[10.5px]">
+            Resume
+          </span>
+        </a>
+      </motion.div>
     </section>
   );
 }
