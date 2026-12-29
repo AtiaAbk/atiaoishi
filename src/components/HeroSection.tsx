@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -8,7 +8,60 @@ import { PROFILE_DATA } from "@/data/profile";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const resumeDraggedRef = useRef(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragStateRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+    moved: boolean;
+  } | null>(null);
+
+  const handleResumePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStateRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: offset.x,
+      originY: offset.y,
+      moved: false,
+    };
+  };
+
+  const handleResumePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const st = dragStateRef.current;
+    if (!st || st.pointerId !== e.pointerId) return;
+    const dx = e.clientX - st.startX;
+    const dy = e.clientY - st.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      st.moved = true;
+    }
+    if (st.moved) {
+      setOffset({ x: st.originX + dx, y: st.originY + dy });
+    }
+  };
+
+  const handleResumePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const st = dragStateRef.current;
+    if (!st || st.pointerId !== e.pointerId) return;
+    const wasMoved = st.moved;
+    dragStateRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    if (!wasMoved) {
+      const link = document.createElement("a");
+      link.href = PROFILE_DATA.resumeUrl;
+      link.download = "Atia_Sanjida_Resume.pdf";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
 
   return (
     <section
@@ -149,53 +202,26 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      {/* Tiny Freely-Draggable Floating Resume Button (styled like "Hire Me Now") */}
-      <motion.div
-        drag
-        dragMomentum={false}
-        dragElastic={0.05}
-        onDragStart={() => {
-          resumeDraggedRef.current = true;
+      {/* Minimal Transparent Movable Resume Download Icon */}
+      <button
+        type="button"
+        draggable={false}
+        aria-label="Download Resume (PDF)"
+        title="Download Resume · Drag to move"
+        onPointerDown={handleResumePointerDown}
+        onPointerMove={handleResumePointerMove}
+        onPointerUp={handleResumePointerUp}
+        onPointerCancel={() => {
+          dragStateRef.current = null;
         }}
-        onDragEnd={() => {
-          window.setTimeout(() => {
-            resumeDraggedRef.current = false;
-          }, 80);
+        style={{
+          transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+          minHeight: "34px",
         }}
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, y: 8 }}
-        animate={
-          prefersReducedMotion
-            ? { opacity: 1, scale: 1, y: 0 }
-            : { opacity: 1, scale: 1, y: [0, -4, 0] }
-        }
-        transition={
-          prefersReducedMotion
-            ? { duration: 0.3 }
-            : {
-                opacity: { duration: 0.35, delay: 0.25 },
-                scale: { duration: 0.35, delay: 0.25 },
-                y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
-              }
-        }
-        whileDrag={{ scale: 1.08, cursor: "grabbing" }}
-        className="fixed bottom-4 right-4 z-40 cursor-grab touch-none select-none sm:bottom-6 sm:right-6"
-        title="Click to download Resume · Drag to move anywhere"
+        className="fixed bottom-4 right-4 z-40 flex h-[34px] w-[34px] cursor-grab touch-none select-none items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/40 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,box-shadow] duration-200 hover:scale-110 hover:border-[#ea584c] hover:bg-[#d63e38]/90 hover:text-white hover:opacity-100 hover:shadow-[0_0_18px_rgba(234,88,76,0.55)] focus-visible:opacity-100 focus-visible:outline-none active:cursor-grabbing sm:bottom-6 sm:right-6"
       >
-        <a
-          href={PROFILE_DATA.resumeUrl}
-          download="Atia_Sanjida_Resume.pdf"
-          aria-label="Download Resume (PDF)"
-          onClick={(e) => {
-            if (resumeDraggedRef.current) e.preventDefault();
-          }}
-          className="group flex h-[48px] w-[48px] cursor-grab flex-col items-center justify-center gap-[1px] rounded-full bg-[#d63e38] text-center shadow-[0_8px_20px_rgba(214,62,56,0.5)] transition duration-200 hover:scale-[1.08] hover:bg-[#ea584c] hover:shadow-[0_0_20px_rgba(234,88,76,0.6),0_12px_26px_rgba(234,88,76,0.7)] active:cursor-grabbing sm:h-[52px] sm:w-[52px]"
-        >
-          <Download className="h-3 w-3 text-white transition-transform duration-200 group-hover:translate-y-[1px]" />
-          <span className="font-sans text-[8px] font-bold uppercase leading-none tracking-[0.04em] text-white sm:text-[8.5px]">
-            Resume
-          </span>
-        </a>
-      </motion.div>
+        <Download className="pointer-events-none h-3.5 w-3.5" />
+      </button>
     </section>
   );
 }
