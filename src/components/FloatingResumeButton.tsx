@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Download } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
 
-const STORAGE_KEY = "atia_floating_resume_pos_v2";
+const STORAGE_KEY = "atia_floating_resume_pos_v3";
 const BTN_SIZE = 32;
 const EDGE_GAP = 8;
 
@@ -88,9 +88,15 @@ export function FloatingResumeButton() {
 
     updateDefault();
     const raf = window.requestAnimationFrame(updateDefault);
+    const t1 = window.setTimeout(updateDefault, 350);
+    const t2 = window.setTimeout(updateDefault, 750);
     document.fonts?.ready.then(updateDefault).catch(() => {});
 
-    return () => window.cancelAnimationFrame(raf);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, [isHome]);
 
   useEffect(() => {
@@ -136,7 +142,7 @@ export function FloatingResumeButton() {
     const dx = e.clientX - st.startClientX;
     const dy = e.clientY - st.startClientY;
 
-    if (!st.moved && Math.hypot(dx, dy) > 4) {
+    if (!st.moved && Math.hypot(dx, dy) > 6) {
       st.moved = true;
       wasDraggedRef.current = true;
       setDragging(true);
@@ -179,20 +185,18 @@ export function FloatingResumeButton() {
       return;
     }
 
-    window.open("/resume", "_blank", "noopener,noreferrer");
+    const downloadLink = document.createElement("a");
+    downloadLink.href = PROFILE_DATA.resumeUrl;
+    downloadLink.download = "Atia_Sanjida_Resume.pdf";
+    downloadLink.style.display = "none";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
 
-    window.setTimeout(() => {
-      const downloadLink = document.createElement("a");
-      downloadLink.href = PROFILE_DATA.resumeUrl;
-      downloadLink.download = "Atia_Sanjida_Resume.pdf";
-      downloadLink.style.display = "none";
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      document.body.removeChild(downloadLink);
-    }, 150);
+    window.open("/resume", "_blank", "noopener,noreferrer");
   };
 
-  const tooltipOnLeft = pos ? pos.x > viewportWidth / 2 : true;
+  const tooltipOnLeft = pos ? pos.x > viewportWidth / 2 : false;
 
   return (
     <button
@@ -223,10 +227,10 @@ export function FloatingResumeButton() {
               minHeight: `${BTN_SIZE}px`,
             }
       }
-      className={`group fixed z-[60] flex touch-none select-none items-center justify-center rounded-full border transition-[opacity,background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:opacity-100 focus-visible:outline-none ${
+      className={`group fixed z-[60] flex touch-none select-none items-center justify-center rounded-full border transition-[background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:outline-none ${
         dragging
-          ? "scale-110 cursor-grabbing border-[#ea584c] bg-[#d63e38]/90 text-white opacity-100 shadow-[0_0_18px_rgba(234,88,76,0.6)]"
-          : "cursor-grab border-white/15 bg-transparent text-white/35 opacity-35 hover:scale-110 hover:border-[#ea584c] hover:bg-[#d63e38]/90 hover:text-white hover:opacity-100 hover:shadow-[0_0_18px_rgba(234,88,76,0.6)]"
+          ? "scale-110 cursor-grabbing border-[#ea584c] bg-[#d63e38]/90 text-white shadow-[0_0_18px_rgba(234,88,76,0.6)]"
+          : "cursor-grab border-white/25 bg-transparent text-white/55 hover:scale-110 hover:border-[#ea584c] hover:bg-[#d63e38]/90 hover:text-white hover:shadow-[0_0_18px_rgba(234,88,76,0.6)]"
       }`}
     >
       <Download className="pointer-events-none h-3.5 w-3.5" />
