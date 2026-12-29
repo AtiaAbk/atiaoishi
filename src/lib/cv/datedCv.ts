@@ -27,7 +27,7 @@ export async function generateDatedCvBlob(cvUrl: string): Promise<Blob> {
   const inkColor = rgb(0.08, 0.11, 0.18);
 
   // Exact bottom-up baseline sitting cleanly over the "____ / ____ / ______" underscores on page 2
-  const baselineY = pageHeight - 781.4;
+  const baselineY = pageHeight - 755.5;
 
   const drawCentered = (text: string, slotStart: number, slotEnd: number) => {
     // Mask out the baked-in underscore line under each date slot before stamping the date
