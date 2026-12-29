@@ -1,67 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Download } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { PROFILE_DATA } from "@/data/profile";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const dragStateRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startY: number;
-    originX: number;
-    originY: number;
-    moved: boolean;
-  } | null>(null);
-
-  const handleResumePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragStateRef.current = {
-      pointerId: e.pointerId,
-      startX: e.clientX,
-      startY: e.clientY,
-      originX: offset.x,
-      originY: offset.y,
-      moved: false,
-    };
-  };
-
-  const handleResumePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const st = dragStateRef.current;
-    if (!st || st.pointerId !== e.pointerId) return;
-    const dx = e.clientX - st.startX;
-    const dy = e.clientY - st.startY;
-    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-      st.moved = true;
-    }
-    if (st.moved) {
-      setOffset({ x: st.originX + dx, y: st.originY + dy });
-    }
-  };
-
-  const handleResumePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const st = dragStateRef.current;
-    if (!st || st.pointerId !== e.pointerId) return;
-    const wasMoved = st.moved;
-    dragStateRef.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    if (!wasMoved) {
-      const link = document.createElement("a");
-      link.href = PROFILE_DATA.resumeUrl;
-      link.download = "Atia_Sanjida_Resume.pdf";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  };
 
   return (
     <section
@@ -202,26 +146,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      {/* Minimal Transparent Movable Resume Download Icon */}
-      <button
-        type="button"
-        draggable={false}
-        aria-label="Download Resume (PDF)"
-        title="Download Resume · Drag to move"
-        onPointerDown={handleResumePointerDown}
-        onPointerMove={handleResumePointerMove}
-        onPointerUp={handleResumePointerUp}
-        onPointerCancel={() => {
-          dragStateRef.current = null;
-        }}
-        style={{
-          transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-          minHeight: "34px",
-        }}
-        className="fixed bottom-4 right-4 z-40 flex h-[34px] w-[34px] cursor-grab touch-none select-none items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/40 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,box-shadow] duration-200 hover:scale-110 hover:border-[#ea584c] hover:bg-[#d63e38]/90 hover:text-white hover:opacity-100 hover:shadow-[0_0_18px_rgba(234,88,76,0.55)] focus-visible:opacity-100 focus-visible:outline-none active:cursor-grabbing sm:bottom-6 sm:right-6"
-      >
-        <Download className="pointer-events-none h-3.5 w-3.5" />
-      </button>
     </section>
   );
 }

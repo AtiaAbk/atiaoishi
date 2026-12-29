@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PersistentTopNav } from "@/components/PersistentTopNav";
+import { FloatingResumeButton } from "@/components/FloatingResumeButton";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -59,6 +60,7 @@ export default function RootLayout({
       </head>
       <body className="bg-portfolio-bg font-sans text-portfolio-text selection:bg-portfolio-primary/35 selection:text-white">
         <PersistentTopNav />
+        <FloatingResumeButton />
         {children}
       </body>
     </html>
