@@ -31,6 +31,50 @@ export interface ExperienceItem {
   bullets: string[];
 }
 
+export interface GitHubAchievement {
+  id: string;
+  name: string;
+  tier: string;
+  image: string;
+  description: string;
+  url: string;
+}
+
+export const GITHUB_ACHIEVEMENTS: GitHubAchievement[] = [
+  {
+    id: "galaxy-brain",
+    name: "Galaxy Brain",
+    tier: "Unlocked",
+    image: "https://github.githubassets.com/assets/galaxy-brain-default-847262c21056.png",
+    description: "Accepted answer in GitHub Discussions",
+    url: "https://github.com/AtiaAbk?tab=achievements",
+  },
+  {
+    id: "pull-shark",
+    name: "Pull Shark",
+    tier: "Bronze",
+    image: "https://github.githubassets.com/assets/pull-shark-bronze-a37accb528d1.png",
+    description: "Opened pull requests that have been merged",
+    url: "https://github.com/AtiaAbk?tab=achievements",
+  },
+  {
+    id: "quickdraw",
+    name: "Quickdraw",
+    tier: "Unlocked",
+    image: "https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png",
+    description: "Closed an issue or PR within 5 minutes",
+    url: "https://github.com/AtiaAbk?tab=achievements",
+  },
+  {
+    id: "yolo",
+    name: "YOLO",
+    tier: "Unlocked",
+    image: "https://github.githubassets.com/assets/yolo-default-be0bbff04951.png",
+    description: "Merged a pull request without code review",
+    url: "https://github.com/AtiaAbk?tab=achievements",
+  },
+];
+
 export interface OpenSourceContribution {
   id: string;
   project: string;
