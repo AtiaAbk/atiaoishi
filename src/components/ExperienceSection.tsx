@@ -253,83 +253,120 @@ export function ExperienceSection() {
         </div>
 
         {/* Open Source Contributions Showcase */}
-        <div className="mt-14">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-12">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_10px_22px_-6px_rgba(0,0,0,0.85),0_0_20px_-6px_rgba(214,62,56,0.5)]">
                 <GitPullRequest className="h-4 w-4" />
               </div>
               <div>
                 <h3 className="font-heading text-xl font-bold text-portfolio-text">
-                  Open Source Contributions &amp; Maintainer Work
+                  Open Source &amp; Maintainer Work
                 </h3>
                 <p className="text-xs text-portfolio-muted">
-                  Live-synced upstream pull requests across Google, IBM, Apple, Intel, OWASP, and self-maintained OSS
+                  Live-synced contributions across Google, OWASP, IBM, Apple, Intel &amp; self-maintained OSS
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-              <span className="rounded-full bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 font-semibold text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 {OPEN_SOURCE_CONTRIBUTIONS.filter((c) => (liveStatuses[c.id] ?? c.status).startsWith("Merged")).length} Merged
               </span>
-              <span className="rounded-full bg-amber-500/10 px-3 py-1 font-semibold text-amber-300">
+              <span className="rounded-full bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-300">
                 {OPEN_SOURCE_CONTRIBUTIONS.filter((c) => (liveStatuses[c.id] ?? c.status).startsWith("Open")).length} Open
               </span>
-              <span className="rounded-full bg-[#1e2225] px-3 py-1 font-semibold text-[#cfd4d8]">
-                {OPEN_SOURCE_CONTRIBUTIONS.length} Total PRs
+              <span className="rounded-full bg-[#1e2225] px-2.5 py-1 font-semibold text-[#cfd4d8]">
+                {OPEN_SOURCE_CONTRIBUTIONS.length} PRs
               </span>
             </div>
           </div>
 
-          {/* Maintainer Spotlight */}
-          <div className="surface-card mt-6 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <div className="flex min-w-0 flex-1 items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_8px_18px_-4px_rgba(0,0,0,0.85)]">
-                <ShieldCheck className="h-5 w-5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-bold text-white">
-                    AtiaAbk/repo-ready
-                  </span>
-                  <span className="rounded-full bg-[#26191a] px-2.5 py-0.5 text-[11px] font-semibold text-portfolio-lavender">
-                    Maintainer · v0.1.0
-                  </span>
-                  <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
-                    PR #13 Merged
-                  </span>
+          {/* Sleek Maintainer Strip */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-card group relative mt-5 overflow-hidden rounded-2xl px-4 py-3.5 sm:px-5"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-portfolio-primary via-[#e8643c] to-transparent opacity-85"
+            />
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_8px_18px_-4px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-105">
+                  <ShieldCheck className="h-4 w-4 animate-cursor-blink" />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-sm font-bold text-white">
+                      AtiaAbk/repo-ready
+                    </span>
+                    <span className="rounded-full bg-[#26191a] px-2 py-0.5 text-[10.5px] font-semibold text-portfolio-lavender">
+                      Maintainer · v0.1.0
+                    </span>
+                    <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-400">
+                      PR #13 Merged
+                    </span>
+                    <span className="rounded-full bg-[#16191b] px-2 py-0.5 font-mono text-[10.5px] text-portfolio-sky">
+                      ToolIndex #696
+                    </span>
+                  </div>
+
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-portfolio-muted">
+                    <span>Zero-dependency Python CLI &amp; Web UI for AI agent security &amp; OSS readiness</span>
+                    <span className="hidden text-white/20 md:inline">•</span>
+                    <div className="flex flex-wrap items-center gap-1 font-mono text-[10.5px] text-[#cfd4d8]">
+                      {["AGENTS.md", "CLAUDE.md", "SKILL.md", "mcp.json"].map((cfg) => (
+                        <span
+                          key={cfg}
+                          className="rounded bg-[#16191b] px-1.5 py-0.5 text-[10px] text-[#cfd4d8]"
+                        >
+                          {cfg}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
-                  Zero-dependency Python CLI &amp; localhost web UI auditing AI agent configs (AGENTS.md, CLAUDE.md, SKILL.md, mcp.json), OSS readiness &amp; secrets — listed on OpenRootdev/toolindex (#696).
-                </p>
               </div>
-            </div>
-            <a
-              href="https://github.com/AtiaAbk/repo-ready"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="solid-pill-btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2 text-xs font-semibold text-portfolio-lavender sm:self-center"
-            >
-              <span>View Repository</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
 
-          {/* Structured Open Source PR Table */}
-          <div className="surface-card mt-5 overflow-hidden rounded-2xl">
+              <a
+                href="https://github.com/AtiaAbk/repo-ready"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="solid-pill-btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-3.5 py-1.5 text-xs font-semibold text-portfolio-lavender sm:self-center"
+              >
+                <span>Repository</span>
+                <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Animated Open Source PR Table */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.46, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-card mt-4 overflow-hidden rounded-2xl"
+          >
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] text-left text-xs sm:text-sm">
-                <thead className="border-b border-white/[0.06] bg-[#16191b]/70 text-[11px] font-semibold uppercase tracking-wider text-portfolio-muted">
+              <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
+                <thead className="bg-[#16191b]/75 text-[10.5px] font-semibold uppercase tracking-wider text-portfolio-muted">
                   <tr>
-                    <th className="px-4 py-3.5">Organization / Repo</th>
-                    <th className="px-4 py-3.5">Pull Request</th>
-                    <th className="px-4 py-3.5">Area</th>
-                    <th className="px-4 py-3.5 text-right">Status</th>
+                    <th className="px-4 py-3">Organization / Repo</th>
+                    <th className="px-4 py-3">Pull Request</th>
+                    <th className="px-4 py-3">Stack</th>
+                    <th className="px-4 py-3 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.05]">
-                  {OPEN_SOURCE_CONTRIBUTIONS.map((item) => {
+                <tbody className="divide-y divide-white/[0.04]">
+                  {OPEN_SOURCE_CONTRIBUTIONS.map((item, idx) => {
                     const currentStatus = liveStatuses[item.id] ?? item.status;
                     const statusStyle =
                       currentStatus.startsWith("Merged")
@@ -341,16 +378,26 @@ export function ExperienceSection() {
                             : "bg-amber-500/10 text-amber-300";
 
                     return (
-                      <tr
+                      <motion.tr
                         key={item.id}
-                        className="transition-colors hover:bg-white/[0.02]"
+                        initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{
+                          duration: 0.32,
+                          delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.35),
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="group/row transition-colors duration-200 hover:bg-white/[0.025]"
                       >
-                        <td className="px-4 py-3.5">
-                          <div className="flex items-center gap-3">
-                            <OrgLogo org={item.org} label={item.orgLabel} />
+                        <td className="px-4 py-2.5">
+                          <div className="flex items-center gap-2.5">
+                            <div className="transition-transform duration-200 group-hover/row:scale-105">
+                              <OrgLogo org={item.org} label={item.orgLabel} />
+                            </div>
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <span className="font-semibold text-white">
+                                <span className="text-xs font-semibold text-white">
                                   {item.orgLabel}
                                 </span>
                                 {item.role === "Maintainer" && (
@@ -365,28 +412,28 @@ export function ExperienceSection() {
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-2.5">
                           <a
                             href={item.prUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-start gap-1.5 text-portfolio-text transition hover:text-white"
+                            className="group/link inline-flex items-start gap-1.5 text-portfolio-text transition hover:text-white"
                           >
                             <span className="font-mono text-xs font-semibold text-portfolio-lavender">
                               {item.prNumber}
                             </span>
-                            <span className="text-xs leading-snug text-[#cfd4d8] group-hover:text-white">
+                            <span className="text-xs leading-snug text-[#cfd4d8] transition-colors group-hover/link:text-white">
                               {item.summary}
                             </span>
-                            <ExternalLink className="mt-0.5 h-3 w-3 shrink-0 opacity-60 group-hover:opacity-100" />
+                            <ExternalLink className="mt-0.5 h-3 w-3 shrink-0 opacity-50 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100" />
                           </a>
                         </td>
-                        <td className="px-4 py-3.5">
-                          <span className="inline-block whitespace-nowrap rounded-md bg-[#16191b] px-2 py-0.5 font-mono text-[11px] text-[#cfd4d8]">
+                        <td className="px-4 py-2.5">
+                          <span className="inline-block whitespace-nowrap rounded-md bg-[#16191b] px-2 py-0.5 font-mono text-[10.5px] text-[#cfd4d8]">
                             {item.area}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 text-right">
+                        <td className="px-4 py-2.5 text-right">
                           <span
                             className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle}`}
                           >
@@ -394,13 +441,13 @@ export function ExperienceSection() {
                             {currentStatus}
                           </span>
                         </td>
-                      </tr>
+                      </motion.tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
