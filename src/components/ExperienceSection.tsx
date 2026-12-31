@@ -1,14 +1,59 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Briefcase, ExternalLink, GitMerge, GitPullRequest, GraduationCap } from "lucide-react";
+import { Briefcase, ExternalLink, GitMerge, GitPullRequest, GraduationCap, ShieldCheck } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
-import { EXPERIENCE_TIMELINE, OPEN_SOURCE_CONTRIBUTIONS } from "@/data/experience";
+import {
+  EXPERIENCE_TIMELINE,
+  OPEN_SOURCE_CONTRIBUTIONS,
+  type OpenSourceContribution,
+} from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export function ExperienceSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [liveStatuses, setLiveStatuses] = useState<
+    Record<string, OpenSourceContribution["status"]>
+  >({});
+
+  useEffect(() => {
+    let active = true;
+    Promise.all(
+      OPEN_SOURCE_CONTRIBUTIONS.map(async (item) => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${item.repo}/pulls/${item.pullNumber}`,
+            { headers: { Accept: "application/vnd.github+json" } }
+          );
+          if (!res.ok) return null;
+          const data = await res.json();
+          const status: OpenSourceContribution["status"] = data.merged
+            ? "Merged"
+            : data.state === "open"
+              ? item.status === "Approved" || item.status === "Open · Verified"
+                ? item.status
+                : "Open"
+              : "Closed";
+          return [item.id, status] as const;
+        } catch {
+          return null;
+        }
+      })
+    ).then((results) => {
+      if (!active) return;
+      const next: Record<string, OpenSourceContribution["status"]> = {};
+      for (const entry of results) {
+        if (entry) next[entry[0]] = entry[1];
+      }
+      if (Object.keys(next).length > 0) {
+        setLiveStatuses(next);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section
@@ -176,12 +221,15 @@ export function ExperienceSection() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {OPEN_SOURCE_CONTRIBUTIONS.map((item, idx) => {
+              const currentStatus = liveStatuses[item.id] ?? item.status;
               const statusStyle =
-                item.status === "Merged"
+                currentStatus === "Merged"
                   ? "bg-emerald-500/10 text-emerald-400 shadow-[0_6px_14px_-4px_rgba(16,185,129,0.25)]"
-                  : item.status === "Approved"
+                  : currentStatus === "Approved"
                     ? "bg-sky-500/10 text-sky-400 shadow-[0_6px_14px_-4px_rgba(56,189,248,0.25)]"
-                    : "bg-amber-500/10 text-amber-300 shadow-[0_6px_14px_-4px_rgba(245,158,11,0.22)]";
+                    : currentStatus === "Closed"
+                      ? "bg-rose-500/10 text-rose-400 shadow-[0_6px_14px_-4px_rgba(244,63,94,0.22)]"
+                      : "bg-amber-500/10 text-amber-300 shadow-[0_6px_14px_-4px_rgba(245,158,11,0.22)]";
 
               return (
                 <motion.div
@@ -201,12 +249,20 @@ export function ExperienceSection() {
                       <span className="font-mono text-xs font-medium text-portfolio-sky">
                         {item.repo}
                       </span>
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle}`}
-                      >
-                        <GitMerge className="h-3 w-3" />
-                        {item.status}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {item.role === "Maintainer" && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#26191a] px-2.5 py-0.5 text-[11px] font-semibold text-portfolio-lavender shadow-[0_6px_14px_-4px_rgba(0,0,0,0.8)]">
+                            <ShieldCheck className="h-3 w-3" />
+                            Maintainer
+                          </span>
+                        )}
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle}`}
+                        >
+                          <GitMerge className="h-3 w-3" />
+                          {currentStatus}
+                        </span>
+                      </div>
                     </div>
 
                     <div className="mt-3 flex items-baseline justify-between gap-2">

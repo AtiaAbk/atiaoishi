@@ -36,7 +36,9 @@ export interface OpenSourceContribution {
   project: string;
   repo: string;
   prNumber: string;
-  status: "Merged" | "Approved" | "Open · Verified";
+  pullNumber: number;
+  role: "Maintainer" | "Contributor";
+  status: "Merged" | "Approved" | "Open · Verified" | "Open" | "Closed";
   prUrl: string;
   technologies: string[];
   summary: string;
@@ -48,6 +50,8 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     project: "Google Dataform",
     repo: "dataform-co/dataform",
     prNumber: "PR #2675",
+    pullNumber: 2675,
+    role: "Contributor",
     status: "Merged",
     prUrl: "https://github.com/dataform-co/dataform/pull/2675",
     technologies: ["TypeScript", "Moo Lexer", "Google Cloud Build (Bazel CI)"],
@@ -59,6 +63,8 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     project: "KubeOrch",
     repo: "KubeOrch/ui",
     prNumber: "PR #132",
+    pullNumber: 132,
+    role: "Contributor",
     status: "Approved",
     prUrl: "https://github.com/KubeOrch/ui/pull/132",
     technologies: ["TypeScript", "React", "Next.js", "Vitest"],
@@ -70,6 +76,8 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     project: "mirabase",
     repo: "mirabase/mirabase",
     prNumber: "PR #693",
+    pullNumber: 693,
+    role: "Maintainer",
     status: "Open · Verified",
     prUrl: "https://github.com/mirabase/mirabase/pull/693",
     technologies: ["Python", "TypeScript", "Go"],
