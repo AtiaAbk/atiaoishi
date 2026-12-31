@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#111315"/>
+  <rect x="36" y="36" width="1128" height="603" rx="20" fill="#16191c" stroke="#2a2f33" stroke-width="2"/>
+  <text x="72" y="96" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="30" font-weight="700">repo-ready (v0.1.0) · Open-Source Maintainer</text>
+  <text x="72" y="132" fill="#9da3a8" font-family="system-ui, sans-serif" font-size="18">Zero-dependency Python CLI &amp; Localhost Web UI for AI Agent Configs, Secrets &amp; OSS Readiness</text>
+  <rect x="72" y="176" width="324" height="190" rx="14" fill="#1b1f23" stroke="#2f353a"/>
+  <text x="96" y="218" fill="#61b9e8" font-family="ui-monospace, monospace" font-size="16" font-weight="700">AI AGENT CONFIG AUDIT</text>
+  <text x="96" y="252" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• AGENTS.md / CLAUDE.md</text>
+  <text x="96" y="282" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• SKILL.md / mcp.json</text>
+  <text x="96" y="312" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• Broken Link Detection</text>
+  <rect x="438" y="176" width="324" height="190" rx="14" fill="#1b1f23" stroke="#2f353a"/>
+  <text x="462" y="218" fill="#e85c3f" font-family="ui-monospace, monospace" font-size="16" font-weight="700">SECURITY &amp; HYGIENE</text>
+  <text x="462" y="252" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• Secret &amp; Token Scan</text>
+  <text x="462" y="282" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• 0–100 Readiness Score</text>
+  <text x="462" y="312" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• JSON / Markdown Output</text>
+  <rect x="804" y="176" width="324" height="190" rx="14" fill="#1b1f23" stroke="#2f353a"/>
+  <text x="828" y="218" fill="#34d399" font-family="ui-monospace, monospace" font-size="16" font-weight="700">CLI &amp; WEB UI</text>
+  <text x="828" y="252" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• Zero External Deps</text>
+  <text x="828" y="282" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• Localhost Web Dashboard</text>
+  <text x="828" y="312" fill="#cfd4d8" font-family="ui-monospace, monospace" font-size="15">• GitHub Actions CI + MIT</text>
+  <rect x="72" y="408" width="1056" height="184" rx="14" fill="#14171a" stroke="#262b30"/>
+  <text x="96" y="454" fill="#f4f5f6" font-family="ui-monospace, monospace" font-size="18" font-weight="700">$ repo-ready --audit . --format markdown</text>
+  <text x="96" y="492" fill="#34d399" font-family="ui-monospace, monospace" font-size="15">✓ Listed on OpenRootdev/toolindex (#696 Merged)</text>
+  <text x="96" y="524" fill="#61b9e8" font-family="ui-monospace, monospace" font-size="15">✓ Maintainer Review: PR #13 Merged (Broken relative README link detector)</text>
+  <text x="96" y="556" fill="#9da3a8" font-family="ui-monospace, monospace" font-size="14">github.com/AtiaAbk/repo-ready</text>
+</svg>

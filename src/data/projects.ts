@@ -478,6 +478,59 @@ export const PROJECTS_DATA: ProjectItem[] = [
     updatedAt: "2026-12-27T19:24:32Z",
   },
   {
+    id: "repo-ready",
+    slug: "repo-ready",
+    repoName: "repo-ready",
+    title: "repo-ready — AI Agent & OSS Readiness Auditor (Maintainer)",
+    shortTitle: "repo-ready (OSS Maintainer)",
+    oneLineSummary:
+      "Zero-dependency Python CLI & localhost web UI auditing AI agent configs (AGENTS.md, CLAUDE.md, SKILL.md, mcp.json), OSS readiness, and secrets (v0.1.0).",
+    description:
+      "repo-ready is an open-source Python CLI and localhost web UI maintained by Atia Sanjida. With zero external dependencies, it audits repositories for AI agent and MCP configuration security (AGENTS.md, CLAUDE.md, SKILL.md, mcp.json), secret hygiene, broken relative README links, and open-source readiness with 0–100 scoring and JSON/Markdown reporting.",
+    category: "Cybersecurity & Systems",
+    featured: true,
+    priorityOrder: 5,
+    roleBadge: "Creator & Maintainer",
+    technologies: [
+      "Python 3.10+",
+      "Zero Dependencies",
+      "Security Auditing",
+      "Localhost Web UI",
+      "GitHub Actions CI",
+    ],
+    primaryLanguage: "Python",
+    languageBreakdown: {
+      Python: 24000,
+    },
+    features: [
+      "Audits AI agent & MCP configurations (AGENTS.md, CLAUDE.md, SKILL.md, mcp.json) for security and hygiene",
+      "0–100 OSS readiness scoring with JSON and Markdown output formats",
+      "Zero-dependency Python CLI paired with a built-in localhost web dashboard",
+      "Detects broken relative README links (PR #13 reviewed & merged as Maintainer) and listed in OpenRootdev/toolindex (#696)",
+    ],
+    implementationDetails: [
+      "Maintained at github.com/AtiaAbk/repo-ready (v0.1.0, MIT License) with automated GitHub Actions CI.",
+    ],
+    thumbnail: {
+      src: "/projects/repo-ready/architecture-blueprint.svg",
+      alt: "repo-ready AI Agent & OSS Readiness Auditor overview",
+      caption: "repo-ready v0.1.0 — Open-source AI agent config & security auditor",
+      isBlueprint: true,
+    },
+    gallery: [
+      {
+        src: "/projects/repo-ready/architecture-blueprint.svg",
+        alt: "repo-ready architecture and CLI overview",
+        caption: "repo-ready CLI & Web UI — AI agent config audit, secret hygiene, and OSS readiness",
+        isBlueprint: true,
+      },
+    ],
+    githubUrl: "https://github.com/AtiaAbk/repo-ready",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-30T00:00:00Z",
+  },
+  {
     id: "sparkvision",
     slug: "sparkvision",
     repoName: "sparkvision",
