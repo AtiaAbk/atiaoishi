@@ -31,6 +31,53 @@ export interface ExperienceItem {
   bullets: string[];
 }
 
+export interface OpenSourceContribution {
+  id: string;
+  project: string;
+  repo: string;
+  prNumber: string;
+  status: "Merged" | "Approved" | "Open · Verified";
+  prUrl: string;
+  technologies: string[];
+  summary: string;
+}
+
+export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
+  {
+    id: "dataform-2675",
+    project: "Google Dataform",
+    repo: "dataform-co/dataform",
+    prNumber: "PR #2675",
+    status: "Merged",
+    prUrl: "https://github.com/dataform-co/dataform/pull/2675",
+    technologies: ["TypeScript", "Moo Lexer", "Google Cloud Build (Bazel CI)"],
+    summary:
+      "Fixed SQLX lexer and formatter handling of # single-line comments, including CRLF line-ending normalization in google-sql-syntax-ts; addressed breaking-change review feedback and added unit/core tests (Google CLA signed).",
+  },
+  {
+    id: "kubeorch-132",
+    project: "KubeOrch",
+    repo: "KubeOrch/ui",
+    prNumber: "PR #132",
+    status: "Approved",
+    prUrl: "https://github.com/KubeOrch/ui/pull/132",
+    technologies: ["TypeScript", "React", "Next.js", "Vitest"],
+    summary:
+      "Fixed invite-link clipboard error handling with an in-flight useRef guard and deferred-promise unit tests covering pending, success, rejection, and missing-clipboard states.",
+  },
+  {
+    id: "mirabase-693",
+    project: "mirabase",
+    repo: "mirabase/mirabase",
+    prNumber: "PR #693",
+    status: "Open · Verified",
+    prUrl: "https://github.com/mirabase/mirabase/pull/693",
+    technologies: ["Python", "TypeScript", "Go"],
+    summary:
+      "Fixed mid-page change-cancellation cursor handling consistently across all three SDKs with regression tests and changelog updates; independently verified against main.",
+  },
+];
+
 export const RESEARCH_PROJECTS: ResearchProject[] = [
   {
     id: "bauet-medical-ppe",
