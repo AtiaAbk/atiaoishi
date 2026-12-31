@@ -144,42 +144,57 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
           </div>
         </div>
 
-        {/* GitHub Profile Achievements */}
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {GITHUB_ACHIEVEMENTS.map((ach, idx) => (
-            <motion.a
-              key={ach.id}
-              href={ach.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{
-                duration: 0.36,
-                delay: prefersReducedMotion ? 0 : idx * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="surface-card group flex items-center gap-3 rounded-2xl p-3.5 hover:-translate-y-1"
-            >
-              <img
-                src={ach.image}
-                alt={ach.name}
-                width={48}
-                height={48}
-                loading="lazy"
-                className="h-11 w-11 shrink-0 rounded-xl object-contain transition-transform duration-200 group-hover:scale-110"
-              />
-              <div className="min-w-0">
-                <span className="block truncate font-heading text-xs font-bold text-white sm:text-sm">
+        {/* GitHub Profile Achievements — Minimal GitHub-native circular badge strip */}
+        <div className="mt-4 flex flex-wrap items-center gap-3 px-1">
+          <a
+            href="https://github.com/AtiaAbk?tab=achievements"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold tracking-wider text-portfolio-muted uppercase transition-colors hover:text-white"
+          >
+            Achievements
+          </a>
+          <span aria-hidden="true" className="h-3.5 w-px bg-white/10" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            {GITHUB_ACHIEVEMENTS.map((ach, idx) => (
+              <motion.a
+                key={ach.id}
+                href={ach.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`GitHub Achievement: ${ach.name}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.3,
+                  delay: prefersReducedMotion ? 0 : idx * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 hover:scale-110"
+              >
+                <img
+                  src={ach.image}
+                  alt={`Achievement: ${ach.name}`}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className="h-11 w-11 rounded-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
+                />
+                {ach.multiplier && (
+                  <span className="pointer-events-none absolute -right-1 bottom-0 rounded-full bg-[#F9BFA7] px-1.5 py-[1px] font-mono text-[9.5px] leading-tight font-bold text-[#3B1708] shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+                    {ach.multiplier}
+                  </span>
+                )}
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#121416] px-2 py-1 font-mono text-[10.5px] font-medium text-white opacity-0 shadow-[0_8px_20px_rgba(0,0,0,0.8)] transition-opacity duration-150 group-hover:opacity-100"
+                >
                   {ach.name}
                 </span>
-                <span className="mt-0.5 inline-block rounded bg-[#26191a] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-portfolio-lavender">
-                  {ach.tier}
-                </span>
-              </div>
-            </motion.a>
-          ))}
+              </motion.a>
+            ))}
+          </div>
         </div>
 
         {/* Language Distribution + Recent Activity */}
