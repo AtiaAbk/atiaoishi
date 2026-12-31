@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import type { GitHubLivePayload } from "@/types/portfolio";
+import { GITHUB_ACHIEVEMENTS } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 
 interface GitHubSectionProps {
@@ -141,6 +142,44 @@ export function GitHubSection({ github, loading = false, onRefresh }: GitHubSect
               Followers on @AtiaAbk
             </p>
           </div>
+        </div>
+
+        {/* GitHub Profile Achievements */}
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {GITHUB_ACHIEVEMENTS.map((ach, idx) => (
+            <motion.a
+              key={ach.id}
+              href={ach.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.36,
+                delay: prefersReducedMotion ? 0 : idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="surface-card group flex items-center gap-3 rounded-2xl p-3.5 hover:-translate-y-1"
+            >
+              <img
+                src={ach.image}
+                alt={ach.name}
+                width={48}
+                height={48}
+                loading="lazy"
+                className="h-11 w-11 shrink-0 rounded-xl object-contain transition-transform duration-200 group-hover:scale-110"
+              />
+              <div className="min-w-0">
+                <span className="block truncate font-heading text-xs font-bold text-white sm:text-sm">
+                  {ach.name}
+                </span>
+                <span className="mt-0.5 inline-block rounded bg-[#26191a] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-portfolio-lavender">
+                  {ach.tier}
+                </span>
+              </div>
+            </motion.a>
+          ))}
         </div>
 
         {/* Language Distribution + Recent Activity */}
