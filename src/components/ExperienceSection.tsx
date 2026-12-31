@@ -268,15 +268,27 @@ export function ExperienceSection() {
                 </p>
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              <span className="rounded-full bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-400">
+                {OPEN_SOURCE_CONTRIBUTIONS.filter((c) => (liveStatuses[c.id] ?? c.status).startsWith("Merged")).length} Merged
+              </span>
+              <span className="rounded-full bg-amber-500/10 px-3 py-1 font-semibold text-amber-300">
+                {OPEN_SOURCE_CONTRIBUTIONS.filter((c) => (liveStatuses[c.id] ?? c.status).startsWith("Open")).length} Open
+              </span>
+              <span className="rounded-full bg-[#1e2225] px-3 py-1 font-semibold text-[#cfd4d8]">
+                {OPEN_SOURCE_CONTRIBUTIONS.length} Total PRs
+              </span>
+            </div>
           </div>
 
           {/* Maintainer Spotlight */}
-          <div className="surface-card mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
-            <div className="flex items-start gap-3.5">
+          <div className="surface-card mt-6 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="flex min-w-0 flex-1 items-start gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#26191a] text-portfolio-lavender shadow-[0_8px_18px_-4px_rgba(0,0,0,0.85)]">
                 <ShieldCheck className="h-5 w-5" />
               </span>
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-bold text-white">
                     AtiaAbk/repo-ready
@@ -288,7 +300,7 @@ export function ExperienceSection() {
                     PR #13 Merged
                   </span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-portfolio-muted sm:text-sm">
                   Zero-dependency Python CLI &amp; localhost web UI auditing AI agent configs (AGENTS.md, CLAUDE.md, SKILL.md, mcp.json), OSS readiness &amp; secrets — listed on OpenRootdev/toolindex (#696).
                 </p>
               </div>
@@ -297,7 +309,7 @@ export function ExperienceSection() {
               href="https://github.com/AtiaAbk/repo-ready"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#16191b] px-4 py-2 text-xs font-semibold text-portfolio-lavender shadow-[0_8px_18px_-6px_rgba(0,0,0,0.85)] transition hover:text-white"
+              className="solid-pill-btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2 text-xs font-semibold text-portfolio-lavender sm:self-center"
             >
               <span>View Repository</span>
               <ExternalLink className="h-3.5 w-3.5" />
