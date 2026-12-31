@@ -103,7 +103,7 @@ export function Footer() {
                 </span>
                 <div>
                   <blockquote className="text-[13px] font-medium leading-relaxed text-[#e3e6ea] sm:text-[13.5px]">
-                    Engineering systems that think with clarity and defend with precision — built from first principles up.
+                    Engineering systems that think with clarity and defend with precision, built from first principles up.
                   </blockquote>
                   <figcaption className="mt-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-portfolio-muted/80 uppercase">
                     <span className="h-1 w-1 rounded-full bg-portfolio-primary" />
