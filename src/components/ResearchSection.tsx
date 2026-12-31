@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Calendar, CheckCircle2, Database, ExternalLink, FlaskConical, Microscope } from "lucide-react";
 import { RESEARCH_PROJECTS } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
+import { OpenSourceShowcase } from "@/components/OpenSourceShowcase";
 
 const SUMMARY_STATS = [
   {
@@ -164,6 +165,9 @@ export function ResearchSection() {
             );
           })}
         </div>
+
+        {/* Open Source Contributions & Maintainer Work */}
+        <OpenSourceShowcase className="mt-16" />
       </div>
     </section>
   );
