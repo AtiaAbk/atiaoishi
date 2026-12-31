@@ -392,8 +392,7 @@ header a[href="/about"] {
   min-height: 44px;
 }
 
-#experience a,
-#github a[href*="github.com/AtiaAbk"] {
+#experience a {
   display: inline-flex;
   align-items: center;
 }
